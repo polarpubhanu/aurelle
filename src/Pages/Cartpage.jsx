@@ -10,7 +10,11 @@ import {
   Divider,
   Stack
 } from "@mui/material";
+import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
 import { Link } from "react-router-dom";
+import { useShop } from "../Context/ShopContext";
+import CustomizationSummaryBadges from "../Components/CustomizationSummaryBadges";
+import ProductCustomizerModal from "../Components/ProductCustomizerModal";
 
 // IMAGE ASSETS
 const assets = require.context("../Assets", true, /\.(png|jpg|jpeg|webp)$/i);
@@ -24,26 +28,16 @@ function getAsset(fileName) {
 }
 
 function Cartpage() {
-  const [cartItems, setCartItems] = useState([
-    {
-      id: 1,
-      name: "Facewash",
-      category: "Skincare • 100 ml",
-      price: 199,
-      quantity: 1,
-      image: "facewash.png"
-    },
-    {
-      id: 2,
-      name: "Plix Shampoo",
-      category: "Haircare • 250 ml",
-      price: 600,
-      quantity: 1,
-      image: "shampoo.png"
-    }
-  ]);
+  const {
+    cart: cartItems,
+    removeFromCart,
+    setItemQuantity,
+    updateCartItemCustomization,
+    addToCart
+  } = useShop();
 
   const [message, setMessage] = useState("");
+  const [editingItem, setEditingItem] = useState(null);
 
   // CALCULATE TOTAL QUANTITY
   const totalItems = cartItems.reduce(
@@ -52,36 +46,27 @@ function Cartpage() {
   );
 
   // CALCULATE SUBTOTAL
+  const baseSubtotal = cartItems.reduce(
+    (total, item) => total + (item.basePrice ?? item.price) * item.quantity,
+    0
+  );
+
   const subtotal = cartItems.reduce(
     (total, item) => total + item.price * item.quantity,
     0
   );
 
+  const customizationTotal = Math.max(0, subtotal - baseSubtotal);
+
   // REMOVE CART ITEM
-  function removeCartItem(productName) {
-    setCartItems((previousItems) =>
-      previousItems.filter((item) => item.name !== productName)
-    );
-
-    setMessage(productName + " has been removed from your cart.");
-
-    console.log("Removed item from cart: " + productName);
-
-    alert(productName + " has been removed from your cart.");
+  function removeCartItem(item) {
+    removeFromCart(item.cartItemId || item.name);
+    setMessage(item.name + " has been removed from your cart.");
   }
 
   // UPDATE QUANTITY
-  function updateQuantity(id, quantity) {
-    const newQuantity = Math.max(1, Number(quantity) || 1);
-
-    setCartItems((previousItems) =>
-      previousItems.map((item) =>
-        item.id === id
-          ? { ...item, quantity: newQuantity }
-          : item
-      )
-    );
-
+  function updateQuantity(cartItemId, quantity) {
+    setItemQuantity(cartItemId, quantity);
     setMessage("");
   }
 
@@ -271,11 +256,11 @@ function Cartpage() {
           ) : (
             cartItems.map((item) => (
               <Card
-                key={item.id}
+                key={item.cartItemId || item.id}
                 className="cart-item-card"
                 sx={{
                   display: "flex",
-                  alignItems: "center",
+                  alignItems: { xs: "center", sm: "flex-start" },
                   justifyContent: "space-between",
                   gap: 2,
                   backgroundColor: "#F5F3ED",
@@ -300,11 +285,12 @@ function Cartpage() {
                     height: 110,
                     objectFit: "cover",
                     borderRadius: 2,
-                    backgroundColor: "#FFFFFF"
+                    backgroundColor: "#FFFFFF",
+                    flexShrink: 0
                   }}
                 />
 
-                <Box sx={{ flex: 1 }}>
+                <Box sx={{ flex: 1, width: "100%" }}>
                   <Typography
                     sx={{
                       color: "#202C39",
@@ -323,12 +309,56 @@ function Cartpage() {
                       my: 0.5
                     }}
                   >
-                    {item.category}
+                    {item.subtitle || item.category}
                   </Typography>
 
-                  <Typography sx={{ fontWeight: "bold" }}>
-                    Price: ₹{item.price}
+                  <Typography sx={{ fontWeight: "bold", fontSize: 15 }}>
+                    Unit Price: ₹{item.price}
+                    {item.customization &&
+                      item.basePrice &&
+                      item.price > item.basePrice && (
+                        <Typography
+                          component="span"
+                          sx={{
+                            fontSize: 12,
+                            color: "#71877B",
+                            ml: 1,
+                            fontWeight: "normal"
+                          }}
+                        >
+                          (Base ₹{item.basePrice} + Custom ₹
+                          {item.price - item.basePrice})
+                        </Typography>
+                      )}
                   </Typography>
+
+                  <CustomizationSummaryBadges
+                    customization={item.customization}
+                    category={item.category}
+                  />
+
+                  <Button
+                    size="small"
+                    startIcon={<AutoAwesomeIcon sx={{ fontSize: 14 }} />}
+                    onClick={() => setEditingItem(item)}
+                    sx={{
+                      mt: 1.2,
+                      color: "#C47A5A",
+                      borderColor: "#C47A5A",
+                      border: "1px solid #C47A5A",
+                      fontSize: 11.5,
+                      fontWeight: "bold",
+                      px: 1.5,
+                      "&:hover": {
+                        backgroundColor: "#C47A5A",
+                        color: "#FFFFFF"
+                      }
+                    }}
+                  >
+                    {item.customization
+                      ? "Edit Customize / Add Extras"
+                      : "Customize Colours, Photo & Extras"}
+                  </Button>
                 </Box>
 
                 <Box
@@ -353,7 +383,10 @@ function Cartpage() {
                     size="small"
                     value={item.quantity}
                     onChange={(event) =>
-                      updateQuantity(item.id, event.target.value)
+                      updateQuantity(
+                        item.cartItemId || item.id,
+                        event.target.value
+                      )
                     }
                     slotProps={{ htmlInput: { min: 1 } }}
                     sx={{
@@ -375,7 +408,7 @@ function Cartpage() {
                   </Typography>
 
                   <Button
-                    onClick={() => removeCartItem(item.name)}
+                    onClick={() => removeCartItem(item)}
                     sx={{
                       backgroundColor: "#C47A5A",
                       color: "#FFFFFF",
@@ -427,6 +460,21 @@ function Cartpage() {
             >
               View Favourites
             </Button>
+
+            <Button
+              component={Link}
+              to="/customize"
+              variant="contained"
+              startIcon={<AutoAwesomeIcon sx={{ fontSize: 15 }} />}
+              sx={{
+                backgroundColor: "#C47A5A",
+                color: "#FFFFFF",
+                fontSize: 12,
+                "&:hover": { backgroundColor: "#71877B" }
+              }}
+            >
+              Open Custom Studio
+            </Button>
           </Stack>
         </Card>
 
@@ -446,11 +494,22 @@ function Cartpage() {
 
           <Stack spacing={2}>
             <Box sx={summaryRowStyle}>
-              <Typography>Subtotal ({totalItems} items)</Typography>
+              <Typography>Products Base ({totalItems} items)</Typography>
               <Typography sx={{ fontWeight: "bold" }}>
-                ₹{subtotal}
+                ₹{baseSubtotal}
               </Typography>
             </Box>
+
+            {customizationTotal > 0 && (
+              <Box sx={summaryRowStyle}>
+                <Typography sx={{ color: "#C47A5A", fontWeight: 600 }}>
+                  Customizations &amp; Add-Ons
+                </Typography>
+                <Typography sx={{ color: "#C47A5A", fontWeight: "bold" }}>
+                  +₹{customizationTotal}
+                </Typography>
+              </Box>
+            )}
 
             <Box sx={summaryRowStyle}>
               <Typography>Shipping Charges</Typography>
@@ -566,18 +625,21 @@ function Cartpage() {
         {[
           {
             name: "Hydrating Moisturizer",
+            category: "Skincare",
             description: "Daily skin hydration",
             price: 449,
             image: "moisture.png"
           },
           {
             name: "Rose Lip Balm",
+            category: "Makeup",
             description: "Soft and nourished lips",
             price: 199,
             image: "lipbalm.png"
           },
           {
             name: "Glow Face Mask",
+            category: "Skincare",
             description: "Fresh and glowing skin",
             price: 399,
             image: "facemask.png"
@@ -636,25 +698,59 @@ function Cartpage() {
               ₹{product.price}
             </Typography>
 
-            <Button
-              component={Link}
-              to="/product"
-              variant="contained"
-              sx={{
-                backgroundColor: "#71877B",
-                color: "#FFFFFF",
-                px: 3,
-                "&:hover": {
-                  backgroundColor: "#C47A5A",
-                  transform: "scale(1.05)"
-                }
-              }}
-            >
-              VIEW PRODUCT
-            </Button>
+            <Stack direction="row" spacing={1} justifyContent="center">
+              <Button
+                onClick={() => addToCart(product)}
+                variant="contained"
+                sx={{
+                  backgroundColor: "#71877B",
+                  color: "#FFFFFF",
+                  px: 2.5,
+                  "&:hover": {
+                    backgroundColor: "#202C39"
+                  }
+                }}
+              >
+                ADD TO CART
+              </Button>
+              <Button
+                onClick={() => setEditingItem({ ...product, isNew: true })}
+                variant="outlined"
+                startIcon={<AutoAwesomeIcon sx={{ fontSize: 14 }} />}
+                sx={{
+                  borderColor: "#C47A5A",
+                  color: "#C47A5A",
+                  fontWeight: "bold",
+                  "&:hover": {
+                    backgroundColor: "#C47A5A",
+                    color: "#FFFFFF"
+                  }
+                }}
+              >
+                CUSTOMIZE
+              </Button>
+            </Stack>
           </Card>
         ))}
       </Box>
+
+      <ProductCustomizerModal
+        open={Boolean(editingItem)}
+        onClose={() => setEditingItem(null)}
+        product={editingItem}
+        initialCustomization={editingItem?.customization || null}
+        mode={editingItem?.isNew ? "create" : "edit"}
+        onConfirm={(customization) => {
+          if (editingItem?.isNew) {
+            addToCart(editingItem, customization, 1);
+          } else if (editingItem) {
+            updateCartItemCustomization(
+              editingItem.cartItemId || editingItem.id,
+              customization
+            );
+          }
+        }}
+      />
 
       <Divider sx={{ borderColor: "#E2E9E2", my: 2 }} />
 

@@ -7,9 +7,14 @@ import {
   Card,
   CardMedia,
   CardContent,
-  Divider
+  Divider,
+  Stack
 } from "@mui/material";
+import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
 import { Link } from "react-router-dom";
+import { useShop } from "../Context/ShopContext";
+import ProductCustomizerModal from "../Components/ProductCustomizerModal";
+import CustomizationSummaryBadges from "../Components/CustomizationSummaryBadges";
 
 // IMAGE ASSETS
 const assets = require.context(
@@ -27,85 +32,23 @@ function getAsset(fileName) {
 }
 
 function Fav() {
-  const [favourites, setFavourites] = useState([
-    {
-      id: 1,
-      name: "Reginald Sunscreen",
-      image: "sunscreen.png",
-      category: "SKINCARE",
-      description: "Daily broad-spectrum sun protection for glowing skin.",
-      price: 499
-    },
-    {
-      id: 2,
-      name: "Lakme Lipstick",
-      image: "lipstick.png",
-      category: "MAKEUP",
-      description: "Smooth, rich colour designed for effortless everyday wear.",
-      price: 199
-    },
-    {
-      id: 3,
-      name: "Denver Perfume",
-      image: "perfume.png",
-      category: "FRAGRANCE",
-      description: "Crisp, long-lasting signature fragrance for day and evening.",
-      price: 400
-    },
-    {
-      id: 4,
-      name: "Vitamin C Face Serum",
-      image: "faceserum'.png",
-      category: "SKINCARE",
-      description: "Brightening serum that revitalizes dull skin effortlessly.",
-      price: 599
-    },
-    {
-      id: 5,
-      name: "Rose Lip Balm",
-      image: "lipbalm.png",
-      category: "MAKEUP",
-      description: "Soft, nourishing balm with a gentle natural rose tint.",
-      price: 199
-    },
-    {
-      id: 6,
-      name: "Hydrating Moisturizer",
-      image: "moisture.png",
-      category: "SKINCARE",
-      description: "Lightweight daily moisture for soft, balanced skin.",
-      price: 449
-    }
-  ]);
+  const { favourites, addToCart, removeFavourite: removeFavFromContext } = useShop();
+  const [customizerProduct, setCustomizerProduct] = useState(null);
 
   const [message, setMessage] = useState(
     "Your favourite products are saved here."
   );
 
   // ADD FAVOURITE PRODUCT TO CART
-  const addFavouriteToCart = (productName, price) => {
-    setMessage(productName + " (₹" + price + ") added to Cart!");
-
-    console.log(
-      "Favourite added to cart: " + productName + " - ₹" + price
-    );
-
-    window.alert(
-      productName + " (₹" + price + ") has been added to your Cart!"
-    );
+  const addFavouriteToCart = (product) => {
+    addToCart(product, product.customization || null, 1);
+    setMessage(product.name + " (₹" + product.price + ") added to Cart!");
   };
 
   // REMOVE FAVOURITE PRODUCT
   const removeFavourite = (product) => {
-    setFavourites((previous) =>
-      previous.filter((item) => item.id !== product.id)
-    );
-
+    removeFavFromContext(product.id || product.name);
     setMessage(product.name + " removed from your Favourites.");
-
-    console.log("Removed from favourites: " + product.name);
-
-    window.alert(product.name + " has been removed from your Favourites.");
   };
 
   // DOM OPERATION: GET ELEMENTS BY CLASS NAME
@@ -360,53 +303,87 @@ function Fav() {
                       color: "#202C39",
                       fontWeight: 700,
                       fontSize: 22,
-                      mb: 2
+                      mb: 1
                     }}
                   >
                     ₹{product.price}
                   </Typography>
 
-                  <Box sx={{ mt: "auto", display: "flex", gap: 1 }}>
-                    <Button
-                      fullWidth
-                      variant="contained"
-                      onClick={() =>
-                        addFavouriteToCart(product.name, product.price)
-                      }
-                      sx={{
-                        backgroundColor: "#202C39",
-                        fontSize: 12,
-                        "&:hover": {
-                          backgroundColor: "#71877B"
-                        }
-                      }}
-                    >
-                      ADD TO CART
-                    </Button>
+                  <CustomizationSummaryBadges
+                    customization={product.customization}
+                    category={product.category}
+                    compact
+                  />
+
+                  <Stack spacing={1} sx={{ mt: 2 }}>
+                    <Box sx={{ display: "flex", gap: 1 }}>
+                      <Button
+                        fullWidth
+                        variant="contained"
+                        onClick={() => addFavouriteToCart(product)}
+                        sx={{
+                          backgroundColor: "#202C39",
+                          fontSize: 12,
+                          "&:hover": {
+                            backgroundColor: "#71877B"
+                          }
+                        }}
+                      >
+                        ADD TO CART
+                      </Button>
+
+                      <Button
+                        fullWidth
+                        variant="outlined"
+                        onClick={() => removeFavourite(product)}
+                        sx={{
+                          color: "#C47A5A",
+                          borderColor: "#C47A5A",
+                          fontSize: 12,
+                          "&:hover": {
+                            borderColor: "#202C39",
+                            backgroundColor: "#F5F3ED"
+                          }
+                        }}
+                      >
+                        REMOVE
+                      </Button>
+                    </Box>
 
                     <Button
                       fullWidth
                       variant="outlined"
-                      onClick={() => removeFavourite(product)}
+                      startIcon={<AutoAwesomeIcon sx={{ fontSize: 15 }} />}
+                      onClick={() => setCustomizerProduct(product)}
                       sx={{
-                        color: "#C47A5A",
                         borderColor: "#C47A5A",
-                        fontSize: 12,
+                        color: "#C47A5A",
+                        fontSize: 11.5,
+                        fontWeight: "bold",
                         "&:hover": {
-                          borderColor: "#202C39",
-                          backgroundColor: "#F5F3ED"
+                          backgroundColor: "#C47A5A",
+                          color: "#FFFFFF"
                         }
                       }}
                     >
-                      REMOVE
+                      {product.customization
+                        ? "EDIT CUSTOM DESIGN"
+                        : "CUSTOMIZE THIS ITEM"}
                     </Button>
-                  </Box>
+                  </Stack>
                 </CardContent>
               </Card>
             ))}
           </Box>
         )}
       </Box>
+
+      <ProductCustomizerModal
+        open={Boolean(customizerProduct)}
+        onClose={() => setCustomizerProduct(null)}
+        product={customizerProduct}
+        initialCustomization={customizerProduct?.customization || null}
+      />
 
       {/* EXPLORE MORE */}
 

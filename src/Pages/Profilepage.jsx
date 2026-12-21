@@ -12,6 +12,7 @@ import {
   Link as MuiLink
 } from "@mui/material";
 import { Link } from "react-router-dom";
+import { useShop } from "../Context/ShopContext";
 
 // IMAGE ASSETS
 const assets = require.context(
@@ -29,6 +30,7 @@ function getAsset(fileName) {
 }
 
 function Profile() {
+  const { totalCartItems, customRequests } = useShop();
   // PERSONAL INFORMATION
   const [profile, setProfile] = useState({
     name: "",
@@ -436,9 +438,16 @@ function Profile() {
                 }}
               >
                 {[
-                  { text: "View Cart (2)", path: "/cart" },
+                  { text: `View Cart (${totalCartItems})`, path: "/cart" },
                   { text: "Saved Favourites", path: "/favourites" },
-                  { text: "Browse Products", path: "/product" }
+                  { text: "Browse Products", path: "/product" },
+                  {
+                    text:
+                      customRequests.length > 0
+                        ? `Custom Studio (${customRequests.length})`
+                        : "Custom Studio",
+                    path: "/customize"
+                  }
                 ].map((item) => (
                   <Button
                     key={item.text}

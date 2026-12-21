@@ -535,6 +535,57 @@ function Contactpage() {
               </Typography>
             </Card>
           </Box>
+
+          <Card
+            sx={{
+              backgroundColor: "#202C39",
+              color: "#FFFFFF",
+              p: 2.5,
+              mt: 2,
+              borderRadius: "10px",
+              borderLeft: "4px solid #C47A5A"
+            }}
+          >
+            <Typography
+              component="h4"
+              sx={{
+                color: "#E2E9E2",
+                fontFamily: "Georgia, serif",
+                fontSize: 17,
+                fontWeight: "bold",
+                mb: 0.8
+              }}
+            >
+              Custom Colours, Photos &amp; Gift Add-Ons
+            </Typography>
+            <Typography
+              sx={{
+                color: "#D1DAD5",
+                fontSize: 13,
+                lineHeight: 1.5,
+                mb: 1.5
+              }}
+            >
+              Want an unlisted shade, photo printed on product parts, or extra
+              add-ons? Design it live in our Custom Studio.
+            </Typography>
+            <Typography
+              component={Link}
+              to="/customize"
+              sx={{
+                color: "#C47A5A",
+                textDecoration: "none",
+                fontWeight: "bold",
+                fontSize: 13,
+                "&:hover": {
+                  color: "#FFFFFF",
+                  textDecoration: "underline"
+                }
+              }}
+            >
+              Open Custom Studio →
+            </Typography>
+          </Card>
         </Box>
 
         {/* RIGHT CONTACT FORM */}

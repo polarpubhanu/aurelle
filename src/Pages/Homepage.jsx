@@ -1,5 +1,5 @@
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Box,
   Typography,
@@ -10,13 +10,20 @@ import {
   Divider,
   Accordion,
   AccordionSummary,
-  AccordionDetails
+  AccordionDetails,
+  Stack
 } from "@mui/material";
 
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
+import PaletteIcon from "@mui/icons-material/Palette";
+import PhotoCameraIcon from "@mui/icons-material/PhotoCamera";
+import CardGiftcardIcon from "@mui/icons-material/CardGiftcard";
 import { Link } from "react-router-dom";
 import CategoryCard from "../Components/CategoryCard";
 import Footer from "../Components/Footer";
+import ProductCustomizerModal from "../Components/ProductCustomizerModal";
+import { useShop } from "../Context/ShopContext";
 
 // VIDEO IMPORT
 import introVideo from "../Assets/css/images/videos/aurelle-intro.mp4";
@@ -37,6 +44,8 @@ function getAsset(fileName) {
 }
 
 function Homepage() {
+  const { addToCart } = useShop();
+  const [customizerProduct, setCustomizerProduct] = useState(null);
 
   // IMAGES
   const logo = getAsset("logo.png");
@@ -71,21 +80,27 @@ function Homepage() {
   const bestSellers = [
     {
       name: "Vitamin C Face Serum",
+      category: "Skincare",
       description: "Brightening skincare",
       price: 599,
-      image: getAsset("faceserum'.png")
+      image: getAsset("faceserum'.png"),
+      imageFile: "faceserum'.png"
     },
     {
       name: "Hydrating Moisturizer",
+      category: "Skincare",
       description: "Daily skin hydration",
       price: 449,
-      image: getAsset("moisture.png")
+      image: getAsset("moisture.png"),
+      imageFile: "moisture.png"
     },
     {
       name: "Rose Lip Balm",
+      category: "Makeup",
       description: "Soft and beautiful lips",
       price: 199,
-      image: getAsset("lipbalm.png")
+      image: getAsset("lipbalm.png"),
+      imageFile: "lipbalm.png"
     }
   ];
 
@@ -93,21 +108,27 @@ function Homepage() {
   const newArrivals = [
     {
       name: "Glow Face Mask",
+      category: "Skincare",
       description: "Fresh and glowing skin",
       price: 399,
-      image: getAsset("facemask.png")
+      image: getAsset("facemask.png"),
+      imageFile: "facemask.png"
     },
     {
       name: "Hydrating Lip Gloss",
+      category: "Makeup",
       description: "Beautiful glossy lips",
       price: 299,
-      image: getAsset("lipgloss.png")
+      image: getAsset("lipgloss.png"),
+      imageFile: "lipgloss.png"
     },
     {
       name: "Daily Moisturizer",
+      category: "Skincare",
       description: "Everyday skin hydration",
       price: 449,
-      image: getAsset("dailymoist.png")
+      image: getAsset("dailymoist.png"),
+      imageFile: "dailymoist.png"
     }
   ];
 
@@ -165,32 +186,26 @@ function Homepage() {
   }, []);
 
   // ADD TO CART
-  function addToCartHome(productName, price) {
+  function addToCartHome(product) {
     const productCards = document.getElementsByClassName("product-card");
 
     for (let i = 0; i < productCards.length; i++) {
       const cardHeading = productCards[i].getElementsByTagName("h3")[0];
       const isSelected =
-        cardHeading && cardHeading.textContent.trim() === productName;
+        cardHeading && cardHeading.textContent.trim() === product.name;
 
       productCards[i].style.border = isSelected
         ? "2px solid #C47A5A"
         : "";
     }
 
-    let message =
-      productName + " (₹" + price + ") has been selected for your cart!";
-
-    console.log(
-      "Selected product: " +
-        productName +
-        " - ₹" +
-        price +
-        " (Total product cards found: " +
-        productCards.length +
-        ")"
-    );
-    window.alert(message);
+    addToCart({
+      name: product.name,
+      category: product.category,
+      price: product.price,
+      image: product.imageFile,
+      description: product.description
+    });
   }
 
   // SELECT CATEGORY
@@ -612,14 +627,41 @@ function Homepage() {
                 ₹{product.price}
               </Typography>
 
-              <Button
-                component={Link}
-                to="/cart"
-                onClick={() => addToCartHome(product.name, product.price)}
-                sx={shopButton}
-              >
-                ADD TO CART
-              </Button>
+              <Stack direction={{ xs: "column", sm: "row" }} spacing={1} justifyContent="center">
+                <Button
+                  component={Link}
+                  to="/cart"
+                  onClick={() => addToCartHome(product)}
+                  sx={shopButton}
+                >
+                  ADD TO CART
+                </Button>
+                <Button
+                  variant="outlined"
+                  startIcon={<AutoAwesomeIcon sx={{ fontSize: 16 }} />}
+                  onClick={() =>
+                    setCustomizerProduct({
+                      name: product.name,
+                      category: product.category,
+                      price: product.price,
+                      image: product.imageFile,
+                      description: product.description
+                    })
+                  }
+                  sx={{
+                    borderColor: "#C47A5A",
+                    color: "#C47A5A",
+                    fontWeight: "bold",
+                    "&:hover": {
+                      backgroundColor: "#C47A5A",
+                      color: "#FFFFFF",
+                      borderColor: "#C47A5A"
+                    }
+                  }}
+                >
+                  CUSTOMIZE
+                </Button>
+              </Stack>
             </CardContent>
           </Card>
         ))}
@@ -762,14 +804,41 @@ function Homepage() {
                 ₹{product.price}
               </Typography>
 
-              <Button
-                component={Link}
-                to="/cart"
-                onClick={() => addToCartHome(product.name, product.price)}
-                sx={shopButton}
-              >
-                ADD TO CART
-              </Button>
+              <Stack direction={{ xs: "column", sm: "row" }} spacing={1} justifyContent="center">
+                <Button
+                  component={Link}
+                  to="/cart"
+                  onClick={() => addToCartHome(product)}
+                  sx={shopButton}
+                >
+                  ADD TO CART
+                </Button>
+                <Button
+                  variant="outlined"
+                  startIcon={<AutoAwesomeIcon sx={{ fontSize: 16 }} />}
+                  onClick={() =>
+                    setCustomizerProduct({
+                      name: product.name,
+                      category: product.category,
+                      price: product.price,
+                      image: product.imageFile,
+                      description: product.description
+                    })
+                  }
+                  sx={{
+                    borderColor: "#C47A5A",
+                    color: "#C47A5A",
+                    fontWeight: "bold",
+                    "&:hover": {
+                      backgroundColor: "#C47A5A",
+                      color: "#FFFFFF",
+                      borderColor: "#C47A5A"
+                    }
+                  }}
+                >
+                  CUSTOMIZE
+                </Button>
+              </Stack>
             </CardContent>
           </Card>
         ))}
@@ -880,9 +949,148 @@ function Homepage() {
       <Divider sx={{ my: 3 }} />
 
 
+      {/* CUSTOMIZE STUDIO PROMO */}
+
+      <Box
+        sx={{
+          width: "100%",
+          backgroundColor: "#E2E9E2",
+          px: { xs: 2, md: 5 },
+          py: 5
+        }}
+      >
+        <Box
+          sx={{
+            maxWidth: 1100,
+            mx: "auto",
+            backgroundColor: "#202C39",
+            color: "#FFFFFF",
+            borderRadius: 4,
+            p: { xs: 3, md: 5 },
+            textAlign: "center",
+            boxShadow: "0 10px 26px rgba(32,44,57,0.22)"
+          }}
+        >
+          <Typography
+            sx={{
+              color: "#C47A5A",
+              fontSize: 12,
+              fontWeight: "bold",
+              letterSpacing: 2,
+              mb: 1
+            }}
+          >
+            PERSONALIZE YOUR BEAUTY
+          </Typography>
+          <Typography
+            variant="h4"
+            sx={{
+              fontFamily: "Georgia, serif",
+              fontWeight: "bold",
+              fontSize: { xs: 24, md: 34 },
+              mb: 1.5
+            }}
+          >
+            Design Your Own Custom AURELLE Product
+          </Typography>
+          <Typography
+            sx={{
+              maxWidth: 680,
+              mx: "auto",
+              color: "#D1DAD5",
+              fontSize: { xs: 14, md: 16 },
+              lineHeight: 1.7,
+              mb: 3
+            }}
+          >
+            Need a shade that isn&apos;t listed? Want a personal photo printed on
+            specific product parts or to add a gift box, engraving &amp; card?
+            Build it live in our Custom Studio.
+          </Typography>
+
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: { xs: "1fr", sm: "repeat(3, 1fr)" },
+              gap: 2,
+              mb: 3.5
+            }}
+          >
+            {[
+              {
+                icon: <PaletteIcon sx={{ color: "#C47A5A", fontSize: 28 }} />,
+                title: "Custom Part Colours",
+                desc: "Colour picker & shade names for bottle, cap, shade & box."
+              },
+              {
+                icon: <PhotoCameraIcon sx={{ color: "#C47A5A", fontSize: 28 }} />,
+                title: "Upload Photos on Parts",
+                desc: "Add photos to front labels, lids, sleeves, or gift boxes."
+              },
+              {
+                icon: <CardGiftcardIcon sx={{ color: "#C47A5A", fontSize: 28 }} />,
+                title: "Bundle Extra Add-Ons",
+                desc: "Pair with engraving, velvet pouches, ribbons & photo cards."
+              }
+            ].map((item) => (
+              <Box
+                key={item.title}
+                sx={{
+                  p: 2,
+                  borderRadius: 2.5,
+                  backgroundColor: "rgba(255,255,255,0.08)",
+                  border: "1px solid rgba(209,218,213,0.22)"
+                }}
+              >
+                {item.icon}
+                <Typography
+                  sx={{
+                    fontFamily: "Georgia, serif",
+                    fontWeight: "bold",
+                    fontSize: 16,
+                    mt: 0.7,
+                    mb: 0.4
+                  }}
+                >
+                  {item.title}
+                </Typography>
+                <Typography sx={{ fontSize: 13, color: "#D1DAD5" }}>
+                  {item.desc}
+                </Typography>
+              </Box>
+            ))}
+          </Box>
+
+          <Button
+            component={Link}
+            to="/customize"
+            startIcon={<AutoAwesomeIcon />}
+            sx={{
+              backgroundColor: "#C47A5A",
+              color: "#FFFFFF",
+              px: 4,
+              py: 1.5,
+              fontWeight: "bold",
+              "&:hover": { backgroundColor: "#71877B" }
+            }}
+          >
+            START CUSTOMIZING NOW →
+          </Button>
+        </Box>
+      </Box>
+
+      <Divider sx={{ my: 3 }} />
+
+
       {/* FOOTER */}
 
       <Footer />
+
+      <ProductCustomizerModal
+        open={Boolean(customizerProduct)}
+        onClose={() => setCustomizerProduct(null)}
+        product={customizerProduct}
+      />
 
     </Box>
   );

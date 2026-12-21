@@ -16,6 +16,7 @@ import {
   ListItem,
   ListItemButton,
   ListItemText,
+  Badge,
   useMediaQuery
 } from "@mui/material";
 
@@ -28,10 +29,12 @@ import FavoriteIcon from "@mui/icons-material/Favorite";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 
 import { Link, useLocation } from "react-router-dom";
+import { useShop } from "../Context/ShopContext";
 
 const navigationItems = [
   { name: "Home", path: "/" },
   { name: "Products", path: "/product" },
+  { name: "Customize", path: "/customize" },
   { name: "About Us", path: "/about" },
   { name: "Contact", path: "/contact" },
   { name: "Cart", path: "/cart" },
@@ -43,6 +46,7 @@ const navigationItems = [
 export default function Navbar() {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("lg"));
+  const { totalCartItems, favourites } = useShop();
 
   const location = useLocation();
 
@@ -297,7 +301,17 @@ export default function Navbar() {
             color="inherit"
             aria-label="shopping cart"
           >
-            <ShoppingCartIcon />
+            <Badge
+              badgeContent={totalCartItems}
+              sx={{
+                "& .MuiBadge-badge": {
+                  backgroundColor: "#C47A5A",
+                  color: "#FFFFFF"
+                }
+              }}
+            >
+              <ShoppingCartIcon />
+            </Badge>
           </IconButton>
         )}
 
@@ -310,7 +324,17 @@ export default function Navbar() {
             color="inherit"
             aria-label="favourites"
           >
-            <FavoriteIcon />
+            <Badge
+              badgeContent={favourites.length}
+              sx={{
+                "& .MuiBadge-badge": {
+                  backgroundColor: "#71877B",
+                  color: "#FFFFFF"
+                }
+              }}
+            >
+              <FavoriteIcon />
+            </Badge>
           </IconButton>
         )}
 

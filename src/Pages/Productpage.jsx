@@ -1,5 +1,5 @@
 
-import React from "react";
+import React, { useState } from "react";
 import {
   Box,
   Typography,
@@ -8,9 +8,16 @@ import {
   CardMedia,
   CardContent,
   Stack,
-  Divider
+  Divider,
+  Chip
 } from "@mui/material";
+import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
+import PaletteIcon from "@mui/icons-material/Palette";
+import PhotoCameraIcon from "@mui/icons-material/PhotoCamera";
+import CardGiftcardIcon from "@mui/icons-material/CardGiftcard";
 import { Link } from "react-router-dom";
+import { useShop } from "../Context/ShopContext";
+import ProductCustomizerModal from "../Components/ProductCustomizerModal";
 
 // IMAGE ASSETS
 const assets = require.context("../Assets", true, /\.(png|jpg|jpeg|webp)$/i);
@@ -24,6 +31,9 @@ function getAsset(fileName) {
 }
 
 function Productpage() {
+  const { addToCart, toggleFavourite } = useShop();
+  const [customizerProduct, setCustomizerProduct] = useState(null);
+
   const highlightProductCard = (productName, accentColor) => {
     const cards = document.getElementsByClassName("product-card");
     const headings = document.getElementsByTagName("h3");
@@ -49,41 +59,37 @@ function Productpage() {
     }
   };
 
-  const addProductToCart = (productName, productPrice) => {
+  const addProductToCart = (product) => {
     // DOM operations on existing elements when adding a product to cart
-    highlightProductCard(productName, "#C47A5A");
+    highlightProductCard(product.name, "#C47A5A");
 
     const bannerIntro = document.getElementById("product-banner-intro");
     if (bannerIntro) {
       bannerIntro.innerText =
-        "Selected for cart: " + productName + " (₹" + productPrice + ").";
+        "Selected for cart: " + product.name + " (₹" + product.price + ").";
     }
 
-    const message =
-      productName + " (₹" + productPrice + ") added to cart!";
-
-    console.log(
-      "Selected product: " + productName + " - ₹" + productPrice
-    );
-
-    alert(message);
+    addToCart(product);
   };
 
-  const addProductToFavourite = (productName) => {
+  const addProductToFavourite = (product) => {
     // DOM operations on existing elements when favouriting a product
-    highlightProductCard(productName, "#71877B");
+    highlightProductCard(product.name, "#71877B");
 
     const bannerIntro = document.getElementById("product-banner-intro");
     if (bannerIntro) {
       bannerIntro.innerText =
         "Saved to favourites: " +
-        productName +
+        product.name +
         ". Explore more essentials below.";
     }
 
-    console.log("Favourite product selected: " + productName);
+    toggleFavourite(product);
+  };
 
-    alert(productName + " has been added to your Favourites!");
+  const openCustomizer = (product, category) => {
+    highlightProductCard(product.name, "#C47A5A");
+    setCustomizerProduct({ ...product, category });
   };
 
   // DOM OPERATIONS triggered by existing category banner buttons
@@ -244,7 +250,7 @@ function Productpage() {
   ];
 
   // PRODUCT CARD
-  const renderProductCard = (product, light = false) => (
+  const renderProductCard = (product, categoryName, light = false) => (
     <Card
       key={product.name}
       className="product-card"
@@ -256,6 +262,7 @@ function Productpage() {
         flexDirection: "column",
         height: "100%",
         boxSizing: "border-box",
+        position: "relative",
         transition: "0.4s",
         "&:hover": {
           transform: "translateY(-8px)",
@@ -263,6 +270,23 @@ function Productpage() {
         }
       }}
     >
+      <Chip
+        size="small"
+        icon={<AutoAwesomeIcon sx={{ fontSize: 12, color: "#FFFFFF !important" }} />}
+        label="Customizable"
+        sx={{
+          position: "absolute",
+          top: 24,
+          left: 24,
+          zIndex: 1,
+          backgroundColor: "rgba(32, 44, 57, 0.85)",
+          color: "#FFFFFF",
+          fontSize: 10,
+          fontWeight: "bold",
+          height: 22
+        }}
+      />
+
       <CardMedia
         component="img"
         image={getAsset(product.image)}
@@ -323,51 +347,76 @@ function Productpage() {
         </Typography>
       </CardContent>
 
-      <Stack
-        direction={{ xs: "column", sm: "row" }}
-        spacing={1}
-        justifyContent="center"
-        sx={{ mt: 1 }}
-      >
-        <Button
-          variant="contained"
-          onClick={() =>
-            addProductToCart(product.name, product.price)
-          }
-          sx={{
-            backgroundColor: "#71877B",
-            color: "#FFFFFF",
-            fontSize: "12px",
-            fontWeight: "bold",
-            "&:hover": {
-              backgroundColor: "#C47A5A"
-            }
-          }}
+      <Stack spacing={1} sx={{ mt: 1 }}>
+        <Stack
+          direction={{ xs: "column", sm: "row" }}
+          spacing={1}
+          justifyContent="center"
         >
-          ADD TO CART
-        </Button>
+          <Button
+            fullWidth
+            variant="contained"
+            onClick={() =>
+              addProductToCart({ ...product, category: categoryName })
+            }
+            sx={{
+              backgroundColor: "#71877B",
+              color: "#FFFFFF",
+              fontSize: "12px",
+              fontWeight: "bold",
+              "&:hover": {
+                backgroundColor: "#C47A5A"
+              }
+            }}
+          >
+            ADD TO CART
+          </Button>
+
+          <Button
+            fullWidth
+            variant="contained"
+            onClick={() =>
+              addProductToFavourite({ ...product, category: categoryName })
+            }
+            sx={{
+              backgroundColor: "#202C39",
+              color: "#FFFFFF",
+              fontSize: "12px",
+              fontWeight: "bold",
+              "&:hover": {
+                backgroundColor: "#C47A5A"
+              }
+            }}
+          >
+            FAVOURITE
+          </Button>
+        </Stack>
 
         <Button
-          variant="contained"
-          onClick={() => addProductToFavourite(product.name)}
+          fullWidth
+          variant="outlined"
+          startIcon={<AutoAwesomeIcon sx={{ fontSize: 16 }} />}
+          onClick={() => openCustomizer(product, categoryName)}
           sx={{
-            backgroundColor: "#202C39",
-            color: "#FFFFFF",
+            borderColor: "#C47A5A",
+            color: "#C47A5A",
             fontSize: "12px",
             fontWeight: "bold",
             "&:hover": {
-              backgroundColor: "#C47A5A"
+              backgroundColor: "#C47A5A",
+              color: "#FFFFFF",
+              borderColor: "#C47A5A"
             }
           }}
         >
-          FAVOURITE
+          CUSTOMIZE COLOURS, PHOTO &amp; EXTRAS
         </Button>
       </Stack>
     </Card>
   );
 
   // PRODUCT COLLECTION SECTION
-  const renderCollection = (id, title, products, light = false) => (
+  const renderCollection = (id, title, products, categoryName, light = false) => (
     <Box
       id={id}
       sx={{
@@ -414,7 +463,7 @@ function Productpage() {
         }}
       >
         {products.map((product) =>
-          renderProductCard(product, light)
+          renderProductCard(product, categoryName, light)
         )}
       </Box>
     </Box>
@@ -606,12 +655,83 @@ function Productpage() {
 
       <Divider sx={{ borderColor: "#D1DAD5", my: 2 }} />
 
+      {/* CUSTOMIZE STUDIO STRIP */}
+
+      <Box
+        sx={{
+          mx: { xs: 2, md: 4 },
+          my: 2,
+          p: { xs: 2.5, md: 3 },
+          borderRadius: 3,
+          backgroundColor: "#202C39",
+          color: "#FFFFFF",
+          display: "flex",
+          flexDirection: { xs: "column", md: "row" },
+          alignItems: { xs: "flex-start", md: "center" },
+          justifyContent: "space-between",
+          gap: 2.5
+        }}
+      >
+        <Box>
+          <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 0.7 }}>
+            <AutoAwesomeIcon sx={{ color: "#C47A5A" }} />
+            <Typography
+              sx={{
+                fontFamily: "Georgia, serif",
+                fontWeight: "bold",
+                fontSize: { xs: 18, md: 22 }
+              }}
+            >
+              Want a Custom Colour, Photo on Parts, or Extra Add-Ons?
+            </Typography>
+          </Stack>
+          <Stack
+            direction="row"
+            spacing={2}
+            flexWrap="wrap"
+            useFlexGap
+            sx={{ color: "#D1DAD5", fontSize: 13 }}
+          >
+            <Stack direction="row" spacing={0.6} alignItems="center">
+              <PaletteIcon sx={{ fontSize: 16, color: "#C47A5A" }} />
+              <span>Pick any unlisted shade</span>
+            </Stack>
+            <Stack direction="row" spacing={0.6} alignItems="center">
+              <PhotoCameraIcon sx={{ fontSize: 16, color: "#C47A5A" }} />
+              <span>Upload photos on bottle, cap, label or box</span>
+            </Stack>
+            <Stack direction="row" spacing={0.6} alignItems="center">
+              <CardGiftcardIcon sx={{ fontSize: 16, color: "#C47A5A" }} />
+              <span>Add gift box, engraving &amp; photo cards</span>
+            </Stack>
+          </Stack>
+        </Box>
+
+        <Button
+          component={Link}
+          to="/customize"
+          variant="contained"
+          sx={{
+            backgroundColor: "#C47A5A",
+            color: "#FFFFFF",
+            fontWeight: "bold",
+            px: 3,
+            py: 1.3,
+            whiteSpace: "nowrap",
+            "&:hover": { backgroundColor: "#71877B" }
+          }}
+        >
+          OPEN CUSTOM STUDIO →
+        </Button>
+      </Box>
+
       {/* PRODUCT COLLECTIONS */}
 
       {renderCollection(
         "skincare",
         "SKINCARE COLLECTION",
-        skincareProducts
+        skincareProducts,
+        "Skincare"
       )}
 
       <Divider sx={{ borderColor: "#D1DAD5", my: 2 }} />
@@ -620,6 +740,7 @@ function Productpage() {
         "haircare",
         "HAIRCARE COLLECTION",
         haircareProducts,
+        "Haircare",
         true
       )}
 
@@ -628,7 +749,8 @@ function Productpage() {
       {renderCollection(
         "makeup",
         "MAKEUP COLLECTION",
-        makeupProducts
+        makeupProducts,
+        "Makeup"
       )}
 
       <Divider sx={{ borderColor: "#D1DAD5", my: 2 }} />
@@ -637,8 +759,15 @@ function Productpage() {
         "fragrance",
         "FRAGRANCE COLLECTION",
         fragranceProducts,
+        "Fragrance",
         true
       )}
+
+      <ProductCustomizerModal
+        open={Boolean(customizerProduct)}
+        onClose={() => setCustomizerProduct(null)}
+        product={customizerProduct}
+      />
 
       {/* FOOTER */}
 

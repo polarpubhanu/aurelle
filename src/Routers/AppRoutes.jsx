@@ -4,6 +4,7 @@ import { Routes, Route, Navigate } from "react-router-dom";
 
 import Homepage from "../Pages/Homepage";
 import Productpage from "../Pages/Productpage";
+import Customizepage from "../Pages/Customizepage";
 import Aboutpage from "../Pages/Aboutpage";
 import Contactpage from "../Pages/Contactpage";
 import Cartpage from "../Pages/Cartpage";
@@ -18,6 +19,7 @@ function AppRoutes() {
     <Routes>
       <Route path="/" element={<Homepage />} />
       <Route path="/product" element={<Productpage />} />
+      <Route path="/customize" element={<Customizepage />} />
       <Route path="/about" element={<Aboutpage />} />
       <Route path="/contact" element={<Contactpage />} />
       <Route path="/cart" element={<Cartpage />} />
