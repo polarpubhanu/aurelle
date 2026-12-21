@@ -18,7 +18,6 @@ import {
   Badge,
   Paper,
   Chip,
-  Stack,
   ClickAwayListener,
   Tooltip,
   useMediaQuery
