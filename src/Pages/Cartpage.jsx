@@ -334,6 +334,7 @@ function Cartpage() {
                   <CustomizationSummaryBadges
                     customization={item.customization}
                     category={item.category}
+                    productName={item.name}
                   />
 
                   <Button

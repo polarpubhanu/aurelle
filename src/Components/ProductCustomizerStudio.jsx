@@ -15,7 +15,6 @@ import {
 } from "@mui/material";
 import DeleteIcon from "@mui/icons-material/Delete";
 import {
-  CUSTOM_ADDONS,
   CUSTOM_COLOR_FEE,
   FINISH_OPTIONS,
   PHOTO_PLACEMENTS,
@@ -24,7 +23,7 @@ import {
   calculateCustomizationBreakdown,
   createDefaultCustomization,
   getAsset,
-  getPartsForCategory,
+  getProductProfile,
   isHexColor,
   normalizeCategory,
   readAndCompressImage
@@ -45,14 +44,16 @@ function isDarkColor(hex) {
   return r * 0.299 + g * 0.587 + b * 0.114 < 135;
 }
 
-function cloneCustomization(initial, category) {
-  const base = createDefaultCustomization(category);
+function cloneCustomization(initial, product) {
+  const base = createDefaultCustomization(product);
   if (!initial) return base;
   return {
     partColors: { ...base.partColors, ...(initial.partColors || {}) },
     partPhotos: { ...(initial.partPhotos || {}) },
     finish: initial.finish || base.finish,
     selectedAddons: [...(initial.selectedAddons || [])],
+    selectedIngredients: [...(initial.selectedIngredients || [])],
+    customIngredient: initial.customIngredient || "",
     engravingText: initial.engravingText || "",
     notes: initial.notes || ""
   };
@@ -68,13 +69,14 @@ export default function ProductCustomizerStudio({
   showFavouriteButton = true
 }) {
   const category = normalizeCategory(product?.category);
-  const parts = useMemo(() => getPartsForCategory(category), [category]);
+  const profile = useMemo(() => getProductProfile(product), [product]);
+  const parts = profile.parts;
   const basePrice = Number(product?.basePrice ?? product?.price) || 0;
 
   const [activeTab, setActiveTab] = useState(0);
   const [selectedPartId, setSelectedPartId] = useState(parts[0]?.id || "body");
   const [customization, setCustomization] = useState(() =>
-    cloneCustomization(initialCustomization, category)
+    cloneCustomization(initialCustomization, product)
   );
   const [customHexDraft, setCustomHexDraft] = useState("#B76E79");
   const [customNameDraft, setCustomNameDraft] = useState("");
@@ -84,13 +86,13 @@ export default function ProductCustomizerStudio({
   const fileInputRef = useRef(null);
 
   useEffect(() => {
-    const newParts = getPartsForCategory(category);
-    setCustomization(cloneCustomization(initialCustomization, category));
-    setSelectedPartId(newParts[0]?.id || "body");
+    const nextProfile = getProductProfile(product);
+    setCustomization(cloneCustomization(initialCustomization, product));
+    setSelectedPartId(nextProfile.parts[0]?.id || "body");
     setUploadError("");
     setCustomNameDraft("");
     setCustomHexDraft("#B76E79");
-  }, [product?.name, category, initialCustomization]);
+  }, [product, initialCustomization]);
 
   const currentPart =
     parts.find((p) => p.id === selectedPartId) || parts[0];
@@ -103,8 +105,8 @@ export default function ProductCustomizerStudio({
   const currentPartPhoto = customization.partPhotos?.[currentPart.id] || null;
 
   const breakdown = useMemo(
-    () => calculateCustomizationBreakdown(basePrice, customization, category),
-    [basePrice, customization, category]
+    () => calculateCustomizationBreakdown(basePrice, customization, product),
+    [basePrice, customization, product]
   );
 
   useEffect(() => {
@@ -221,8 +223,21 @@ export default function ProductCustomizerStudio({
     });
   }
 
+  function toggleIngredient(ingredientId) {
+    setCustomization((prev) => {
+      const current = prev.selectedIngredients || [];
+      const exists = current.includes(ingredientId);
+      return {
+        ...prev,
+        selectedIngredients: exists
+          ? current.filter((id) => id !== ingredientId)
+          : [...current, ingredientId]
+      };
+    });
+  }
+
   function resetAll() {
-    setCustomization(createDefaultCustomization(category));
+    setCustomization(createDefaultCustomization(product));
     setUploadError("");
     setCustomNameDraft("");
   }
@@ -278,7 +293,7 @@ export default function ProductCustomizerStudio({
         />
 
         <Typography sx={{ fontSize: 12, color: "#71877B", fontWeight: "bold" }}>
-          {category}
+          {category} • {profile.typeLabel}
         </Typography>
         <Typography
           sx={{
@@ -457,6 +472,17 @@ export default function ProductCustomizerStudio({
             </Box>
           )}
 
+          {breakdown.ingredientsTotal > 0 && (
+            <Box sx={priceRowSx}>
+              <Typography sx={{ fontSize: 13.5, color: "#46515A" }}>
+                {profile.ingredientsTabLabel} ({breakdown.ingredientCount})
+              </Typography>
+              <Typography sx={{ fontSize: 13.5, color: "#C47A5A" }}>
+                +₹{breakdown.ingredientsTotal}
+              </Typography>
+            </Box>
+          )}
+
           {breakdown.addonsTotal > 0 && (
             <Box sx={priceRowSx}>
               <Typography sx={{ fontSize: 13.5, color: "#46515A" }}>
@@ -513,6 +539,8 @@ export default function ProductCustomizerStudio({
         <Tabs
           value={activeTab}
           onChange={(_, next) => setActiveTab(next)}
+          variant="scrollable"
+          scrollButtons="auto"
           sx={{
             mb: 2.5,
             borderBottom: "2px solid #E2E9E2",
@@ -535,6 +563,11 @@ export default function ProductCustomizerStudio({
         >
           <Tab label="Colours" />
           <Tab label={`Photos (${uploadedPhotoEntries.length})`} />
+          <Tab
+            label={`${profile.ingredientsTabLabel} (${
+              (customization.selectedIngredients || []).length
+            })`}
+          />
           <Tab label={`Extra Items (${customization.selectedAddons.length})`} />
         </Tabs>
 
@@ -1041,7 +1074,7 @@ export default function ProductCustomizerStudio({
           </Box>
         )}
 
-        {/* Extras Tab */}
+        {/* Ingredients / Chemical Mix Tab */}
         {activeTab === 2 && (
           <Box>
             <Typography
@@ -1052,10 +1085,10 @@ export default function ProductCustomizerStudio({
                 mb: 0.5
               }}
             >
-              Extra Items
+              {profile.ingredientsHeading}
             </Typography>
             <Typography sx={{ fontSize: 13, color: "#71877B", mb: 1.8 }}>
-              Pick any extra items to include with this product.
+              {profile.ingredientsHint}
             </Typography>
 
             <Box
@@ -1066,7 +1099,141 @@ export default function ProductCustomizerStudio({
                 mb: 2.5
               }}
             >
-              {CUSTOM_ADDONS.map((addon) => {
+              {profile.ingredients.map((ing) => {
+                const checked = (customization.selectedIngredients || []).includes(
+                  ing.id
+                );
+                return (
+                  <Box
+                    key={ing.id}
+                    onClick={() => toggleIngredient(ing.id)}
+                    sx={{
+                      display: "flex",
+                      alignItems: "flex-start",
+                      gap: 1,
+                      p: 1.3,
+                      borderRadius: 1.5,
+                      cursor: "pointer",
+                      backgroundColor: checked ? "#F5F3ED" : "#FFFFFF",
+                      border: checked
+                        ? "1.5px solid #C47A5A"
+                        : "1px solid #D1DAD5"
+                    }}
+                  >
+                    <Checkbox
+                      checked={checked}
+                      size="small"
+                      sx={{
+                        p: 0.3,
+                        color: "#71877B",
+                        "&.Mui-checked": { color: "#C47A5A" }
+                      }}
+                    />
+                    <Box sx={{ flex: 1 }}>
+                      <Box
+                        sx={{
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          gap: 1
+                        }}
+                      >
+                        <Typography
+                          sx={{
+                            fontSize: 13,
+                            fontWeight: "bold",
+                            color: "#202C39"
+                          }}
+                        >
+                          {ing.label}
+                        </Typography>
+                        <Typography
+                          sx={{
+                            fontSize: 12.5,
+                            fontWeight: "bold",
+                            color: "#C47A5A",
+                            whiteSpace: "nowrap"
+                          }}
+                        >
+                          +₹{ing.price}
+                        </Typography>
+                      </Box>
+                      <Typography
+                        sx={{ fontSize: 11.5, color: "#46515A", mt: 0.3 }}
+                      >
+                        {ing.description}
+                      </Typography>
+                    </Box>
+                  </Box>
+                );
+              })}
+            </Box>
+
+            <Box
+              sx={{
+                p: 2,
+                borderRadius: 2,
+                backgroundColor: "#F5F3ED",
+                border: "1px solid #D1DAD5"
+              }}
+            >
+              <Typography
+                sx={{
+                  fontWeight: "bold",
+                  fontSize: 13.5,
+                  color: "#202C39",
+                  mb: 0.5
+                }}
+              >
+                Other ingredient or percentage combination
+              </Typography>
+              <Typography sx={{ fontSize: 12.5, color: "#46515A", mb: 1.2 }}>
+                If you want a rare chemical or specific percentage not listed
+                above, type it here.
+              </Typography>
+              <TextField
+                fullWidth
+                size="small"
+                value={customization.customIngredient || ""}
+                onChange={(e) =>
+                  setCustomization((prev) => ({
+                    ...prev,
+                    customIngredient: e.target.value
+                  }))
+                }
+                placeholder={profile.ingredientPlaceholder}
+                sx={{ backgroundColor: "#FFFFFF" }}
+              />
+            </Box>
+          </Box>
+        )}
+
+        {/* Extras Tab */}
+        {activeTab === 3 && (
+          <Box>
+            <Typography
+              sx={{
+                fontWeight: "bold",
+                fontSize: 14,
+                color: "#202C39",
+                mb: 0.5
+              }}
+            >
+              Extra Items for {profile.typeLabel}
+            </Typography>
+            <Typography sx={{ fontSize: 13, color: "#71877B", mb: 1.8 }}>
+              Pick any extra items to include with {product.name}.
+            </Typography>
+
+            <Box
+              sx={{
+                display: "grid",
+                gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" },
+                gap: 1.5,
+                mb: 2.5
+              }}
+            >
+              {profile.addons.map((addon) => {
                 const checked = customization.selectedAddons.includes(addon.id);
                 return (
                   <Box

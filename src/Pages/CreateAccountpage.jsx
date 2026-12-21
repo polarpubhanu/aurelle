@@ -67,6 +67,10 @@ function CreateAccountpage() {
       return updated;
     });
 
+    setShowRequirements((previous) =>
+      previous[name] ? { ...previous, [name]: false } : previous
+    );
+
     setSuccessMessage("");
   };
 
@@ -175,23 +179,25 @@ function CreateAccountpage() {
         }}
       />
 
-      <Button
-        onClick={() => toggleRequirements(name)}
-        size="small"
-        sx={{
-          color: "#C47A5A",
-          textTransform: "none",
-          mt: 0.5,
-          px: 0
-        }}
-      >
-        <span style={{ marginRight: "7px", fontWeight: "bold" }}>ⓘ</span>
-        {showRequirements[name]
-          ? "Hide requirements"
-          : "View requirements"}
-      </Button>
+      {errors[name] && (
+        <Button
+          onClick={() => toggleRequirements(name)}
+          size="small"
+          sx={{
+            color: "#C47A5A",
+            textTransform: "none",
+            mt: 0.5,
+            px: 0
+          }}
+        >
+          <span style={{ marginRight: "7px", fontWeight: "bold" }}>ⓘ</span>
+          {showRequirements[name]
+            ? "Hide requirements"
+            : "View requirements"}
+        </Button>
+      )}
 
-      {showRequirements[name] && (
+      {errors[name] && showRequirements[name] && (
         <Box
           sx={{
             backgroundColor: "#E2E9E2",

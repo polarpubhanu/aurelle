@@ -7,7 +7,8 @@ import {
   FINISH_OPTIONS,
   PHOTO_PLACEMENTS,
   getAddonDetails,
-  getPartsForCategory
+  getIngredientDetails,
+  getPartsForProduct
 } from "../data/customization";
 
 function getPlacementLabel(id) {
@@ -21,11 +22,14 @@ function getFinishLabel(id) {
 export default function CustomizationSummaryBadges({
   customization,
   category,
+  productName,
   compact = false
 }) {
   if (!customization) return null;
 
-  const parts = getPartsForCategory(category);
+  const productRef = productName ? { name: productName, category } : category;
+  const parts = getPartsForProduct(productRef);
+
   const changedColors = parts
     .map((part) => {
       const selected = customization.partColors?.[part.id];
@@ -44,7 +48,17 @@ export default function CustomizationSummaryBadges({
     })
     .filter(Boolean);
 
-  const addons = getAddonDetails(customization.selectedAddons || []);
+  const ingredients = getIngredientDetails(
+    customization.selectedIngredients || [],
+    productName ? productRef : null
+  );
+  const hasCustomIngredient = Boolean(
+    (customization.customIngredient || "").trim()
+  );
+  const addons = getAddonDetails(
+    customization.selectedAddons || [],
+    productName ? productRef : null
+  );
   const finishChanged = customization.finish && customization.finish !== "matte";
   const hasEngraving = Boolean((customization.engravingText || "").trim());
   const hasNotes = Boolean((customization.notes || "").trim());
@@ -52,6 +66,8 @@ export default function CustomizationSummaryBadges({
   if (
     changedColors.length === 0 &&
     uploadedPhotos.length === 0 &&
+    ingredients.length === 0 &&
+    !hasCustomIngredient &&
     addons.length === 0 &&
     !finishChanged &&
     !hasEngraving &&
@@ -97,9 +113,9 @@ export default function CustomizationSummaryBadges({
         )}
       </Stack>
 
-      {/* Custom Part Colours */}
+      {/* Part Colours */}
       {changedColors.length > 0 && (
-        <Box sx={{ mb: uploadedPhotos.length || addons.length ? 1 : 0 }}>
+        <Box sx={{ mb: 0.8 }}>
           <Stack
             direction="row"
             spacing={0.8}
@@ -111,9 +127,7 @@ export default function CustomizationSummaryBadges({
             {changedColors.map((entry) => (
               <Tooltip
                 key={entry.id}
-                title={`${entry.label}: ${entry.name || entry.hex} (${entry.hex})${
-                  entry.isCustom ? " • Custom Shade" : ""
-                }`}
+                title={`${entry.label}: ${entry.name || entry.hex} (${entry.hex})`}
               >
                 <Chip
                   size="small"
@@ -129,9 +143,7 @@ export default function CustomizationSummaryBadges({
                       {" "}
                     </Avatar>
                   }
-                  label={`${entry.label.split(" / ")[0]}: ${
-                    entry.name || entry.hex
-                  }${entry.isCustom ? " ★" : ""}`}
+                  label={`${entry.label}: ${entry.name || entry.hex}`}
                   sx={{
                     height: 22,
                     fontSize: 11,
@@ -150,7 +162,7 @@ export default function CustomizationSummaryBadges({
 
       {/* Uploaded Part Photos */}
       {uploadedPhotos.length > 0 && (
-        <Box sx={{ mb: addons.length || hasEngraving || hasNotes ? 1 : 0 }}>
+        <Box sx={{ mb: 0.8 }}>
           <Stack
             direction="row"
             spacing={1}
@@ -189,7 +201,7 @@ export default function CustomizationSummaryBadges({
                   <Typography
                     sx={{ fontSize: 10.5, fontWeight: "bold", color: "#202C39" }}
                   >
-                    {photo.partLabel.split(" / ")[0]}
+                    {photo.partLabel}
                   </Typography>
                   {!compact && (
                     <Typography sx={{ fontSize: 9.5, color: "#71877B" }}>
@@ -204,7 +216,20 @@ export default function CustomizationSummaryBadges({
         </Box>
       )}
 
-      {/* Extra Add-Ons */}
+      {/* Selected Ingredients / Chemical Mix */}
+      {(ingredients.length > 0 || hasCustomIngredient) && (
+        <Box sx={{ mb: 0.8 }}>
+          <Typography sx={{ fontSize: 11.5, color: "#202C39", mb: 0.4 }}>
+            <strong>Mix:</strong>{" "}
+            {ingredients.map((i) => `${i.label} (+₹${i.price})`).join(", ")}
+            {hasCustomIngredient
+              ? `${ingredients.length ? ", " : ""}${customization.customIngredient.trim()}`
+              : ""}
+          </Typography>
+        </Box>
+      )}
+
+      {/* Extra Items */}
       {addons.length > 0 && (
         <Box sx={{ mb: hasEngraving || hasNotes ? 0.8 : 0 }}>
           <Stack
@@ -232,20 +257,12 @@ export default function CustomizationSummaryBadges({
         </Box>
       )}
 
-      {/* Engraving */}
       {hasEngraving && (
-        <Typography
-          sx={{
-            fontSize: 11.5,
-            color: "#202C39",
-            mt: 0.4
-          }}
-        >
-          <strong>Engraving:</strong> "{customization.engravingText.trim()}"
+        <Typography sx={{ fontSize: 11.5, color: "#202C39", mt: 0.4 }}>
+          <strong>Name:</strong> &ldquo;{customization.engravingText.trim()}&rdquo;
         </Typography>
       )}
 
-      {/* Custom Notes */}
       {hasNotes && !compact && (
         <Typography
           sx={{

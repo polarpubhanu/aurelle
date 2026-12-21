@@ -150,14 +150,14 @@ export function ShopProvider({ children }) {
     const category = normalizeCategory(product.category || catalogItem.category);
     const basePrice = Number(product.basePrice ?? product.price ?? catalogItem.price) || 0;
     const activeCustomization =
-      customization && hasCustomChanges(customization, category)
+      customization && hasCustomChanges(customization, catalogItem)
         ? customization
         : null;
 
     const breakdown = calculateCustomizationBreakdown(
       basePrice,
       activeCustomization,
-      category
+      catalogItem
     );
     const cartItemId = buildCustomizationKey(catalogItem.name, activeCustomization);
     const qtyToAdd = Math.max(1, Number(quantity) || 1);
@@ -209,13 +209,13 @@ export function ShopProvider({ children }) {
         const category = normalizeCategory(item.category);
         const basePrice = Number(item.basePrice ?? item.price) || 0;
         const activeCustomization =
-          customization && hasCustomChanges(customization, category)
+          customization && hasCustomChanges(customization, item)
             ? customization
             : null;
         const breakdown = calculateCustomizationBreakdown(
           basePrice,
           activeCustomization,
-          category
+          item
         );
 
         return {
@@ -301,7 +301,7 @@ export function ShopProvider({ children }) {
     }
 
     const activeCustomization =
-      customization && hasCustomChanges(customization, category)
+      customization && hasCustomChanges(customization, catalogItem)
         ? customization
         : null;
 

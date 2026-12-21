@@ -56,6 +56,10 @@ function Profile() {
       previous[name] ? { ...previous, [name]: "" } : previous
     );
 
+    setShowRequirements((previous) =>
+      previous[name] ? { ...previous, [name]: false } : previous
+    );
+
     setSuccessMessage("");
   };
 
@@ -195,27 +199,29 @@ function Profile() {
           }}
         />
 
-        <Button
-          type="button"
-          onClick={() => toggleRequirements(name)}
-          sx={{
-            color: "#C47A5A",
-            textTransform: "none",
-            fontSize: 12,
-            px: 0,
-            mt: 0.5
-          }}
-        >
-          <span style={{ marginRight: 6, fontWeight: "bold" }}>
-            ⓘ
-          </span>
-          {showRequirements[name]
-            ? "Hide requirements"
-            : "View requirements"}
-        </Button>
+        {errors[name] && (
+          <Button
+            type="button"
+            onClick={() => toggleRequirements(name)}
+            sx={{
+              color: "#C47A5A",
+              textTransform: "none",
+              fontSize: 12,
+              px: 0,
+              mt: 0.5
+            }}
+          >
+            <span style={{ marginRight: 6, fontWeight: "bold" }}>
+              ⓘ
+            </span>
+            {showRequirements[name]
+              ? "Hide requirements"
+              : "View requirements"}
+          </Button>
+        )}
       </Box>
 
-      {showRequirements[name] && (
+      {errors[name] && showRequirements[name] && (
         <Box
           sx={{
             backgroundColor: "#F5F3ED",

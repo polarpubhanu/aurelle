@@ -311,6 +311,7 @@ function Fav() {
                   <CustomizationSummaryBadges
                     customization={product.customization}
                     category={product.category}
+                    productName={product.name}
                     compact
                   />
 
