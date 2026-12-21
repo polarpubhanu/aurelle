@@ -8,7 +8,11 @@ import {
   CardMedia,
   TextField,
   Divider,
-  Stack
+  Stack,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions
 } from "@mui/material";
 import { Link } from "react-router-dom";
 import { useShop } from "../Context/ShopContext";
@@ -37,6 +41,7 @@ function Cartpage() {
 
   const [message, setMessage] = useState("");
   const [editingItem, setEditingItem] = useState(null);
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
 
   // CALCULATE TOTAL QUANTITY
   const totalItems = cartItems.reduce(
@@ -92,13 +97,10 @@ function Cartpage() {
     console.log("Cart item cards count: " + items.length);
   }
 
-  // CHECKOUT MESSAGE
+  // CHECKOUT POPUP
   function checkoutMessage() {
-    setMessage("Redirecting to Login to complete checkout.");
-
-    console.log("Proceeding to login for checkout.");
-
-    alert("Please login to continue with your AURELLE checkout.");
+    setMessage("Please log in to continue with your checkout.");
+    setCheckoutOpen(true);
   }
 
   return (
@@ -428,11 +430,14 @@ function Cartpage() {
 
           {/* CART BUTTONS */}
 
-          <Stack
-            direction="row"
-            flexWrap="wrap"
-            gap={1.5}
-            sx={{ mt: 2 }}
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              flexWrap: "wrap",
+              gap: 1.5,
+              mt: 2.5
+            }}
           >
             <Button
               component={Link}
@@ -473,7 +478,7 @@ function Cartpage() {
             >
               Customize a Product
             </Button>
-          </Stack>
+          </Box>
         </Card>
 
         {/* ORDER SUMMARY */}
@@ -548,8 +553,6 @@ function Cartpage() {
           </Stack>
 
           <Button
-            component={Link}
-            to="/login"
             onClick={checkoutMessage}
             fullWidth
             variant="contained"
@@ -568,6 +571,79 @@ function Cartpage() {
           >
             PROCEED TO CHECKOUT →
           </Button>
+
+          {/* In-app Checkout Popup */}
+          <Dialog
+            open={checkoutOpen}
+            onClose={() => setCheckoutOpen(false)}
+            maxWidth="xs"
+            fullWidth
+            PaperProps={{
+              sx: {
+                borderRadius: 2,
+                backgroundColor: "#FFFFFF"
+              }
+            }}
+          >
+            <DialogTitle
+              sx={{
+                backgroundColor: "#202C39",
+                color: "#FFFFFF",
+                fontFamily: "Georgia, serif",
+                fontWeight: "bold",
+                fontSize: 20
+              }}
+            >
+              Continue to Checkout
+            </DialogTitle>
+            <DialogContent sx={{ pt: 3 }}>
+              <Typography sx={{ color: "#202C39", fontSize: 15, mb: 1.5 }}>
+                Please log in to continue with your AURELLE checkout.
+              </Typography>
+              <Box
+                sx={{
+                  p: 1.5,
+                  borderRadius: 1.5,
+                  backgroundColor: "#F5F3ED",
+                  border: "1px solid #D1DAD5"
+                }}
+              >
+                <Typography sx={{ fontSize: 13.5, color: "#46515A" }}>
+                  Items in cart: <strong>{totalItems}</strong>
+                </Typography>
+                <Typography sx={{ fontSize: 14, color: "#202C39", mt: 0.4 }}>
+                  Total amount: <strong>₹{subtotal}</strong>
+                </Typography>
+              </Box>
+            </DialogContent>
+            <DialogActions sx={{ px: 3, pb: 2.5, display: "flex", gap: 1.5 }}>
+              <Button
+                variant="outlined"
+                onClick={() => setCheckoutOpen(false)}
+                sx={{
+                  borderColor: "#71877B",
+                  color: "#202C39",
+                  fontWeight: "bold"
+                }}
+              >
+                Cancel
+              </Button>
+              <Button
+                component={Link}
+                to="/login"
+                variant="contained"
+                onClick={() => setCheckoutOpen(false)}
+                sx={{
+                  backgroundColor: "#C47A5A",
+                  color: "#FFFFFF",
+                  fontWeight: "bold",
+                  "&:hover": { backgroundColor: "#202C39" }
+                }}
+              >
+                Go to Login
+              </Button>
+            </DialogActions>
+          </Dialog>
 
           <Box
             sx={{
@@ -717,7 +793,15 @@ function Cartpage() {
               ₹{product.price}
             </Typography>
 
-            <Stack direction="row" spacing={1} justifyContent="center">
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                flexWrap: "wrap",
+                gap: 1.2,
+                justifyContent: "center"
+              }}
+            >
               <Button
                 onClick={() => addToCart(product)}
                 variant="contained"
@@ -747,7 +831,7 @@ function Cartpage() {
               >
                 CUSTOMIZE
               </Button>
-            </Stack>
+            </Box>
           </Card>
         ))}
       </Box>

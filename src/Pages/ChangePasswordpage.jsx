@@ -230,11 +230,15 @@ export default function ChangePasswordpage() {
                 ).
               </Typography>
 
-              <Stack
-                direction="row"
-                spacing={1.5}
-                justifyContent="center"
-                sx={{ mt: 3 }}
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  flexWrap: "wrap",
+                  gap: 1.5,
+                  justifyContent: "center",
+                  mt: 3
+                }}
               >
                 <Button
                   component={Link}
@@ -263,7 +267,7 @@ export default function ChangePasswordpage() {
                 >
                   Go to Login
                 </Button>
-              </Stack>
+              </Box>
             </Box>
           ) : (
             <Box component="form" onSubmit={handleSubmit} noValidate>

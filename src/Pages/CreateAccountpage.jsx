@@ -11,6 +11,7 @@ import {
   Divider
 } from "@mui/material";
 import { Link } from "react-router-dom";
+import Footer from "../Components/Footer";
 
 // IMAGE ASSETS
 const assets = require.context(
@@ -640,109 +641,7 @@ function CreateAccountpage() {
 
       {/* FOOTER */}
 
-      <Box
-        sx={{
-          backgroundColor: "#E2E9E2",
-          px: { xs: 3, md: 7 },
-          pt: 5,
-          pb: 2
-        }}
-      >
-        <Box
-          sx={{
-            display: "grid",
-            gridTemplateColumns: {
-              xs: "1fr",
-              sm: "repeat(2, 1fr)",
-              md: "repeat(3, 1fr)"
-            },
-            gap: 4,
-            maxWidth: 1200,
-            mx: "auto"
-          }}
-        >
-          <Box>
-            <Typography
-              sx={{
-                color: "#202C39",
-                fontSize: 20,
-                fontWeight: 700,
-                mb: 2
-              }}
-            >
-              AURELLE
-            </Typography>
-
-            {[
-              "About Us",
-              "Our Team",
-              "Careers",
-              "Press",
-              "Sitemap",
-              "Investor Relations",
-              "Magazine"
-            ].map((item) => (
-              <Typography key={item} sx={{ mb: 1, fontSize: 14 }}>
-                {item}
-              </Typography>
-            ))}
-          </Box>
-
-          <Box>
-            <Typography
-              sx={{
-                color: "#202C39",
-                fontSize: 18,
-                fontWeight: 700,
-                mb: 2
-              }}
-            >
-              PRIVACY INFO
-            </Typography>
-
-            {[
-              "Privacy Policy",
-              "Terms of Use",
-              "Return & Cancellation Policy"
-            ].map((item) => (
-              <Typography key={item} sx={{ mb: 1, fontSize: 14 }}>
-                {item}
-              </Typography>
-            ))}
-          </Box>
-
-          <Box>
-            <Typography
-              sx={{
-                color: "#202C39",
-                fontSize: 18,
-                fontWeight: 700,
-                mb: 2
-              }}
-            >
-              NEED HELP?
-            </Typography>
-
-            {["FAQ's", "Contact Us"].map((item) => (
-              <Typography key={item} sx={{ mb: 1, fontSize: 14 }}>
-                {item}
-              </Typography>
-            ))}
-          </Box>
-        </Box>
-
-        <Divider sx={{ my: 3, borderColor: "#71877B" }} />
-
-        <Typography
-          sx={{
-            textAlign: "center",
-            color: "#46515A",
-            fontSize: 13
-          }}
-        >
-          © 2026 AURELLE. All Rights Reserved.
-        </Typography>
-      </Box>
+      <Footer />
     </Box>
   );
 }

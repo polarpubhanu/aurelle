@@ -584,7 +584,14 @@ export default function ProductCustomizerStudio({
             >
               Choose part:
             </Typography>
-            <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                flexWrap: "wrap",
+                gap: 1.2
+              }}
+            >
               {parts.map((part) => {
                 const isSelected = part.id === selectedPartId;
                 return (
@@ -609,7 +616,7 @@ export default function ProductCustomizerStudio({
                   </Button>
                 );
               })}
-            </Stack>
+            </Box>
             <Typography sx={{ fontSize: 12.5, color: "#71877B", mt: 0.8 }}>
               {currentPart.hint}
             </Typography>
@@ -1009,7 +1016,14 @@ export default function ProductCustomizerStudio({
                       />
                     </Stack>
 
-                    <Stack direction="row" spacing={1.2} flexWrap="wrap">
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexDirection: "row",
+                        flexWrap: "wrap",
+                        gap: 1.5
+                      }}
+                    >
                       <Button
                         size="small"
                         variant="contained"
@@ -1033,7 +1047,7 @@ export default function ProductCustomizerStudio({
                       >
                         Remove
                       </Button>
-                    </Stack>
+                    </Box>
                   </Box>
                 </Stack>
               ) : (
@@ -1347,10 +1361,14 @@ export default function ProductCustomizerStudio({
         {/* Action buttons */}
         <Divider sx={{ my: 2.5, borderColor: "#E2E9E2" }} />
 
-        <Stack
-          direction={{ xs: "column", sm: "row" }}
-          spacing={1.2}
-          justifyContent="flex-end"
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: { xs: "column", sm: "row" },
+            gap: 1.5,
+            justifyContent: "flex-end",
+            flexWrap: "wrap"
+          }}
         >
           {onCancel && (
             <Button
@@ -1398,7 +1416,7 @@ export default function ProductCustomizerStudio({
           >
             {saveLabel} (₹{breakdown.finalPrice})
           </Button>
-        </Stack>
+        </Box>
       </Box>
     </Box>
   );

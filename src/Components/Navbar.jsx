@@ -157,7 +157,14 @@ export default function Navbar() {
             >
               Popular Searches
             </Typography>
-            <Stack direction="row" spacing={0.8} flexWrap="wrap" useFlexGap>
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                flexWrap: "wrap",
+                gap: 0.9
+              }}
+            >
               {POPULAR_SEARCHES.map((term) => (
                 <Chip
                   key={term}
@@ -181,7 +188,7 @@ export default function Navbar() {
                   }}
                 />
               ))}
-            </Stack>
+            </Box>
           </Box>
         ) : suggestions.length > 0 ? (
           <Box>
@@ -310,11 +317,14 @@ export default function Navbar() {
               Try searching &ldquo;Facewash&rdquo;, &ldquo;Toner&rdquo;,
               &ldquo;Hair Serum&rdquo;, or &ldquo;Perfume&rdquo;.
             </Typography>
-            <Stack
-              direction="row"
-              spacing={1}
-              justifyContent="center"
-              sx={{ mt: 1 }}
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                gap: 1.2,
+                justifyContent: "center",
+                mt: 1.2
+              }}
             >
               <Button
                 size="small"
@@ -346,7 +356,7 @@ export default function Navbar() {
               >
                 Customize
               </Button>
-            </Stack>
+            </Box>
           </Box>
         )}
       </Paper>

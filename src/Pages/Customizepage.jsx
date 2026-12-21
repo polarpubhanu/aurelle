@@ -172,7 +172,14 @@ export default function Customizepage() {
             Choose a Product
           </Typography>
 
-          <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              flexWrap: "wrap",
+              gap: 1.2
+            }}
+          >
             {CATEGORIES.map((cat) => {
               const active = categoryFilter === cat;
               return (
@@ -196,7 +203,7 @@ export default function Customizepage() {
                 </Button>
               );
             })}
-          </Stack>
+          </Box>
         </Stack>
 
         <Box

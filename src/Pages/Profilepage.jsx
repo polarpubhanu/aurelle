@@ -30,7 +30,7 @@ function getAsset(fileName) {
 }
 
 function Profile() {
-  const { totalCartItems, customRequests } = useShop();
+  const { totalCartItems, customRequests, showNotification } = useShop();
   // PERSONAL INFORMATION
   const [profile, setProfile] = useState({
     name: "",
@@ -129,28 +129,20 @@ function Profile() {
 
   // REORDER PRODUCT
   const reorderProduct = (productName) => {
-    console.log("Reorder clicked: " + productName);
-
-    window.alert(
-      "Opening Products page to reorder " + productName + "."
-    );
+    showNotification(`Opening Products page to reorder ${productName}.`, "info");
   };
 
   // TRACK ORDER
   const trackOrder = (orderId) => {
-    console.log("Tracking order: " + orderId);
-
-    window.alert(
-      "Order " +
-        orderId +
-        " is currently Processing and will ship soon (Demo)."
+    showNotification(
+      `Order ${orderId} is currently Processing and will ship soon.`,
+      "info"
     );
   };
 
   // LOGOUT
   const logoutAccount = () => {
-    console.log("User logged out.");
-    window.alert("You have been logged out of AURELLE (Demo).");
+    showNotification("You have been logged out of AURELLE.", "info");
   };
 
   // FORM FIELD COMPONENT

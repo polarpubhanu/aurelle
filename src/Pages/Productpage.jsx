@@ -547,12 +547,12 @@ function Productpage() {
             Discover curated skincare, haircare, makeup and fragrance essentials for every routine.
           </Typography>
 
-          <Stack
-            direction="row"
-            spacing={1.5}
-            flexWrap="wrap"
-            useFlexGap
+          <Box
             sx={{
+              display: "flex",
+              flexDirection: "row",
+              flexWrap: "wrap",
+              gap: 1.5,
               width: "100%",
               justifyContent: "center"
             }}
@@ -582,7 +582,7 @@ function Productpage() {
                 </Button>
               )
             )}
-          </Stack>
+          </Box>
         </Box>
       </Box>
 
@@ -617,12 +617,15 @@ function Productpage() {
               Want to Customize a Product?
             </Typography>
           </Stack>
-          <Stack
-            direction="row"
-            spacing={2}
-            flexWrap="wrap"
-            useFlexGap
-            sx={{ color: "#D1DAD5", fontSize: 13 }}
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              flexWrap: "wrap",
+              gap: 2,
+              color: "#D1DAD5",
+              fontSize: 13
+            }}
           >
             <Stack direction="row" spacing={0.6} alignItems="center">
               <PaletteIcon sx={{ fontSize: 16, color: "#C47A5A" }} />
@@ -636,7 +639,7 @@ function Productpage() {
               <CardGiftcardIcon sx={{ fontSize: 16, color: "#C47A5A" }} />
               <span>Include gift box, engraving &amp; card</span>
             </Stack>
-          </Stack>
+          </Box>
         </Box>
 
         <Button
