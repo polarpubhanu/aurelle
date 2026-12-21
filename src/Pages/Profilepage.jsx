@@ -315,6 +315,7 @@ function Profile() {
             objectFit: "contain",
             position: "absolute",
             left: { xs: 10, md: 10 },
+            mixBlendMode: "multiply",
             animation: "logoAppear 1.5s ease"
           }}
         />
@@ -398,19 +399,32 @@ function Profile() {
             }}
           >
             <Box
-              component="img"
-              src={getAsset("logo.png")}
-              alt="Member Profile"
               sx={{
-                width: 110,
-                height: 110,
-                objectFit: "contain",
-                backgroundColor: "#FFFFFF",
+                width: 112,
+                height: 112,
                 borderRadius: "50%",
-                p: 1,
-                border: "2px solid #71877B"
+                overflow: "hidden",
+                backgroundColor: "#F7EDE6",
+                border: "2px solid #71877B",
+                boxShadow: "0 2px 10px rgba(32, 44, 57, 0.08)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                flexShrink: 0
               }}
-            />
+            >
+              <Box
+                component="img"
+                src={getAsset("logo.png")}
+                alt="Member Profile"
+                sx={{
+                  width: "90%",
+                  height: "auto",
+                  objectFit: "contain",
+                  display: "block"
+                }}
+              />
+            </Box>
 
             <Box sx={{ flex: 1, minWidth: 220 }}>
               <Typography
