@@ -10,7 +10,6 @@ import {
   Divider,
   Stack
 } from "@mui/material";
-import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
 import { Link } from "react-router-dom";
 import { useShop } from "../Context/ShopContext";
 import ProductCustomizerModal from "../Components/ProductCustomizerModal";
@@ -353,7 +352,6 @@ function Fav() {
                     <Button
                       fullWidth
                       variant="outlined"
-                      startIcon={<AutoAwesomeIcon sx={{ fontSize: 15 }} />}
                       onClick={() => setCustomizerProduct(product)}
                       sx={{
                         borderColor: "#C47A5A",

@@ -10,7 +10,6 @@ import {
   Divider,
   Stack
 } from "@mui/material";
-import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
 import { Link } from "react-router-dom";
 import { useShop } from "../Context/ShopContext";
 import CustomizationSummaryBadges from "../Components/CustomizationSummaryBadges";
@@ -339,7 +338,6 @@ function Cartpage() {
 
                   <Button
                     size="small"
-                    startIcon={<AutoAwesomeIcon sx={{ fontSize: 14 }} />}
                     onClick={() => setEditingItem(item)}
                     sx={{
                       mt: 1.2,
@@ -465,7 +463,6 @@ function Cartpage() {
               component={Link}
               to="/customize"
               variant="contained"
-              startIcon={<AutoAwesomeIcon sx={{ fontSize: 15 }} />}
               sx={{
                 backgroundColor: "#C47A5A",
                 color: "#FFFFFF",
@@ -737,7 +734,6 @@ function Cartpage() {
               <Button
                 onClick={() => setEditingItem({ ...product, isNew: true })}
                 variant="outlined"
-                startIcon={<AutoAwesomeIcon sx={{ fontSize: 14 }} />}
                 sx={{
                   borderColor: "#C47A5A",
                   color: "#C47A5A",

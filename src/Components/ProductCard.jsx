@@ -12,7 +12,6 @@ import {
 
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import FavoriteIcon from "@mui/icons-material/Favorite";
-import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
 
 import { useShop } from "../Context/ShopContext";
 import ProductCustomizerModal from "./ProductCustomizerModal";
@@ -100,7 +99,6 @@ function ProductCard({ product }) {
             <Button
               fullWidth
               variant="outlined"
-              startIcon={<AutoAwesomeIcon fontSize="small" />}
               onClick={() => setCustomizeOpen(true)}
               sx={{
                 borderColor: "#C47A5A",

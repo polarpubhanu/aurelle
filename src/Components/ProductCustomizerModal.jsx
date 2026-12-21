@@ -9,7 +9,6 @@ import {
   Box
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
-import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
 import ProductCustomizerStudio from "./ProductCustomizerStudio";
 import { useShop } from "../Context/ShopContext";
 
@@ -18,7 +17,7 @@ export default function ProductCustomizerModal({
   onClose,
   product,
   initialCustomization = null,
-  mode = "create", // "create" | "edit"
+  mode = "create",
   onConfirm
 }) {
   const { addToCart, toggleFavourite } = useShop();
@@ -47,7 +46,7 @@ export default function ProductCustomizerModal({
       scroll="paper"
       PaperProps={{
         sx: {
-          borderRadius: 3,
+          borderRadius: 2,
           overflow: "hidden",
           backgroundColor: "#FFFFFF"
         }
@@ -66,26 +65,21 @@ export default function ProductCustomizerModal({
           alignItems="center"
           justifyContent="space-between"
         >
-          <Stack direction="row" alignItems="center" spacing={1.2}>
-            <AutoAwesomeIcon sx={{ color: "#C47A5A" }} />
-            <Box>
-              <Typography
-                sx={{
-                  fontFamily: "Georgia, serif",
-                  fontSize: { xs: 17, sm: 21 },
-                  fontWeight: "bold",
-                  lineHeight: 1.2
-                }}
-              >
-                {mode === "edit"
-                  ? "Edit Product Customization"
-                  : "Customize Your Product"}
-              </Typography>
-              <Typography sx={{ fontSize: 12, color: "#D1DAD5" }}>
-                Change colours, add photos to parts, and include extra items
-              </Typography>
-            </Box>
-          </Stack>
+          <Box>
+            <Typography
+              sx={{
+                fontFamily: "Georgia, serif",
+                fontSize: { xs: 17, sm: 21 },
+                fontWeight: "bold",
+                lineHeight: 1.2
+              }}
+            >
+              {mode === "edit" ? "Edit Custom Options" : "Customize Product"}
+            </Typography>
+            <Typography sx={{ fontSize: 12.5, color: "#D1DAD5" }}>
+              Choose colours, add photos, and pick extra items
+            </Typography>
+          </Box>
 
           <IconButton onClick={onClose} sx={{ color: "#FFFFFF" }}>
             <CloseIcon />
@@ -100,9 +94,7 @@ export default function ProductCustomizerModal({
           onSaveToCart={handleSaveToCart}
           onSaveToFavourites={handleSaveToFavourites}
           onCancel={onClose}
-          saveLabel={
-            mode === "edit" ? "Save Changes" : "Add Customized to Cart"
-          }
+          saveLabel={mode === "edit" ? "Save Changes" : "Add to Cart"}
           showFavouriteButton={mode !== "edit"}
         />
       </DialogContent>

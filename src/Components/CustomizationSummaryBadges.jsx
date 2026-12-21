@@ -3,7 +3,6 @@ import { Box, Typography, Chip, Stack, Avatar, Tooltip } from "@mui/material";
 import PaletteIcon from "@mui/icons-material/Palette";
 import PhotoCameraIcon from "@mui/icons-material/PhotoCamera";
 import CardGiftcardIcon from "@mui/icons-material/CardGiftcard";
-import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
 import {
   FINISH_OPTIONS,
   PHOTO_PLACEMENTS,
@@ -71,18 +70,17 @@ export default function CustomizationSummaryBadges({
         border: "1px dashed #C47A5A"
       }}
     >
-      <Stack direction="row" alignItems="center" spacing={0.6} sx={{ mb: 0.8 }}>
-        <AutoAwesomeIcon sx={{ fontSize: 14, color: "#C47A5A" }} />
+      <Stack direction="row" alignItems="center" spacing={0.8} sx={{ mb: 0.8 }}>
         <Typography
           sx={{
             fontSize: 11,
             fontWeight: "bold",
-            letterSpacing: 0.8,
+            letterSpacing: 0.6,
             color: "#C47A5A",
             textTransform: "uppercase"
           }}
         >
-          Customized Design
+          Custom Options
         </Typography>
         {finishChanged && (
           <Chip

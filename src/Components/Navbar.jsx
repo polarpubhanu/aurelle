@@ -32,7 +32,6 @@ import CloseIcon from "@mui/icons-material/Close";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import FavoriteIcon from "@mui/icons-material/Favorite";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
-import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
 
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useShop } from "../Context/ShopContext";
@@ -256,7 +255,7 @@ export default function Navbar() {
                   </Typography>
                 </Box>
                 <Tooltip title="Customize this product">
-                  <IconButton
+                  <Button
                     size="small"
                     onClick={(event) => {
                       event.stopPropagation();
@@ -267,12 +266,18 @@ export default function Navbar() {
                       );
                     }}
                     sx={{
+                      minWidth: "auto",
+                      px: 1,
+                      py: 0.3,
+                      fontSize: 11,
+                      textTransform: "none",
                       color: "#C47A5A",
+                      border: "1px solid #C47A5A",
                       "&:hover": { backgroundColor: "#FDF2EC" }
                     }}
                   >
-                    <AutoAwesomeIcon sx={{ fontSize: 17 }} />
-                  </IconButton>
+                    Customize
+                  </Button>
                 </Tooltip>
               </Box>
             ))}

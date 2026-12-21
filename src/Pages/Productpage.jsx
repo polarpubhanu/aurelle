@@ -8,10 +8,8 @@ import {
   CardMedia,
   CardContent,
   Stack,
-  Divider,
-  Chip
+  Divider
 } from "@mui/material";
-import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
 import PaletteIcon from "@mui/icons-material/Palette";
 import PhotoCameraIcon from "@mui/icons-material/PhotoCamera";
 import CardGiftcardIcon from "@mui/icons-material/CardGiftcard";
@@ -223,23 +221,6 @@ function Productpage() {
         }
       }}
     >
-      <Chip
-        size="small"
-        icon={<AutoAwesomeIcon sx={{ fontSize: 12, color: "#FFFFFF !important" }} />}
-        label="Customizable"
-        sx={{
-          position: "absolute",
-          top: 24,
-          left: 24,
-          zIndex: 1,
-          backgroundColor: "rgba(32, 44, 57, 0.85)",
-          color: "#FFFFFF",
-          fontSize: 10,
-          fontWeight: "bold",
-          height: 22
-        }}
-      />
-
       <CardMedia
         component="img"
         image={getAsset(product.image)}
@@ -348,7 +329,6 @@ function Productpage() {
         <Button
           fullWidth
           variant="outlined"
-          startIcon={<AutoAwesomeIcon sx={{ fontSize: 16 }} />}
           onClick={() => openCustomizer(product, categoryName)}
           sx={{
             borderColor: "#C47A5A",
@@ -627,7 +607,6 @@ function Productpage() {
       >
         <Box>
           <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 0.7 }}>
-            <AutoAwesomeIcon sx={{ color: "#C47A5A" }} />
             <Typography
               sx={{
                 fontFamily: "Georgia, serif",

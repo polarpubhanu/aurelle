@@ -6,26 +6,14 @@ import {
   Tabs,
   Tab,
   TextField,
-  Chip,
   Stack,
   Checkbox,
   Divider,
   Alert,
   IconButton,
-  MenuItem,
-  Tooltip
+  MenuItem
 } from "@mui/material";
-import PaletteIcon from "@mui/icons-material/Palette";
-import PhotoCameraIcon from "@mui/icons-material/PhotoCamera";
-import CardGiftcardIcon from "@mui/icons-material/CardGiftcard";
 import DeleteIcon from "@mui/icons-material/Delete";
-import RestartAltIcon from "@mui/icons-material/RestartAlt";
-import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
-import ShoppingBagIcon from "@mui/icons-material/ShoppingBag";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import UploadFileIcon from "@mui/icons-material/UploadFile";
-import ColorizeIcon from "@mui/icons-material/Colorize";
-import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
 import {
   CUSTOM_ADDONS,
   CUSTOM_COLOR_FEE,
@@ -70,319 +58,12 @@ function cloneCustomization(initial, category) {
   };
 }
 
-// Live layered CSS mockup of the product updating with chosen part colours & photos
-function LiveProductMockup({ product, category, customization, parts }) {
-  const finishObj =
-    FINISH_OPTIONS.find((f) => f.id === customization.finish) ||
-    FINISH_OPTIONS[0];
-
-  const getColor = (partId, fallback) =>
-    customization.partColors?.[partId]?.hex || fallback;
-  const getPhoto = (partId) => customization.partPhotos?.[partId]?.dataUrl || "";
-
-  const isMakeup = category === "Makeup";
-  const isFragrance = category === "Fragrance";
-
-  const capColor = isMakeup
-    ? getColor("collar", "#D4AF37")
-    : getColor("cap", "#202C39");
-  const bodyColor = isMakeup
-    ? getColor("case", "#202C39")
-    : isFragrance
-    ? getColor("bottle", "#E2E9E2")
-    : getColor("body", "#F5F3ED");
-  const shadeColor = isMakeup ? getColor("shade", "#C47A5A") : null;
-  const labelColor = getColor("label", "#E2E9E2");
-  const boxColor = getColor("box", "#C47A5A");
-
-  const labelPhoto = getPhoto("label");
-  const bodyPhoto = getPhoto(isMakeup ? "case" : isFragrance ? "bottle" : "body");
-  const boxPhoto = getPhoto(isMakeup ? "collar" : "box");
-  const capPhoto = getPhoto("cap");
-
-  const finishFilter =
-    customization.finish === "glossy"
-      ? "inset 6px 0 12px rgba(255,255,255,0.45), inset -6px 0 10px rgba(0,0,0,0.12)"
-      : customization.finish === "frosted"
-      ? "inset 0 0 18px rgba(255,255,255,0.65)"
-      : customization.finish === "metallic"
-      ? "inset 8px 0 14px rgba(255,255,255,0.5), inset -8px 0 16px rgba(0,0,0,0.28)"
-      : customization.finish === "shimmer"
-      ? "inset 0 0 16px rgba(255,255,255,0.7), 0 0 12px rgba(212,175,55,0.35)"
-      : "inset 0 -8px 12px rgba(0,0,0,0.08)";
-
-  return (
-    <Box
-      sx={{
-        display: "flex",
-        alignItems: "flex-end",
-        justifyContent: "center",
-        gap: 2.5,
-        py: 2.5,
-        px: 2,
-        borderRadius: 2.5,
-        background:
-          "radial-gradient(circle at 50% 25%, #FFFFFF 0%, #EFECE4 100%)",
-        border: "1px solid #D1DAD5",
-        position: "relative",
-        minHeight: 195
-      }}
-    >
-      <Chip
-        size="small"
-        label={`${finishObj.label} Preview`}
-        sx={{
-          position: "absolute",
-          top: 8,
-          left: 8,
-          height: 20,
-          fontSize: 10,
-          fontWeight: "bold",
-          backgroundColor: "#202C39",
-          color: "#FFFFFF"
-        }}
-      />
-
-      {/* Gift box / sleeve preview */}
-      {!isMakeup && (
-        <Box
-          sx={{
-            width: 56,
-            height: 112,
-            borderRadius: "6px",
-            backgroundColor: boxColor,
-            backgroundImage: boxPhoto ? `url(${boxPhoto})` : "none",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            border: "1px solid rgba(32,44,57,0.2)",
-            boxShadow: `0 6px 14px rgba(32,44,57,0.18), ${finishFilter}`,
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "flex-end",
-            pb: 0.8,
-            position: "relative",
-            overflow: "hidden"
-          }}
-        >
-          <Box
-            sx={{
-              position: "absolute",
-              top: 0,
-              left: 0,
-              right: 0,
-              height: 18,
-              backgroundColor: "rgba(0,0,0,0.12)",
-              borderBottom: "1px solid rgba(255,255,255,0.35)"
-            }}
-          />
-          {!boxPhoto && (
-            <Typography
-              sx={{
-                fontSize: 7.5,
-                fontWeight: "bold",
-                letterSpacing: 1,
-                color: isDarkColor(boxColor) ? "#FFFFFF" : "#202C39",
-                textTransform: "uppercase"
-              }}
-            >
-              BOX
-            </Typography>
-          )}
-        </Box>
-      )}
-
-      {/* Main Bottle / Lipstick / Tube Mockup */}
-      <Box
-        sx={{
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center"
-        }}
-      >
-        {/* Shade bullet (for Makeup) or Cap/Atomizer */}
-        {isMakeup ? (
-          <>
-            <Box
-              sx={{
-                width: 34,
-                height: 36,
-                borderRadius: "18px 18px 2px 2px",
-                backgroundColor: shadeColor,
-                boxShadow: `0 3px 10px rgba(0,0,0,0.2), ${finishFilter}`,
-                transform: "skewY(-8deg)",
-                mb: "-4px",
-                zIndex: 2,
-                border: "1px solid rgba(0,0,0,0.1)"
-              }}
-            />
-            <Box
-              sx={{
-                width: 44,
-                height: 18,
-                backgroundColor: capColor,
-                backgroundImage: boxPhoto ? `url(${boxPhoto})` : "none",
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-                borderRadius: "3px 3px 0 0",
-                boxShadow: finishFilter,
-                zIndex: 1
-              }}
-            />
-          </>
-        ) : (
-          <Box
-            sx={{
-              width: isFragrance ? 36 : 42,
-              height: isFragrance ? 32 : 28,
-              backgroundColor: capColor,
-              backgroundImage: capPhoto ? `url(${capPhoto})` : "none",
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-              borderRadius: isFragrance ? "4px" : "8px 8px 2px 2px",
-              boxShadow: `0 3px 8px rgba(0,0,0,0.2), ${finishFilter}`,
-              border: "1px solid rgba(32,44,57,0.18)"
-            }}
-          />
-        )}
-
-        {/* Body */}
-        <Box
-          sx={{
-            width: isFragrance ? 88 : isMakeup ? 48 : 78,
-            height: isFragrance ? 100 : isMakeup ? 92 : 112,
-            borderRadius: isFragrance
-              ? "10px"
-              : isMakeup
-              ? "4px 4px 8px 8px"
-              : "14px 14px 10px 10px",
-            backgroundColor: bodyColor,
-            backgroundImage: bodyPhoto ? `url(${bodyPhoto})` : "none",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            border: "1px solid rgba(32,44,57,0.22)",
-            boxShadow: `0 8px 20px rgba(32,44,57,0.22), ${finishFilter}`,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            position: "relative",
-            overflow: "hidden"
-          }}
-        >
-          {/* Label Panel */}
-          <Box
-            sx={{
-              width: isMakeup ? "86%" : "82%",
-              height: isMakeup ? 54 : 58,
-              borderRadius: isFragrance ? "4px" : "6px",
-              backgroundColor: labelColor,
-              backgroundImage: labelPhoto ? `url(${labelPhoto})` : "none",
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-              border: "1px solid rgba(32,44,57,0.18)",
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              justifyContent: "center",
-              p: 0.4,
-              textAlign: "center",
-              boxShadow: "0 2px 5px rgba(0,0,0,0.08)"
-            }}
-          >
-            {labelPhoto ? (
-              customization.partPhotos?.label?.caption ? (
-                <Typography
-                  sx={{
-                    fontSize: 7,
-                    fontWeight: "bold",
-                    color: "#FFFFFF",
-                    backgroundColor: "rgba(32,44,57,0.7)",
-                    px: 0.5,
-                    borderRadius: 0.5,
-                    maxWidth: "100%",
-                    overflow: "hidden",
-                    textOverflow: "ellipsis",
-                    whiteSpace: "nowrap"
-                  }}
-                >
-                  {customization.partPhotos.label.caption}
-                </Typography>
-              ) : null
-            ) : (
-              <>
-                <Typography
-                  sx={{
-                    fontFamily: "Georgia, serif",
-                    fontSize: 7,
-                    fontWeight: "bold",
-                    letterSpacing: 1,
-                    color: isDarkColor(labelColor) ? "#FFFFFF" : "#202C39"
-                  }}
-                >
-                  AURELLE
-                </Typography>
-                <Typography
-                  sx={{
-                    fontSize: 6.2,
-                    color: isDarkColor(labelColor) ? "#E2E9E2" : "#46515A",
-                    maxWidth: "100%",
-                    overflow: "hidden",
-                    textOverflow: "ellipsis",
-                    whiteSpace: "nowrap"
-                  }}
-                >
-                  {(customization.engravingText || "").trim() ||
-                    product.name.split(" ")[0]}
-                </Typography>
-              </>
-            )}
-          </Box>
-
-          {/* Subtle glass shine line */}
-          <Box
-            sx={{
-              position: "absolute",
-              top: 6,
-              left: 7,
-              bottom: 8,
-              width: 5,
-              borderRadius: 3,
-              backgroundColor: "rgba(255,255,255,0.28)",
-              pointerEvents: "none"
-            }}
-          />
-        </Box>
-      </Box>
-
-      {/* Product Reference Thumbnail */}
-      <Box sx={{ textAlign: "center" }}>
-        <Box
-          component="img"
-          src={getAsset(product.image)}
-          alt={product.name}
-          sx={{
-            width: 58,
-            height: 76,
-            borderRadius: 1.5,
-            objectFit: "cover",
-            border: "2px solid #FFFFFF",
-            boxShadow: "0 4px 10px rgba(32,44,57,0.16)"
-          }}
-        />
-        <Typography sx={{ fontSize: 9, color: "#71877B", mt: 0.4 }}>
-          Original
-        </Typography>
-      </Box>
-    </Box>
-  );
-}
-
 export default function ProductCustomizerStudio({
   product,
   initialCustomization = null,
   onSaveToCart,
   onSaveToFavourites,
-  saveLabel = "Add Customized to Cart",
+  saveLabel = "Add to Cart",
   onCancel,
   showFavouriteButton = true
 }) {
@@ -402,7 +83,6 @@ export default function ProductCustomizerStudio({
 
   const fileInputRef = useRef(null);
 
-  // Sync state when switching products in Customize page or reopening modal
   useEffect(() => {
     const newParts = getPartsForCategory(category);
     setCustomization(cloneCustomization(initialCustomization, category));
@@ -427,7 +107,6 @@ export default function ProductCustomizerStudio({
     [basePrice, customization, category]
   );
 
-  // Keep draft inputs in sync when user changes selected part
   useEffect(() => {
     if (currentPartColor?.isCustom) {
       setCustomHexDraft(currentPartColor.hex);
@@ -436,9 +115,13 @@ export default function ProductCustomizerStudio({
       setCustomHexDraft(currentPartColor.hex);
       setCustomNameDraft("");
     }
-  }, [selectedPartId, currentPartColor?.hex, currentPartColor?.isCustom, currentPartColor?.name]);
+  }, [
+    selectedPartId,
+    currentPartColor?.hex,
+    currentPartColor?.isCustom,
+    currentPartColor?.name
+  ]);
 
-  // Select a preset color for the current part
   function selectPresetColor(preset) {
     setCustomization((prev) => ({
       ...prev,
@@ -455,7 +138,6 @@ export default function ProductCustomizerStudio({
     setCustomNameDraft("");
   }
 
-  // Apply custom colour picked by user
   function applyCustomColor(hexValue, nameValue) {
     const normalizedHex = (hexValue || "").trim();
     if (!isHexColor(normalizedHex)) return;
@@ -467,14 +149,13 @@ export default function ProductCustomizerStudio({
         ...prev.partColors,
         [currentPart.id]: {
           hex: normalizedHex.toUpperCase(),
-          name: trimmedName || `Custom (${normalizedHex.toUpperCase()})`,
+          name: trimmedName || normalizedHex.toUpperCase(),
           isCustom: true
         }
       }
     }));
   }
 
-  // Handle uploading a photo for the currently selected part
   async function handlePhotoUpload(event) {
     const file = event.target.files?.[0];
     if (!file) return;
@@ -553,89 +234,79 @@ export default function ProductCustomizerStudio({
     })
     .filter(Boolean);
 
+  const selectedFinish =
+    FINISH_OPTIONS.find((f) => f.id === customization.finish) ||
+    FINISH_OPTIONS[0];
+
+  const priceRowSx = {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    gap: 2
+  };
+
   return (
     <Box
       sx={{
         display: "grid",
-        gridTemplateColumns: { xs: "1fr", md: "330px 1fr" },
+        gridTemplateColumns: { xs: "1fr", md: "310px 1fr" },
         gap: 3,
         alignItems: "start"
       }}
     >
-      {/* LEFT: LIVE PREVIEW & PRICE SUMMARY */}
+      {/* Left side: product image and summary */}
       <Box
         sx={{
           backgroundColor: "#F5F3ED",
-          borderRadius: 3,
+          borderRadius: 2,
           p: 2,
-          border: "1px solid #D1DAD5",
-          position: { md: "sticky" },
-          top: { md: 16 }
+          border: "1px solid #D1DAD5"
         }}
       >
-        <Stack
-          direction="row"
-          justifyContent="space-between"
-          alignItems="flex-start"
-          sx={{ mb: 1.2 }}
-        >
-          <Box>
-            <Typography
-              sx={{
-                fontSize: 10.5,
-                fontWeight: "bold",
-                letterSpacing: 1,
-                color: "#71877B",
-                textTransform: "uppercase"
-              }}
-            >
-              {category} • Preview
-            </Typography>
-            <Typography
-              sx={{
-                fontFamily: "Georgia, serif",
-                fontSize: 19,
-                fontWeight: "bold",
-                color: "#202C39",
-                lineHeight: 1.2
-              }}
-            >
-              {product.name}
-            </Typography>
-          </Box>
-          <Tooltip title="Reset all customizations">
-            <IconButton
-              size="small"
-              onClick={resetAll}
-              sx={{ color: "#71877B", "&:hover": { color: "#C47A5A" } }}
-            >
-              <RestartAltIcon fontSize="small" />
-            </IconButton>
-          </Tooltip>
-        </Stack>
-
-        <LiveProductMockup
-          product={product}
-          category={category}
-          customization={customization}
-          parts={parts}
+        <Box
+          component="img"
+          src={getAsset(product.image)}
+          alt={product.name}
+          sx={{
+            width: "100%",
+            height: 220,
+            objectFit: "cover",
+            borderRadius: 2,
+            mb: 1.5,
+            backgroundColor: "#FFFFFF"
+          }}
         />
 
-        {/* Selected Part Colour Swatches Summary */}
+        <Typography sx={{ fontSize: 12, color: "#71877B", fontWeight: "bold" }}>
+          {category}
+        </Typography>
         <Typography
           sx={{
-            fontSize: 11,
+            fontFamily: "Georgia, serif",
+            fontSize: 20,
             fontWeight: "bold",
             color: "#202C39",
-            mt: 2,
-            mb: 0.8,
-            letterSpacing: 0.5
+            mb: 0.5
           }}
         >
-          PARTS &amp; COLOURS
+          {product.name}
+        </Typography>
+        <Typography sx={{ fontSize: 13, color: "#46515A", mb: 2 }}>
+          Finish: <strong>{selectedFinish.label}</strong>
         </Typography>
 
-        <Stack spacing={0.7}>
+        <Typography
+          sx={{
+            fontSize: 12,
+            fontWeight: "bold",
+            color: "#202C39",
+            mb: 1
+          }}
+        >
+          Selected Colours
+        </Typography>
+
+        <Stack spacing={0.8}>
           {parts.map((part) => {
             const c = customization.partColors?.[part.id] || {
               hex: part.defaultHex,
@@ -652,61 +323,54 @@ export default function ProductCustomizerStudio({
                 sx={{
                   display: "flex",
                   alignItems: "center",
-                  justifyContent: "space-between",
+                  gap: 1.2,
                   px: 1.2,
-                  py: 0.7,
+                  py: 0.8,
                   borderRadius: 1.5,
                   cursor: "pointer",
                   backgroundColor: isSelected ? "#FFFFFF" : "transparent",
                   border: isSelected
                     ? "1.5px solid #C47A5A"
-                    : "1px solid #E2E9E2",
-                  transition: "0.2s",
-                  "&:hover": { backgroundColor: "#FFFFFF" }
+                    : "1px solid #D1DAD5"
                 }}
               >
-                <Stack direction="row" spacing={1} alignItems="center">
-                  <Box
-                    sx={{
-                      width: 18,
-                      height: 18,
-                      borderRadius: "50%",
-                      backgroundColor: c.hex,
-                      border: "1px solid rgba(32,44,57,0.3)",
-                      flexShrink: 0
-                    }}
-                  />
-                  <Box>
-                    <Typography
-                      sx={{ fontSize: 12, fontWeight: "bold", color: "#202C39" }}
-                    >
-                      {part.label}
-                    </Typography>
-                    <Typography sx={{ fontSize: 10.5, color: "#71877B" }}>
-                      {c.name} {c.isCustom ? "• Custom" : ""}
-                    </Typography>
-                  </Box>
-                </Stack>
-                {hasPhoto && (
-                  <PhotoCameraIcon sx={{ fontSize: 15, color: "#C47A5A" }} />
-                )}
+                <Box
+                  sx={{
+                    width: 18,
+                    height: 18,
+                    borderRadius: "50%",
+                    backgroundColor: c.hex,
+                    border: "1px solid rgba(32,44,57,0.3)",
+                    flexShrink: 0
+                  }}
+                />
+                <Box sx={{ flex: 1, minWidth: 0 }}>
+                  <Typography
+                    sx={{ fontSize: 12.5, fontWeight: "bold", color: "#202C39" }}
+                  >
+                    {part.label}
+                  </Typography>
+                  <Typography sx={{ fontSize: 11, color: "#71877B" }}>
+                    {c.name}
+                    {hasPhoto ? " (photo added)" : ""}
+                  </Typography>
+                </Box>
               </Box>
             );
           })}
         </Stack>
 
-        {/* Uploaded Photos Mini Strip */}
         {uploadedPhotoEntries.length > 0 && (
-          <Box sx={{ mt: 1.8 }}>
+          <Box sx={{ mt: 2 }}>
             <Typography
               sx={{
-                fontSize: 11,
+                fontSize: 12,
                 fontWeight: "bold",
                 color: "#202C39",
-                mb: 0.7
+                mb: 0.8
               }}
             >
-              ATTACHED PART PHOTOS ({uploadedPhotoEntries.length})
+              Added Photos ({uploadedPhotoEntries.length})
             </Typography>
             <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
               {uploadedPhotoEntries.map(({ part, photo }) => (
@@ -714,13 +378,12 @@ export default function ProductCustomizerStudio({
                   key={part.id}
                   sx={{
                     position: "relative",
-                    width: 48,
-                    height: 48,
+                    width: 50,
+                    height: 50,
                     borderRadius: 1.5,
                     overflow: "hidden",
-                    border: "1.5px solid #C47A5A"
+                    border: "1px solid #C47A5A"
                   }}
-                  title={`${part.label}: ${photo.fileName}`}
                 >
                   <Box
                     component="img"
@@ -733,10 +396,10 @@ export default function ProductCustomizerStudio({
                     onClick={() => removePartPhoto(part.id)}
                     sx={{
                       position: "absolute",
-                      top: -2,
-                      right: -2,
-                      p: 0.2,
-                      backgroundColor: "rgba(32,44,57,0.85)",
+                      top: 0,
+                      right: 0,
+                      p: 0.25,
+                      backgroundColor: "rgba(32,44,57,0.8)",
                       color: "#FFFFFF",
                       "&:hover": { backgroundColor: "#C0392B" }
                     }}
@@ -749,100 +412,117 @@ export default function ProductCustomizerStudio({
           </Box>
         )}
 
-        <Divider sx={{ my: 1.8, borderColor: "#D1DAD5" }} />
+        <Divider sx={{ my: 2, borderColor: "#D1DAD5" }} />
 
-        {/* Live Price Breakdown */}
-        <Stack spacing={0.6}>
-          <Stack direction="row" justifyContent="space-between">
-            <Typography sx={{ fontSize: 12.5, color: "#46515A" }}>
-              Base Product Price
+        <Stack spacing={1}>
+          <Box sx={priceRowSx}>
+            <Typography sx={{ fontSize: 13.5, color: "#46515A" }}>
+              Base Price
             </Typography>
-            <Typography sx={{ fontSize: 12.5, fontWeight: "bold" }}>
+            <Typography sx={{ fontSize: 13.5, fontWeight: "bold", color: "#202C39" }}>
               ₹{breakdown.basePrice}
             </Typography>
-          </Stack>
+          </Box>
+
           {breakdown.customColorFee > 0 && (
-            <Stack direction="row" justifyContent="space-between">
-              <Typography sx={{ fontSize: 12.5, color: "#46515A" }}>
+            <Box sx={priceRowSx}>
+              <Typography sx={{ fontSize: 13.5, color: "#46515A" }}>
                 Custom Colour
               </Typography>
-              <Typography sx={{ fontSize: 12.5, color: "#C47A5A" }}>
+              <Typography sx={{ fontSize: 13.5, color: "#C47A5A" }}>
                 +₹{breakdown.customColorFee}
               </Typography>
-            </Stack>
+            </Box>
           )}
+
           {breakdown.photoFee > 0 && (
-            <Stack direction="row" justifyContent="space-between">
-              <Typography sx={{ fontSize: 12.5, color: "#46515A" }}>
-                Photo Print ({breakdown.photoCount} part
-                {breakdown.photoCount > 1 ? "s" : ""})
+            <Box sx={priceRowSx}>
+              <Typography sx={{ fontSize: 13.5, color: "#46515A" }}>
+                Photo Print ({breakdown.photoCount})
               </Typography>
-              <Typography sx={{ fontSize: 12.5, color: "#C47A5A" }}>
+              <Typography sx={{ fontSize: 13.5, color: "#C47A5A" }}>
                 +₹{breakdown.photoFee}
               </Typography>
-            </Stack>
+            </Box>
           )}
+
           {breakdown.finishFee > 0 && (
-            <Stack direction="row" justifyContent="space-between">
-              <Typography sx={{ fontSize: 12.5, color: "#46515A" }}>
-                Finish
+            <Box sx={priceRowSx}>
+              <Typography sx={{ fontSize: 13.5, color: "#46515A" }}>
+                Finish ({selectedFinish.label})
               </Typography>
-              <Typography sx={{ fontSize: 12.5, color: "#C47A5A" }}>
+              <Typography sx={{ fontSize: 13.5, color: "#C47A5A" }}>
                 +₹{breakdown.finishFee}
               </Typography>
-            </Stack>
+            </Box>
           )}
+
           {breakdown.addonsTotal > 0 && (
-            <Stack direction="row" justifyContent="space-between">
-              <Typography sx={{ fontSize: 12.5, color: "#46515A" }}>
-                Extra Add-Ons ({customization.selectedAddons.length})
+            <Box sx={priceRowSx}>
+              <Typography sx={{ fontSize: 13.5, color: "#46515A" }}>
+                Extra Items ({customization.selectedAddons.length})
               </Typography>
-              <Typography sx={{ fontSize: 12.5, color: "#C47A5A" }}>
+              <Typography sx={{ fontSize: 13.5, color: "#C47A5A" }}>
                 +₹{breakdown.addonsTotal}
               </Typography>
-            </Stack>
+            </Box>
           )}
-          <Divider sx={{ my: 0.6, borderColor: "#D1DAD5" }} />
-          <Stack direction="row" justifyContent="space-between">
+
+          <Divider sx={{ my: 0.5, borderColor: "#D1DAD5" }} />
+
+          <Box sx={priceRowSx}>
             <Typography
               sx={{
                 fontFamily: "Georgia, serif",
                 fontWeight: "bold",
-                fontSize: 16,
+                fontSize: 17,
                 color: "#202C39"
               }}
             >
-              Total Price
+              Total
             </Typography>
             <Typography
               sx={{
                 fontWeight: "bold",
-                fontSize: 18,
+                fontSize: 19,
                 color: "#C47A5A"
               }}
             >
               ₹{breakdown.finalPrice}
             </Typography>
-          </Stack>
+          </Box>
         </Stack>
+
+        <Button
+          size="small"
+          onClick={resetAll}
+          sx={{
+            mt: 1.5,
+            color: "#71877B",
+            textTransform: "none",
+            px: 0,
+            "&:hover": { color: "#C47A5A" }
+          }}
+        >
+          Reset choices
+        </Button>
       </Box>
 
-      {/* RIGHT: INTERACTIVE CUSTOMIZER TABS */}
+      {/* Right side: tabs and inputs */}
       <Box>
         <Tabs
           value={activeTab}
           onChange={(_, next) => setActiveTab(next)}
-          variant="scrollable"
-          scrollButtons="auto"
           sx={{
-            mb: 2,
+            mb: 2.5,
             borderBottom: "2px solid #E2E9E2",
             "& .MuiTab-root": {
               fontFamily: "Georgia, serif",
               fontWeight: "bold",
               textTransform: "none",
-              fontSize: 14,
-              color: "#46515A"
+              fontSize: 15,
+              color: "#46515A",
+              mr: 1
             },
             "& .Mui-selected": {
               color: "#C47A5A !important"
@@ -853,86 +533,47 @@ export default function ProductCustomizerStudio({
             }
           }}
         >
-          <Tab
-            icon={<PaletteIcon fontSize="small" />}
-            iconPosition="start"
-            label="1. Colours & Parts"
-          />
-          <Tab
-            icon={<PhotoCameraIcon fontSize="small" />}
-            iconPosition="start"
-            label={`2. Photos on Parts (${uploadedPhotoEntries.length})`}
-          />
-          <Tab
-            icon={<CardGiftcardIcon fontSize="small" />}
-            iconPosition="start"
-            label={`3. Add-Ons & Extras (${customization.selectedAddons.length})`}
-          />
+          <Tab label="Colours" />
+          <Tab label={`Photos (${uploadedPhotoEntries.length})`} />
+          <Tab label={`Extra Items (${customization.selectedAddons.length})`} />
         </Tabs>
 
-        {/* PART SELECTOR PILLS (shared between Colours & Photos tabs) */}
+        {/* Part buttons */}
         {activeTab < 2 && (
-          <Box sx={{ mb: 2.2 }}>
+          <Box sx={{ mb: 2.5 }}>
             <Typography
               sx={{
-                fontSize: 12,
+                fontSize: 13,
                 fontWeight: "bold",
-                color: "#71877B",
-                textTransform: "uppercase",
-                letterSpacing: 0.7,
-                mb: 0.8
+                color: "#202C39",
+                mb: 1
               }}
             >
-              Select Part to Customize:
+              Choose part:
             </Typography>
             <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
               {parts.map((part) => {
                 const isSelected = part.id === selectedPartId;
-                const partColor = customization.partColors?.[part.id]?.hex;
-                const hasPhoto = Boolean(
-                  customization.partPhotos?.[part.id]?.dataUrl
-                );
-
                 return (
-                  <Chip
+                  <Button
                     key={part.id}
+                    size="small"
+                    variant={isSelected ? "contained" : "outlined"}
                     onClick={() => setSelectedPartId(part.id)}
-                    label={
-                      <Stack direction="row" spacing={0.7} alignItems="center">
-                        <Box
-                          sx={{
-                            width: 12,
-                            height: 12,
-                            borderRadius: "50%",
-                            bgcolor: partColor || part.defaultHex,
-                            border: "1px solid rgba(32,44,57,0.35)"
-                          }}
-                        />
-                        <span>{part.label}</span>
-                        {hasPhoto && (
-                          <PhotoCameraIcon
-                            sx={{
-                              fontSize: 13,
-                              color: isSelected ? "#FFFFFF" : "#C47A5A"
-                            }}
-                          />
-                        )}
-                      </Stack>
-                    }
                     sx={{
-                      cursor: "pointer",
-                      fontWeight: "bold",
-                      py: 2,
-                      backgroundColor: isSelected ? "#202C39" : "#F5F3ED",
+                      textTransform: "none",
+                      fontWeight: isSelected ? "bold" : "normal",
+                      backgroundColor: isSelected ? "#202C39" : "#FFFFFF",
                       color: isSelected ? "#FFFFFF" : "#202C39",
-                      border: isSelected
-                        ? "1.5px solid #202C39"
-                        : "1px solid #D1DAD5",
+                      borderColor: isSelected ? "#202C39" : "#D1DAD5",
                       "&:hover": {
-                        backgroundColor: isSelected ? "#202C39" : "#E2E9E2"
+                        backgroundColor: isSelected ? "#202C39" : "#F5F3ED",
+                        borderColor: "#71877B"
                       }
                     }}
-                  />
+                  >
+                    {part.label}
+                  </Button>
                 );
               })}
             </Stack>
@@ -942,7 +583,7 @@ export default function ProductCustomizerStudio({
           </Box>
         )}
 
-        {/* TAB 1: COLOURS & FINISH */}
+        {/* Colours Tab */}
         {activeTab === 0 && (
           <Box>
             <Typography
@@ -950,18 +591,18 @@ export default function ProductCustomizerStudio({
                 fontWeight: "bold",
                 fontSize: 14,
                 color: "#202C39",
-                mb: 1
+                mb: 1.2
               }}
             >
-              Preset Palette for {currentPart.label}
+              Colours for {currentPart.label}
             </Typography>
 
             <Box
               sx={{
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fill, minmax(112px, 1fr))",
-                gap: 1,
-                mb: 2.5
+                gridTemplateColumns: "repeat(auto-fill, minmax(125px, 1fr))",
+                gap: 1.2,
+                mb: 3
               }}
             >
               {PRESET_COLORS.map((preset) => {
@@ -977,46 +618,40 @@ export default function ProductCustomizerStudio({
                     sx={{
                       display: "flex",
                       alignItems: "center",
-                      gap: 0.9,
-                      p: 0.9,
-                      borderRadius: 2,
+                      gap: 1,
+                      px: 1.2,
+                      py: 1,
+                      borderRadius: 1.5,
                       cursor: "pointer",
-                      backgroundColor: isActive ? "#FDF2EC" : "#FFFFFF",
+                      backgroundColor: isActive ? "#F5F3ED" : "#FFFFFF",
                       border: isActive
                         ? "2px solid #C47A5A"
                         : "1px solid #D1DAD5",
-                      transition: "0.2s",
                       "&:hover": { borderColor: "#71877B" }
                     }}
                   >
                     <Box
                       sx={{
-                        width: 24,
-                        height: 24,
+                        width: 22,
+                        height: 22,
                         borderRadius: "50%",
                         bgcolor: preset.hex,
                         border: "1px solid rgba(32,44,57,0.25)",
                         flexShrink: 0,
                         display: "flex",
                         alignItems: "center",
-                        justifyContent: "center"
+                        justifyContent: "center",
+                        color: isDarkColor(preset.hex) ? "#FFFFFF" : "#202C39",
+                        fontSize: 12,
+                        fontWeight: "bold"
                       }}
                     >
-                      {isActive && (
-                        <CheckCircleIcon
-                          sx={{
-                            fontSize: 15,
-                            color: isDarkColor(preset.hex)
-                              ? "#FFFFFF"
-                              : "#202C39"
-                          }}
-                        />
-                      )}
+                      {isActive ? "✓" : ""}
                     </Box>
                     <Typography
                       sx={{
-                        fontSize: 11.5,
-                        fontWeight: isActive ? "bold" : 500,
+                        fontSize: 12,
+                        fontWeight: isActive ? "bold" : "normal",
                         color: "#202C39",
                         lineHeight: 1.2
                       }}
@@ -1028,51 +663,29 @@ export default function ProductCustomizerStudio({
               })}
             </Box>
 
-            {/* Custom colour picker */}
+            {/* Custom colour input */}
             <Box
               sx={{
                 p: 2,
-                borderRadius: 2.5,
+                borderRadius: 2,
                 backgroundColor: "#F5F3ED",
-                border: currentPartColor.isCustom
-                  ? "2px solid #C47A5A"
-                  : "1.5px dashed #71877B",
-                mb: 2.5
+                border: "1px solid #D1DAD5",
+                mb: 3
               }}
             >
-              <Stack
-                direction="row"
-                alignItems="center"
-                spacing={1}
-                sx={{ mb: 1 }}
+              <Typography
+                sx={{
+                  fontWeight: "bold",
+                  fontSize: 14,
+                  color: "#202C39",
+                  mb: 0.5
+                }}
               >
-                <ColorizeIcon sx={{ color: "#C47A5A", fontSize: 20 }} />
-                <Typography
-                  sx={{
-                    fontFamily: "Georgia, serif",
-                    fontWeight: "bold",
-                    fontSize: 15,
-                    color: "#202C39"
-                  }}
-                >
-                  Want a different colour?
-                </Typography>
-                <Chip
-                  size="small"
-                  label={`+₹${CUSTOM_COLOR_FEE}`}
-                  sx={{
-                    height: 20,
-                    fontSize: 10.5,
-                    backgroundColor: "#C47A5A",
-                    color: "#FFFFFF",
-                    fontWeight: "bold"
-                  }}
-                />
-              </Stack>
-
+                Other colour (+₹{CUSTOM_COLOR_FEE})
+              </Typography>
               <Typography sx={{ fontSize: 12.5, color: "#46515A", mb: 1.5 }}>
-                Pick any colour you like or type a colour name for{" "}
-                <strong>{currentPart.label}</strong>.
+                If the colour you want is not above, pick it or type the colour
+                name here.
               </Typography>
 
               <Stack
@@ -1088,8 +701,8 @@ export default function ProductCustomizerStudio({
                     gap: 1,
                     cursor: "pointer",
                     px: 1.2,
-                    py: 0.7,
-                    borderRadius: 1.5,
+                    py: 0.6,
+                    borderRadius: 1,
                     backgroundColor: "#FFFFFF",
                     border: "1px solid #D1DAD5"
                   }}
@@ -1097,28 +710,28 @@ export default function ProductCustomizerStudio({
                   <Box
                     component="input"
                     type="color"
-                    value={isHexColor(customHexDraft) ? customHexDraft : "#B76E79"}
+                    value={
+                      isHexColor(customHexDraft) ? customHexDraft : "#B76E79"
+                    }
                     onChange={(e) => {
                       setCustomHexDraft(e.target.value);
                       applyCustomColor(e.target.value, customNameDraft);
                     }}
                     sx={{
-                      width: 34,
-                      height: 30,
+                      width: 32,
+                      height: 28,
                       border: "none",
                       p: 0,
                       background: "transparent",
                       cursor: "pointer"
                     }}
                   />
-                  <Typography sx={{ fontSize: 12, fontWeight: "bold" }}>
-                    Pick Shade
-                  </Typography>
+                  <Typography sx={{ fontSize: 12 }}>Pick</Typography>
                 </Box>
 
                 <TextField
                   size="small"
-                  label="Hex Code"
+                  label="Hex"
                   value={customHexDraft}
                   onChange={(e) => {
                     const val = e.target.value;
@@ -1136,10 +749,10 @@ export default function ProductCustomizerStudio({
 
                 <TextField
                   size="small"
-                  label="Custom Colour Name (optional)"
+                  label="Colour name (optional)"
                   value={customNameDraft}
                   onChange={(e) => setCustomNameDraft(e.target.value)}
-                  placeholder="e.g., Sunset Lilac, Pastel Mint"
+                  placeholder="e.g. Light lavender"
                   sx={{ flex: 1, backgroundColor: "#FFFFFF" }}
                 />
 
@@ -1152,7 +765,6 @@ export default function ProductCustomizerStudio({
                   sx={{
                     backgroundColor: "#202C39",
                     color: "#FFFFFF",
-                    whiteSpace: "nowrap",
                     fontWeight: "bold",
                     "&:hover": { backgroundColor: "#C47A5A" }
                   }}
@@ -1167,31 +779,33 @@ export default function ProductCustomizerStudio({
                     fontSize: 12,
                     color: "#71877B",
                     fontWeight: "bold",
-                    mt: 1
+                    mt: 1.2
                   }}
                 >
-                  ✓ Custom shade applied: {currentPartColor.name} (
-                  {currentPartColor.hex})
+                  Selected: {currentPartColor.name} ({currentPartColor.hex})
                 </Typography>
               )}
             </Box>
 
-            {/* Surface Finish Selector */}
+            {/* Finish selection */}
             <Typography
               sx={{
                 fontWeight: "bold",
                 fontSize: 14,
                 color: "#202C39",
-                mb: 1
+                mb: 1.2
               }}
             >
-              Product Finish
+              Finish
             </Typography>
             <Box
               sx={{
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))",
-                gap: 1.2
+                gridTemplateColumns: {
+                  xs: "1fr",
+                  sm: "repeat(auto-fill, minmax(160px, 1fr))"
+                },
+                gap: 1.5
               }}
             >
               {FINISH_OPTIONS.map((finish) => {
@@ -1206,42 +820,43 @@ export default function ProductCustomizerStudio({
                       }))
                     }
                     sx={{
-                      p: 1.2,
-                      borderRadius: 2,
+                      p: 1.5,
+                      borderRadius: 1.5,
                       cursor: "pointer",
                       backgroundColor: selected ? "#202C39" : "#FFFFFF",
                       color: selected ? "#FFFFFF" : "#202C39",
                       border: selected
                         ? "1.5px solid #202C39"
                         : "1px solid #D1DAD5",
-                      transition: "0.2s",
-                      "&:hover": {
-                        borderColor: "#C47A5A"
-                      }
+                      "&:hover": { borderColor: "#C47A5A" }
                     }}
                   >
-                    <Stack
-                      direction="row"
-                      justifyContent="space-between"
-                      alignItems="center"
+                    <Box
+                      sx={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        gap: 1.5,
+                        mb: 0.4
+                      }}
                     >
-                      <Typography sx={{ fontWeight: "bold", fontSize: 13 }}>
+                      <Typography sx={{ fontWeight: "bold", fontSize: 13.5 }}>
                         {finish.label}
                       </Typography>
                       <Typography
                         sx={{
-                          fontSize: 11,
+                          fontSize: 12,
                           fontWeight: "bold",
-                          color: selected ? "#E2E9E2" : "#C47A5A"
+                          color: selected ? "#E2E9E2" : "#C47A5A",
+                          whiteSpace: "nowrap"
                         }}
                       >
                         {finish.price === 0 ? "Free" : `+₹${finish.price}`}
                       </Typography>
-                    </Stack>
+                    </Box>
                     <Typography
                       sx={{
-                        fontSize: 11,
-                        mt: 0.3,
+                        fontSize: 11.5,
                         color: selected ? "#D1DAD5" : "#71877B"
                       }}
                     >
@@ -1254,23 +869,13 @@ export default function ProductCustomizerStudio({
           </Box>
         )}
 
-        {/* TAB 2: PHOTOS ON PARTS */}
+        {/* Photos Tab */}
         {activeTab === 1 && (
           <Box>
-            <Alert
-              severity="info"
-              icon={<PhotoCameraIcon fontSize="small" />}
-              sx={{
-                mb: 2,
-                backgroundColor: "#E2E9E2",
-                color: "#202C39",
-                border: "1px solid #71877B"
-              }}
-            >
+            <Typography sx={{ fontSize: 13.5, color: "#46515A", mb: 2 }}>
               Add a photo to <strong>{currentPart.label}</strong> (+₹
-              {PHOTO_PRINT_FEE_PER_PART} per part). You can put different photos
-              on different parts.
-            </Alert>
+              {PHOTO_PRINT_FEE_PER_PART} per part).
+            </Typography>
 
             <input
               ref={fileInputRef}
@@ -1289,10 +894,8 @@ export default function ProductCustomizerStudio({
             <Box
               sx={{
                 p: 2.5,
-                borderRadius: 2.5,
-                border: currentPartPhoto
-                  ? "2px solid #C47A5A"
-                  : "2px dashed #71877B",
+                borderRadius: 2,
+                border: "1px dashed #71877B",
                 backgroundColor: "#F5F3ED",
                 textAlign: currentPartPhoto ? "left" : "center"
               }}
@@ -1308,12 +911,11 @@ export default function ProductCustomizerStudio({
                     src={currentPartPhoto.dataUrl}
                     alt={currentPart.label}
                     sx={{
-                      width: 120,
-                      height: 120,
-                      borderRadius: 2,
+                      width: 115,
+                      height: 115,
+                      borderRadius: 1.5,
                       objectFit: "cover",
-                      border: "2px solid #FFFFFF",
-                      boxShadow: "0 4px 12px rgba(32,44,57,0.18)"
+                      border: "1px solid #D1DAD5"
                     }}
                   />
                   <Box sx={{ flex: 1, width: "100%" }}>
@@ -1321,15 +923,15 @@ export default function ProductCustomizerStudio({
                       sx={{
                         fontWeight: "bold",
                         color: "#202C39",
-                        fontSize: 15
+                        fontSize: 14.5
                       }}
                     >
-                      Photo Attached to {currentPart.label}
+                      {currentPart.label}
                     </Typography>
                     <Typography
                       sx={{ fontSize: 12, color: "#71877B", mb: 1.5 }}
                     >
-                      File: {currentPartPhoto.fileName}
+                      {currentPartPhoto.fileName}
                     </Typography>
 
                     <Stack
@@ -1340,7 +942,7 @@ export default function ProductCustomizerStudio({
                       <TextField
                         select
                         size="small"
-                        label="Photo Placement"
+                        label="Position"
                         value={currentPartPhoto.placement || "front-panel"}
                         onChange={(e) =>
                           updatePhotoMeta(
@@ -1349,7 +951,7 @@ export default function ProductCustomizerStudio({
                             e.target.value
                           )
                         }
-                        sx={{ minWidth: 160, backgroundColor: "#FFFFFF" }}
+                        sx={{ minWidth: 155, backgroundColor: "#FFFFFF" }}
                       >
                         {PHOTO_PLACEMENTS.map((p) => (
                           <MenuItem key={p.id} value={p.id}>
@@ -1360,7 +962,7 @@ export default function ProductCustomizerStudio({
 
                       <TextField
                         size="small"
-                        label="Short Caption on Photo (optional)"
+                        label="Short text (optional)"
                         value={currentPartPhoto.caption || ""}
                         onChange={(e) =>
                           updatePhotoMeta(
@@ -1369,7 +971,7 @@ export default function ProductCustomizerStudio({
                             e.target.value
                           )
                         }
-                        placeholder="e.g., For Maya, Happy Birthday"
+                        placeholder="e.g. Happy Birthday"
                         sx={{ flex: 1, backgroundColor: "#FFFFFF" }}
                       />
                     </Stack>
@@ -1378,7 +980,6 @@ export default function ProductCustomizerStudio({
                       <Button
                         size="small"
                         variant="contained"
-                        startIcon={<UploadFileIcon />}
                         onClick={() => fileInputRef.current?.click()}
                         disabled={isUploading}
                         sx={{
@@ -1386,49 +987,42 @@ export default function ProductCustomizerStudio({
                           "&:hover": { backgroundColor: "#71877B" }
                         }}
                       >
-                        Replace Photo
+                        Change Photo
                       </Button>
                       <Button
                         size="small"
                         variant="outlined"
-                        startIcon={<DeleteIcon />}
                         onClick={() => removePartPhoto(currentPart.id)}
                         sx={{
                           color: "#C0392B",
-                          borderColor: "#C0392B",
-                          "&:hover": { backgroundColor: "#FDF2EC" }
+                          borderColor: "#C0392B"
                         }}
                       >
-                        Remove Photo
+                        Remove
                       </Button>
                     </Stack>
                   </Box>
                 </Stack>
               ) : (
                 <Box sx={{ py: 2 }}>
-                  <PhotoCameraIcon
-                    sx={{ fontSize: 42, color: "#71877B", mb: 1 }}
-                  />
                   <Typography
                     sx={{
                       fontFamily: "Georgia, serif",
                       fontSize: 16,
                       fontWeight: "bold",
                       color: "#202C39",
-                      mb: 0.5
+                      mb: 0.6
                     }}
                   >
-                    Upload a Photo for {currentPart.label}
+                    Add a photo for {currentPart.label}
                   </Typography>
                   <Typography
                     sx={{ fontSize: 12.5, color: "#46515A", mb: 2 }}
                   >
-                    PNG, JPG, or WEBP files work best. Great for gifts, names,
-                    or your own design.
+                    PNG, JPG, or WEBP image
                   </Typography>
                   <Button
                     variant="contained"
-                    startIcon={<UploadFileIcon />}
                     onClick={() => fileInputRef.current?.click()}
                     disabled={isUploading}
                     sx={{
@@ -1439,102 +1033,15 @@ export default function ProductCustomizerStudio({
                       "&:hover": { backgroundColor: "#202C39" }
                     }}
                   >
-                    {isUploading ? "Processing..." : "Choose Photo"}
+                    {isUploading ? "Loading..." : "Upload Photo"}
                   </Button>
                 </Box>
               )}
             </Box>
-
-            {/* Quick overview of all parts with photos */}
-            <Typography
-              sx={{
-                fontWeight: "bold",
-                fontSize: 13,
-                color: "#202C39",
-                mt: 2.5,
-                mb: 1
-              }}
-            >
-              All Customizable Parts Status
-            </Typography>
-            <Box
-              sx={{
-                display: "grid",
-                gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)" },
-                gap: 1.2
-              }}
-            >
-              {parts.map((part) => {
-                const photo = customization.partPhotos?.[part.id];
-                return (
-                  <Box
-                    key={part.id}
-                    onClick={() => setSelectedPartId(part.id)}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: 1.2,
-                      p: 1,
-                      borderRadius: 2,
-                      cursor: "pointer",
-                      backgroundColor:
-                        part.id === selectedPartId ? "#FDF2EC" : "#FFFFFF",
-                      border: photo
-                        ? "1.5px solid #C47A5A"
-                        : "1px solid #D1DAD5"
-                    }}
-                  >
-                    {photo ? (
-                      <Box
-                        component="img"
-                        src={photo.dataUrl}
-                        alt={part.label}
-                        sx={{
-                          width: 38,
-                          height: 38,
-                          borderRadius: 1,
-                          objectFit: "cover"
-                        }}
-                      />
-                    ) : (
-                      <Box
-                        sx={{
-                          width: 38,
-                          height: 38,
-                          borderRadius: 1,
-                          bgcolor: "#E2E9E2",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center"
-                        }}
-                      >
-                        <PhotoCameraIcon
-                          sx={{ fontSize: 18, color: "#71877B" }}
-                        />
-                      </Box>
-                    )}
-                    <Box sx={{ flex: 1 }}>
-                      <Typography
-                        sx={{
-                          fontSize: 12.5,
-                          fontWeight: "bold",
-                          color: "#202C39"
-                        }}
-                      >
-                        {part.label}
-                      </Typography>
-                      <Typography sx={{ fontSize: 11, color: "#71877B" }}>
-                        {photo ? "Photo attached" : "Click to add photo"}
-                      </Typography>
-                    </Box>
-                  </Box>
-                );
-              })}
-            </Box>
           </Box>
         )}
 
-        {/* TAB 3: ADD-ONS, ENGRAVING & SPECIAL NOTES */}
+        {/* Extras Tab */}
         {activeTab === 2 && (
           <Box>
             <Typography
@@ -1542,21 +1049,20 @@ export default function ProductCustomizerStudio({
                 fontWeight: "bold",
                 fontSize: 14,
                 color: "#202C39",
-                mb: 0.6
+                mb: 0.5
               }}
             >
-              Add Extra Items
+              Extra Items
             </Typography>
-            <Typography sx={{ fontSize: 12.5, color: "#71877B", mb: 1.5 }}>
-              You can add a gift box, engraving, photo card, or pouch along with
-              this product.
+            <Typography sx={{ fontSize: 13, color: "#71877B", mb: 1.8 }}>
+              Pick any extra items to include with this product.
             </Typography>
 
             <Box
               sx={{
                 display: "grid",
-                gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)" },
-                gap: 1.2,
+                gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" },
+                gap: 1.5,
                 mb: 2.5
               }}
             >
@@ -1570,15 +1076,13 @@ export default function ProductCustomizerStudio({
                       display: "flex",
                       alignItems: "flex-start",
                       gap: 1,
-                      p: 1.2,
-                      borderRadius: 2,
+                      p: 1.3,
+                      borderRadius: 1.5,
                       cursor: "pointer",
-                      backgroundColor: checked ? "#FDF2EC" : "#FFFFFF",
+                      backgroundColor: checked ? "#F5F3ED" : "#FFFFFF",
                       border: checked
                         ? "1.5px solid #C47A5A"
-                        : "1px solid #D1DAD5",
-                      transition: "0.2s",
-                      "&:hover": { borderColor: "#71877B" }
+                        : "1px solid #D1DAD5"
                     }}
                   >
                     <Checkbox
@@ -1591,15 +1095,17 @@ export default function ProductCustomizerStudio({
                       }}
                     />
                     <Box sx={{ flex: 1 }}>
-                      <Stack
-                        direction="row"
-                        justifyContent="space-between"
-                        alignItems="center"
-                        spacing={0.5}
+                      <Box
+                        sx={{
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          gap: 1
+                        }}
                       >
                         <Typography
                           sx={{
-                            fontSize: 12.5,
+                            fontSize: 13,
                             fontWeight: "bold",
                             color: "#202C39"
                           }}
@@ -1608,7 +1114,7 @@ export default function ProductCustomizerStudio({
                         </Typography>
                         <Typography
                           sx={{
-                            fontSize: 12,
+                            fontSize: 12.5,
                             fontWeight: "bold",
                             color: "#C47A5A",
                             whiteSpace: "nowrap"
@@ -1616,8 +1122,8 @@ export default function ProductCustomizerStudio({
                         >
                           +₹{addon.price}
                         </Typography>
-                      </Stack>
-                      <Typography sx={{ fontSize: 11, color: "#46515A", mt: 0.3 }}>
+                      </Box>
+                      <Typography sx={{ fontSize: 11.5, color: "#46515A", mt: 0.3 }}>
                         {addon.description}
                       </Typography>
                     </Box>
@@ -1631,17 +1137,17 @@ export default function ProductCustomizerStudio({
                 fontWeight: "bold",
                 fontSize: 14,
                 color: "#202C39",
-                mb: 1
+                mb: 1.2
               }}
             >
-              Personal Text &amp; Special Instructions
+              Name or Note
             </Typography>
 
-            <Stack spacing={1.5}>
+            <Stack spacing={1.8}>
               <TextField
                 fullWidth
                 size="small"
-                label="Engraved Name / Label Text / Initials"
+                label="Name / initials on product"
                 value={customization.engravingText}
                 onChange={(e) =>
                   setCustomization((prev) => ({
@@ -1649,15 +1155,15 @@ export default function ProductCustomizerStudio({
                     engravingText: e.target.value.slice(0, 32)
                   }))
                 }
-                placeholder="e.g., A. Sharma • Happy Birthday!"
-                helperText={`${customization.engravingText.length}/32 characters (shown live on the preview label!)`}
+                placeholder="e.g. Priya"
+                helperText={`${customization.engravingText.length}/32`}
               />
 
               <TextField
                 fullWidth
                 multiline
                 minRows={3}
-                label="Special Requests / Extra Details"
+                label="Any other note"
                 value={customization.notes}
                 onChange={(e) =>
                   setCustomization((prev) => ({
@@ -1665,82 +1171,66 @@ export default function ProductCustomizerStudio({
                     notes: e.target.value
                   }))
                 }
-                placeholder="Tell us if you need a specific colour mix, exact photo position, scent/tint preference, or gift message..."
+                placeholder="Write any colour, photo, or gift message here..."
               />
             </Stack>
           </Box>
         )}
 
-        {/* ACTION BAR */}
+        {/* Action buttons */}
         <Divider sx={{ my: 2.5, borderColor: "#E2E9E2" }} />
 
         <Stack
           direction={{ xs: "column", sm: "row" }}
           spacing={1.2}
-          justifyContent="space-between"
-          alignItems={{ xs: "stretch", sm: "center" }}
+          justifyContent="flex-end"
         >
-          <Stack direction="row" spacing={1} alignItems="center">
-            <AutoAwesomeIcon sx={{ color: "#C47A5A", fontSize: 18 }} />
-            <Typography sx={{ fontSize: 12.5, color: "#46515A" }}>
-              Your choices will be saved with this order.
-            </Typography>
-          </Stack>
-
-          <Stack
-            direction={{ xs: "column", sm: "row" }}
-            spacing={1.2}
-            justifyContent="flex-end"
-          >
-            {onCancel && (
-              <Button
-                variant="outlined"
-                onClick={onCancel}
-                sx={{
-                  borderColor: "#71877B",
-                  color: "#202C39",
-                  fontWeight: "bold"
-                }}
-              >
-                Cancel
-              </Button>
-            )}
-
-            {showFavouriteButton && onSaveToFavourites && (
-              <Button
-                variant="outlined"
-                startIcon={<FavoriteBorderIcon />}
-                onClick={() => onSaveToFavourites(customization)}
-                sx={{
-                  borderColor: "#C47A5A",
-                  color: "#C47A5A",
-                  fontWeight: "bold",
-                  "&:hover": {
-                    borderColor: "#202C39",
-                    backgroundColor: "#F5F3ED"
-                  }
-                }}
-              >
-                Save Design
-              </Button>
-            )}
-
+          {onCancel && (
             <Button
-              variant="contained"
-              startIcon={<ShoppingBagIcon />}
-              onClick={() => onSaveToCart(customization, breakdown)}
+              variant="outlined"
+              onClick={onCancel}
               sx={{
-                backgroundColor: "#C47A5A",
-                color: "#FFFFFF",
-                fontWeight: "bold",
-                px: 3,
-                py: 1.1,
-                "&:hover": { backgroundColor: "#202C39" }
+                borderColor: "#71877B",
+                color: "#202C39",
+                fontWeight: "bold"
               }}
             >
-              {saveLabel} — ₹{breakdown.finalPrice}
+              Cancel
             </Button>
-          </Stack>
+          )}
+
+          {showFavouriteButton && onSaveToFavourites && (
+            <Button
+              variant="outlined"
+              onClick={() => onSaveToFavourites(customization)}
+              sx={{
+                borderColor: "#C47A5A",
+                color: "#C47A5A",
+                fontWeight: "bold",
+                "&:hover": {
+                  borderColor: "#202C39",
+                  backgroundColor: "#F5F3ED"
+                }
+              }}
+            >
+              Save to Favourites
+            </Button>
+          )}
+
+          <Button
+            variant="contained"
+            onClick={() => onSaveToCart(customization, breakdown)}
+            sx={{
+              backgroundColor: "#C47A5A",
+              color: "#FFFFFF",
+              fontWeight: "bold",
+              px: 3,
+              py: 1.1,
+              "&:hover": { backgroundColor: "#202C39" }
+            }}
+          >
+            {saveLabel} (₹{breakdown.finalPrice})
+          </Button>
         </Stack>
       </Box>
     </Box>

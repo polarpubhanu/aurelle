@@ -15,7 +15,6 @@ import {
 } from "@mui/material";
 
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
 import PaletteIcon from "@mui/icons-material/Palette";
 import PhotoCameraIcon from "@mui/icons-material/PhotoCamera";
 import CardGiftcardIcon from "@mui/icons-material/CardGiftcard";
@@ -686,7 +685,6 @@ function Homepage() {
                 </Button>
                 <Button
                   variant="outlined"
-                  startIcon={<AutoAwesomeIcon sx={{ fontSize: 16 }} />}
                   onClick={() =>
                     setCustomizerProduct({
                       name: product.name,
@@ -863,7 +861,6 @@ function Homepage() {
                 </Button>
                 <Button
                   variant="outlined"
-                  startIcon={<AutoAwesomeIcon sx={{ fontSize: 16 }} />}
                   onClick={() =>
                     setCustomizerProduct({
                       name: product.name,
@@ -1111,7 +1108,6 @@ function Homepage() {
           <Button
             component={Link}
             to="/customize"
-            startIcon={<AutoAwesomeIcon />}
             sx={{
               backgroundColor: "#C47A5A",
               color: "#FFFFFF",

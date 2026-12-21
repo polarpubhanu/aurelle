@@ -4,18 +4,11 @@ import {
   Typography,
   Button,
   Card,
-  Chip,
   Stack,
   Divider,
   TextField,
   Alert
 } from "@mui/material";
-import PaletteIcon from "@mui/icons-material/Palette";
-import PhotoCameraIcon from "@mui/icons-material/PhotoCamera";
-import CardGiftcardIcon from "@mui/icons-material/CardGiftcard";
-import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
-import UploadFileIcon from "@mui/icons-material/UploadFile";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import { useLocation, useNavigate } from "react-router-dom";
 import ProductCustomizerStudio from "../Components/ProductCustomizerStudio";
 import Footer from "../Components/Footer";
@@ -47,10 +40,10 @@ export default function Customizepage() {
       );
       if (found) return found;
     }
-    return CATALOG_PRODUCTS[2]; // Vitamin C Face Serum default
+    return CATALOG_PRODUCTS[2];
   });
 
-  // Custom request form state
+  // Extra request form state
   const [reqName, setReqName] = useState("");
   const [reqEmail, setReqEmail] = useState("");
   const [reqColor, setReqColor] = useState("");
@@ -74,7 +67,7 @@ export default function Customizepage() {
       const dataUrl = await readAndCompressImage(file);
       setReqPhoto({ dataUrl, fileName: file.name });
     } catch (err) {
-      setReqError(err.message || "Could not upload reference photo.");
+      setReqError(err.message || "Could not upload photo.");
     } finally {
       if (event.target) event.target.value = "";
     }
@@ -86,9 +79,7 @@ export default function Customizepage() {
     setReqSuccess("");
 
     if (!reqName.trim() || !reqParts.trim()) {
-      setReqError(
-        "Please enter your name and describe which parts or colours you want customized."
-      );
+      setReqError("Please enter your name and write what you want changed.");
       return;
     }
 
@@ -102,9 +93,7 @@ export default function Customizepage() {
       referencePhoto: reqPhoto
     });
 
-    setReqSuccess(
-      `Request ${saved.id} saved. We'll review your custom details soon.`
-    );
+    setReqSuccess(`Saved request ${saved.id}.`);
     setReqColor("");
     setReqParts("");
     setReqExtras("");
@@ -121,110 +110,41 @@ export default function Customizepage() {
         overflowX: "hidden"
       }}
     >
-      {/* HERO BANNER */}
+      {/* Simple page heading matching other pages */}
       <Box
         sx={{
-          backgroundColor: "#202C39",
-          color: "#FFFFFF",
-          py: { xs: 4, md: 6 },
-          px: { xs: 2, md: 5 },
-          textAlign: "center"
+          textAlign: "center",
+          backgroundColor: "#E2E9E2",
+          py: { xs: 4, md: 5 },
+          px: 2
         }}
       >
-        <Chip
-          icon={<AutoAwesomeIcon sx={{ color: "#FFFFFF !important" }} />}
-          label="CUSTOMIZE"
-          sx={{
-            backgroundColor: "#C47A5A",
-            color: "#FFFFFF",
-            fontWeight: "bold",
-            letterSpacing: 1,
-            mb: 2
-          }}
-        />
-
         <Typography
           component="h1"
           sx={{
             fontFamily: "Georgia, serif",
-            fontSize: { xs: 26, sm: 34, md: 42 },
+            fontSize: { xs: 28, md: 38 },
+            color: "#202C39",
             fontWeight: "bold",
-            mb: 1.5
+            mb: 1
           }}
         >
-          Customize Your Product
+          CUSTOMIZE PRODUCTS
         </Typography>
-
         <Typography
           sx={{
-            maxWidth: 700,
+            maxWidth: 640,
             mx: "auto",
-            color: "#D1DAD5",
-            fontSize: { xs: 14, md: 17 },
-            lineHeight: 1.7,
-            mb: 3.5
+            fontSize: { xs: 14, md: 16 },
+            color: "#46515A"
           }}
         >
-          Change colours for each part, add a photo on the label, cap, or box,
-          and pick extra items like a gift box, name engraving, or card.
+          Pick a product below to change colours, add photos on parts, or
+          include extra items with your order.
         </Typography>
-
-        <Box
-          sx={{
-            maxWidth: 960,
-            mx: "auto",
-            display: "grid",
-            gridTemplateColumns: { xs: "1fr", sm: "repeat(3, 1fr)" },
-            gap: 2
-          }}
-        >
-          {[
-            {
-              icon: <PaletteIcon sx={{ color: "#C47A5A", fontSize: 28 }} />,
-              title: "Pick Your Colours",
-              text: "Choose from our colours or pick your own shade for each part."
-            },
-            {
-              icon: <PhotoCameraIcon sx={{ color: "#C47A5A", fontSize: 28 }} />,
-              title: "Add Photos",
-              text: "Upload a photo to put on the label, lid, bottle, or box."
-            },
-            {
-              icon: <CardGiftcardIcon sx={{ color: "#C47A5A", fontSize: 28 }} />,
-              title: "Extra Items",
-              text: "Add engraving, ribbon, pouch, gift box, or a greeting card."
-            }
-          ].map((feature) => (
-            <Box
-              key={feature.title}
-              sx={{
-                backgroundColor: "rgba(255,255,255,0.08)",
-                border: "1px solid rgba(209,218,213,0.22)",
-                borderRadius: 2.5,
-                p: 2.2
-              }}
-            >
-              {feature.icon}
-              <Typography
-                sx={{
-                  fontFamily: "Georgia, serif",
-                  fontWeight: "bold",
-                  fontSize: 16,
-                  mt: 0.8,
-                  mb: 0.5
-                }}
-              >
-                {feature.title}
-              </Typography>
-              <Typography sx={{ fontSize: 13, color: "#D1DAD5" }}>
-                {feature.text}
-              </Typography>
-            </Box>
-          ))}
-        </Box>
       </Box>
 
-      {/* STEP 1: SELECT PRODUCT TO CUSTOMIZE */}
+      {/* Product list */}
       <Box
         sx={{
           maxWidth: 1320,
@@ -241,48 +161,41 @@ export default function Customizepage() {
           spacing={2}
           sx={{ mb: 2 }}
         >
-          <Box>
-            <Typography
-              sx={{
-                color: "#71877B",
-                fontWeight: "bold",
-                fontSize: 12,
-                letterSpacing: 1
-              }}
-            >
-              STEP 1 OF 2
-            </Typography>
-            <Typography
-              sx={{
-                fontFamily: "Georgia, serif",
-                fontSize: { xs: 22, md: 26 },
-                fontWeight: "bold",
-                color: "#202C39"
-              }}
-            >
-              Choose a Product to Customize
-            </Typography>
-          </Box>
+          <Typography
+            sx={{
+              fontFamily: "Georgia, serif",
+              fontSize: { xs: 21, md: 24 },
+              fontWeight: "bold",
+              color: "#202C39"
+            }}
+          >
+            Choose a Product
+          </Typography>
 
           <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
-            {CATEGORIES.map((cat) => (
-              <Chip
-                key={cat}
-                label={cat}
-                onClick={() => setCategoryFilter(cat)}
-                sx={{
-                  cursor: "pointer",
-                  fontWeight: "bold",
-                  backgroundColor:
-                    categoryFilter === cat ? "#202C39" : "#E2E9E2",
-                  color: categoryFilter === cat ? "#FFFFFF" : "#202C39",
-                  "&:hover": {
-                    backgroundColor:
-                      categoryFilter === cat ? "#202C39" : "#D1DAD5"
-                  }
-                }}
-              />
-            ))}
+            {CATEGORIES.map((cat) => {
+              const active = categoryFilter === cat;
+              return (
+                <Button
+                  key={cat}
+                  size="small"
+                  variant={active ? "contained" : "outlined"}
+                  onClick={() => setCategoryFilter(cat)}
+                  sx={{
+                    textTransform: "none",
+                    fontWeight: active ? "bold" : "normal",
+                    backgroundColor: active ? "#202C39" : "#FFFFFF",
+                    color: active ? "#FFFFFF" : "#202C39",
+                    borderColor: active ? "#202C39" : "#D1DAD5",
+                    "&:hover": {
+                      backgroundColor: active ? "#202C39" : "#E2E9E2"
+                    }
+                  }}
+                >
+                  {cat}
+                </Button>
+              );
+            })}
           </Stack>
         </Stack>
 
@@ -291,12 +204,7 @@ export default function Customizepage() {
             display: "flex",
             gap: 1.5,
             overflowX: "auto",
-            pb: 1.5,
-            "&::-webkit-scrollbar": { height: 6 },
-            "&::-webkit-scrollbar-thumb": {
-              backgroundColor: "#C47A5A",
-              borderRadius: 3
-            }
+            pb: 1.5
           }}
         >
           {visibleProducts.map((product) => {
@@ -309,34 +217,16 @@ export default function Customizepage() {
                   minWidth: 165,
                   maxWidth: 165,
                   p: 1.2,
-                  borderRadius: 2.5,
+                  borderRadius: 2,
                   cursor: "pointer",
                   flexShrink: 0,
                   backgroundColor: isSelected ? "#FDF2EC" : "#FFFFFF",
                   border: isSelected
                     ? "2px solid #C47A5A"
                     : "1px solid #D1DAD5",
-                  position: "relative",
-                  transition: "0.2s",
-                  "&:hover": {
-                    transform: "translateY(-3px)",
-                    boxShadow: 3
-                  }
+                  "&:hover": { borderColor: "#71877B" }
                 }}
               >
-                {isSelected && (
-                  <CheckCircleIcon
-                    sx={{
-                      position: "absolute",
-                      top: 6,
-                      right: 6,
-                      color: "#C47A5A",
-                      bgcolor: "#FFFFFF",
-                      borderRadius: "50%",
-                      fontSize: 20
-                    }}
-                  />
-                )}
                 <Box
                   component="img"
                   src={getAsset(product.image)}
@@ -351,10 +241,9 @@ export default function Customizepage() {
                 />
                 <Typography
                   sx={{
-                    fontSize: 10,
+                    fontSize: 10.5,
                     color: "#71877B",
-                    fontWeight: "bold",
-                    textTransform: "uppercase"
+                    fontWeight: "bold"
                   }}
                 >
                   {product.category}
@@ -386,7 +275,7 @@ export default function Customizepage() {
         </Box>
       </Box>
 
-      {/* STEP 2: CUSTOMIZE FORM */}
+      {/* Main customize form */}
       <Box
         sx={{
           maxWidth: 1320,
@@ -395,36 +284,24 @@ export default function Customizepage() {
           py: 2
         }}
       >
-        <Box sx={{ mb: 2 }}>
-          <Typography
-            sx={{
-              color: "#71877B",
-              fontWeight: "bold",
-              fontSize: 12,
-              letterSpacing: 1
-            }}
-          >
-            STEP 2 OF 2
-          </Typography>
-          <Typography
-            sx={{
-              fontFamily: "Georgia, serif",
-              fontSize: { xs: 22, md: 26 },
-              fontWeight: "bold",
-              color: "#202C39"
-            }}
-          >
-            Customize {selectedProduct.name}
-          </Typography>
-        </Box>
+        <Typography
+          sx={{
+            fontFamily: "Georgia, serif",
+            fontSize: { xs: 21, md: 24 },
+            fontWeight: "bold",
+            color: "#202C39",
+            mb: 2
+          }}
+        >
+          Customize {selectedProduct.name}
+        </Typography>
 
         <Card
           sx={{
-            p: { xs: 2, md: 3.5 },
-            borderRadius: 3,
+            p: { xs: 2, md: 3 },
+            borderRadius: 2,
             backgroundColor: "#FFFFFF",
-            border: "1px solid #D1DAD5",
-            boxShadow: "0 8px 24px rgba(32,44,57,0.08)"
+            border: "1px solid #D1DAD5"
           }}
         >
           <ProductCustomizerStudio
@@ -436,14 +313,14 @@ export default function Customizepage() {
             onSaveToFavourites={(customization) => {
               toggleFavourite(selectedProduct, customization);
             }}
-            saveLabel="Add Customized & Go to Cart"
+            saveLabel="Add to Cart"
           />
         </Card>
       </Box>
 
       <Divider sx={{ my: 4, borderColor: "#D1DAD5" }} />
 
-      {/* SPECIAL REQUEST SECTION */}
+      {/* Extra custom request form */}
       <Box
         sx={{
           backgroundColor: "#E2E9E2",
@@ -451,41 +328,41 @@ export default function Customizepage() {
           px: { xs: 2, md: 4 }
         }}
       >
-        <Box sx={{ maxWidth: 1050, mx: "auto" }}>
+        <Box sx={{ maxWidth: 1000, mx: "auto" }}>
           <Typography
             sx={{
               textAlign: "center",
               fontFamily: "Georgia, serif",
-              fontSize: { xs: 23, md: 28 },
+              fontSize: { xs: 22, md: 27 },
               fontWeight: "bold",
               color: "#202C39",
               mb: 1
             }}
           >
-            Need Something Else?
+            Need Something Different?
           </Typography>
           <Typography
             sx={{
               textAlign: "center",
               color: "#46515A",
               fontSize: 15,
-              maxWidth: 660,
+              maxWidth: 640,
               mx: "auto",
-              mb: 3.5
+              mb: 3
             }}
           >
-            If you want a different colour, a custom photo layout, or extra
-            gift items for a birthday or event, tell us here.
+            If you want another colour, photo position, or extra gift items,
+            write it here.
           </Typography>
 
           <Card
             component="form"
             onSubmit={handleCustomRequestSubmit}
             sx={{
-              p: { xs: 2.5, md: 4 },
-              borderRadius: 3,
+              p: { xs: 2.5, md: 3.5 },
+              borderRadius: 2,
               backgroundColor: "#FFFFFF",
-              boxShadow: "0 6px 18px rgba(32,44,57,0.08)"
+              border: "1px solid #D1DAD5"
             }}
           >
             {reqError && (
@@ -512,7 +389,6 @@ export default function Customizepage() {
                 size="small"
                 value={reqName}
                 onChange={(e) => setReqName(e.target.value)}
-                placeholder="Enter your name"
                 fullWidth
               />
               <TextField
@@ -520,23 +396,22 @@ export default function Customizepage() {
                 size="small"
                 value={reqEmail}
                 onChange={(e) => setReqEmail(e.target.value)}
-                placeholder="you@example.com"
                 fullWidth
               />
               <TextField
-                label="Desired Colour / Shade (not listed?)"
+                label="Colour you want"
                 size="small"
                 value={reqColor}
                 onChange={(e) => setReqColor(e.target.value)}
-                placeholder="e.g., Pastel Emerald #66B2A0 or Champagne Rose"
+                placeholder="e.g. Light pink, mint green"
                 fullWidth
               />
               <TextField
-                label="Extra Things to Include"
+                label="Extra items"
                 size="small"
                 value={reqExtras}
                 onChange={(e) => setReqExtras(e.target.value)}
-                placeholder="e.g., Photo card, mini pouch, gift wrap, ribbon"
+                placeholder="e.g. Gift box, photo card"
                 fullWidth
               />
             </Box>
@@ -545,10 +420,10 @@ export default function Customizepage() {
               fullWidth
               multiline
               minRows={3}
-              label="Describe Which Parts Need Custom Colours / Photos *"
+              label="What changes do you need? *"
               value={reqParts}
               onChange={(e) => setReqParts(e.target.value)}
-              placeholder={`e.g., For ${selectedProduct.name}, make the cap pearl white, body dusty lilac, and print this photo on the front label & box lid...`}
+              placeholder={`Write the colours or photos you want for ${selectedProduct.name}...`}
               sx={{ mb: 2 }}
             />
 
@@ -568,7 +443,6 @@ export default function Customizepage() {
                 />
                 <Button
                   variant="outlined"
-                  startIcon={<UploadFileIcon />}
                   onClick={() => refPhotoInput.current?.click()}
                   sx={{
                     borderColor: "#71877B",
@@ -576,7 +450,7 @@ export default function Customizepage() {
                     fontWeight: "bold"
                   }}
                 >
-                  {reqPhoto ? "Change Reference Photo" : "Upload Reference Photo"}
+                  {reqPhoto ? "Change Photo" : "Upload Photo"}
                 </Button>
                 {reqPhoto && (
                   <Stack direction="row" spacing={1} alignItems="center">
@@ -611,12 +485,11 @@ export default function Customizepage() {
                   "&:hover": { backgroundColor: "#202C39" }
                 }}
               >
-                Save Custom Request
+                Save Request
               </Button>
             </Stack>
           </Card>
 
-          {/* SAVED CUSTOM REQUESTS */}
           {customRequests.length > 0 && (
             <Box sx={{ mt: 4 }}>
               <Typography
@@ -628,7 +501,7 @@ export default function Customizepage() {
                   mb: 2
                 }}
               >
-                Your Saved Custom Requests ({customRequests.length})
+                Saved Requests ({customRequests.length})
               </Typography>
               <Box
                 sx={{
@@ -642,7 +515,7 @@ export default function Customizepage() {
                     key={req.id}
                     sx={{
                       p: 2,
-                      borderRadius: 2.5,
+                      borderRadius: 2,
                       backgroundColor: "#FFFFFF",
                       borderLeft: "4px solid #C47A5A"
                     }}
@@ -654,8 +527,8 @@ export default function Customizepage() {
                           src={req.referencePhoto.dataUrl}
                           alt={req.productName}
                           sx={{
-                            width: 64,
-                            height: 64,
+                            width: 60,
+                            height: 60,
                             borderRadius: 1.5,
                             objectFit: "cover",
                             border: "1px solid #D1DAD5"
@@ -663,31 +536,15 @@ export default function Customizepage() {
                         />
                       )}
                       <Box sx={{ flex: 1 }}>
-                        <Stack
-                          direction="row"
-                          justifyContent="space-between"
-                          alignItems="center"
+                        <Typography
+                          sx={{
+                            fontWeight: "bold",
+                            fontSize: 12.5,
+                            color: "#C47A5A"
+                          }}
                         >
-                          <Typography
-                            sx={{
-                              fontWeight: "bold",
-                              fontSize: 13,
-                              color: "#C47A5A"
-                            }}
-                          >
-                            {req.id} • {req.createdAt}
-                          </Typography>
-                          <Chip
-                            size="small"
-                            label="Saved"
-                            sx={{
-                              height: 18,
-                              fontSize: 10,
-                              backgroundColor: "#E2E9E2",
-                              color: "#202C39"
-                            }}
-                          />
-                        </Stack>
+                          {req.id} • {req.createdAt}
+                        </Typography>
                         <Typography
                           sx={{
                             fontFamily: "Georgia, serif",
@@ -696,19 +553,19 @@ export default function Customizepage() {
                             fontSize: 15
                           }}
                         >
-                          {req.productName} — {req.customerName}
+                          {req.productName} - {req.customerName}
                         </Typography>
                         {req.desiredColor && (
                           <Typography sx={{ fontSize: 12.5, color: "#46515A" }}>
-                            <strong>Shade:</strong> {req.desiredColor}
+                            Colour: {req.desiredColor}
                           </Typography>
                         )}
                         <Typography sx={{ fontSize: 12.5, color: "#46515A" }}>
-                          <strong>Parts:</strong> {req.partsDetails}
+                          Details: {req.partsDetails}
                         </Typography>
                         {req.extrasDetails && (
                           <Typography sx={{ fontSize: 12.5, color: "#71877B" }}>
-                            <strong>Extras:</strong> {req.extrasDetails}
+                            Extras: {req.extrasDetails}
                           </Typography>
                         )}
                       </Box>
