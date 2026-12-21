@@ -7,7 +7,6 @@ import {
   Card,
   CardMedia,
   CardContent,
-  Grid,
   Divider,
   Accordion,
   AccordionSummary,

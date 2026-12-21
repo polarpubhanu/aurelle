@@ -355,7 +355,7 @@ function Cartpage() {
                     onChange={(event) =>
                       updateQuantity(item.id, event.target.value)
                     }
-                    inputProps={{ min: 1 }}
+                    slotProps={{ htmlInput: { min: 1 } }}
                     sx={{
                       width: 75,
                       "& .MuiOutlinedInput-root": {
