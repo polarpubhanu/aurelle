@@ -10,6 +10,7 @@ import Contactpage from "../Pages/Contactpage";
 import Cartpage from "../Pages/Cartpage";
 import Favouritespage from "../Pages/Favouritespage";
 import Loginpage from "../Pages/Loginpage";
+import ChangePasswordpage from "../Pages/ChangePasswordpage";
 import Profilepage from "../Pages/Profilepage";
 import CreateAccountpage from "../Pages/CreateAccountpage";
 import InfoPage from "../Pages/InfoPage";
@@ -25,6 +26,7 @@ function AppRoutes() {
       <Route path="/cart" element={<Cartpage />} />
       <Route path="/favourites" element={<Favouritespage />} />
       <Route path="/login" element={<Loginpage />} />
+      <Route path="/change-password" element={<ChangePasswordpage />} />
       <Route path="/profile" element={<Profilepage />} />
       <Route path="/create-account" element={<CreateAccountpage />} />
 

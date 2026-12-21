@@ -125,35 +125,6 @@ function Login() {
   }
 
 
-  // FORGOT PASSWORD FUNCTION
-  function forgotPasswordPrompt() {
-
-    const resetEmail = window.prompt(
-      "Enter your registered email address for password help:"
-    );
-
-    if (resetEmail === null) {
-      return;
-    }
-
-    const trimmedResetEmail = resetEmail.trim();
-
-    if (!trimmedResetEmail) {
-      setEmailError("Email address is required for password help.");
-      setSuccessMessage("");
-    } else if (!emailPattern.test(trimmedResetEmail)) {
-      setEmailError("Please enter a valid email address.");
-      setSuccessMessage("");
-    } else {
-      setSuccessMessage(
-        "Password reset instructions are ready for " + trimmedResetEmail + "."
-      );
-
-      setEmailError("");
-    }
-  }
-
-
   // TOGGLE PASSWORD VISIBILITY
   function handlePasswordVisibility() {
 
@@ -694,7 +665,8 @@ function Login() {
             />
 
             <Button
-              onClick={forgotPasswordPrompt}
+              component={Link}
+              to="/change-password?mode=forgot"
               sx={{
                 color: "#C47A5A",
                 fontWeight: "bold",

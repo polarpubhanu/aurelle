@@ -121,25 +121,7 @@ function Profile() {
     }
   };
 
-  // CHANGE PASSWORD
-  const changePasswordPrompt = () => {
-    const newPass = window.prompt("Enter your new password:");
-
-    const passwordPattern =
-      /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,}$/;
-
-    if (newPass === null) {
-      return;
-    }
-
-    if (!passwordPattern.test(newPass)) {
-      window.alert(
-        "Password must be at least 8 characters with one uppercase letter, one lowercase letter, and one number."
-      );
-    } else {
-      window.alert("Your new password has been updated successfully.");
-    }
-  };
+  // CHANGE PASSWORD REDIRECT (handled inside /change-password page)
 
   // REORDER PRODUCT
   const reorderProduct = (productName) => {
@@ -621,7 +603,8 @@ function Profile() {
 
             <Box sx={{ display: "flex", flexDirection: "column" }}>
               <Button
-                onClick={changePasswordPrompt}
+                component={Link}
+                to="/change-password"
                 sx={{
                   justifyContent: "flex-start",
                   color: "#202C39",
