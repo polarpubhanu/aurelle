@@ -643,6 +643,27 @@ function Cartpage() {
             description: "Fresh and glowing skin",
             price: 399,
             image: "facemask.png"
+          },
+          {
+            name: "Rosewater Glow Toner",
+            category: "Skincare",
+            description: "Brightening hibiscus & rosewater",
+            price: 349,
+            image: "toner.jpg"
+          },
+          {
+            name: "Argan Repair Hair Serum",
+            category: "Haircare",
+            description: "Silky shine & frizz control",
+            price: 549,
+            image: "hairserum.jpg"
+          },
+          {
+            name: "Blush Ribbon Eau de Parfum",
+            category: "Fragrance",
+            description: "Romantic floral notes",
+            price: 999,
+            image: "lavenderperfume.jpg"
           }
         ].map((product) => (
           <Card

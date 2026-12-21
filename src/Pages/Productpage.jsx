@@ -1,5 +1,5 @@
 
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   Box,
   Typography,
@@ -15,9 +15,15 @@ import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
 import PaletteIcon from "@mui/icons-material/Palette";
 import PhotoCameraIcon from "@mui/icons-material/PhotoCamera";
 import CardGiftcardIcon from "@mui/icons-material/CardGiftcard";
-import { Link } from "react-router-dom";
+import SearchIcon from "@mui/icons-material/Search";
+import CloseIcon from "@mui/icons-material/Close";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useShop } from "../Context/ShopContext";
 import ProductCustomizerModal from "../Components/ProductCustomizerModal";
+import {
+  CATALOG_PRODUCTS,
+  searchCatalogProducts
+} from "../data/customization";
 
 // IMAGE ASSETS
 const assets = require.context("../Assets", true, /\.(png|jpg|jpeg|webp)$/i);
@@ -33,6 +39,27 @@ function getAsset(fileName) {
 function Productpage() {
   const { addToCart, toggleFavourite } = useShop();
   const [customizerProduct, setCustomizerProduct] = useState(null);
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const searchQuery = useMemo(() => {
+    const params = new URLSearchParams(location.search);
+    return (params.get("search") || "").trim();
+  }, [location.search]);
+
+  const searchResults = useMemo(
+    () => (searchQuery ? searchCatalogProducts(searchQuery, CATALOG_PRODUCTS) : []),
+    [searchQuery]
+  );
+
+  useEffect(() => {
+    if (searchQuery) {
+      const el = document.getElementById("search-results");
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  }, [searchQuery]);
 
   const highlightProductCard = (productName, accentColor) => {
     const cards = document.getElementsByClassName("product-card");
@@ -159,95 +186,21 @@ function Productpage() {
     }
   }
 
-  const skincareProducts = [
-    {
-      name: "Facewash",
-      image: "facewash.png",
-      description: "Daily gentle face cleansing for fresh, balanced skin.",
-      price: 199
-    },
-    {
-      name: "Reginald Sunscreen",
-      image: "sunscreen.png",
-      description: "Lightweight daily sun protection with a smooth finish.",
-      price: 499
-    },
-    {
-      name: "Vitamin C Face Serum",
-      image: "faceserum'.png",
-      description: "Brightening skincare serum for a natural, radiant glow.",
-      price: 599
-    },
-    {
-      name: "Hydrating Moisturizer",
-      image: "moisture.png",
-      description: "Deep daily skin hydration for soft and supple skin.",
-      price: 449
-    },
-    {
-      name: "Glow Face Mask",
-      image: "facemask.png",
-      description: "Refreshing facial mask for smooth and glowing skin.",
-      price: 399
-    },
-    {
-      name: "Daily Moisturizer",
-      image: "dailymoist.png",
-      description: "Lightweight everyday hydration suitable for all skin types.",
-      price: 449
-    }
-  ];
+  const skincareProducts = CATALOG_PRODUCTS.filter(
+    (item) => item.category === "Skincare"
+  );
 
-  const haircareProducts = [
-    {
-      name: "Plix Shampoo",
-      image: "shampoo.png",
-      description: "Nourishing hair cleansing and everyday scalp care.",
-      price: 600
-    },
-    {
-      name: "Hair Conditioner",
-      image: "condit.png",
-      description: "Smooth, frizz-free hair conditioning for daily shine.",
-      price: 350
-    }
-  ];
+  const haircareProducts = CATALOG_PRODUCTS.filter(
+    (item) => item.category === "Haircare"
+  );
 
-  const makeupProducts = [
-    {
-      name: "Lakme Lipstick",
-      image: "lipstick.png",
-      description: "Rich, smooth everyday lip colour with comfortable wear.",
-      price: 199
-    },
-    {
-      name: "Rose Lip Balm",
-      image: "lipbalm.png",
-      description: "Nourishing tint for soft, hydrated and healthy lips.",
-      price: 199
-    },
-    {
-      name: "Hydrating Lip Gloss",
-      image: "lipgloss.png",
-      description: "Luminous non-sticky shine for glossy everyday lips.",
-      price: 299
-    }
-  ];
+  const makeupProducts = CATALOG_PRODUCTS.filter(
+    (item) => item.category === "Makeup"
+  );
 
-  const fragranceProducts = [
-    {
-      name: "Denver Perfume",
-      image: "fragrance.png",
-      description: "Crisp, refreshing everyday fragrance for lasting freshness.",
-      price: 400
-    },
-    {
-      name: "Signature Perfume",
-      image: "perfume.png",
-      description: "Timeless floral and warm notes crafted for day and evening.",
-      price: 800
-    }
-  ];
+  const fragranceProducts = CATALOG_PRODUCTS.filter(
+    (item) => item.category === "Fragrance"
+  );
 
   // PRODUCT CARD
   const renderProductCard = (product, categoryName, light = false) => (
@@ -724,6 +677,114 @@ function Productpage() {
           OPEN CUSTOM STUDIO →
         </Button>
       </Box>
+
+      {/* SEARCH RESULTS SECTION */}
+
+      {searchQuery && (
+        <Box
+          id="search-results"
+          sx={{
+            width: "100%",
+            boxSizing: "border-box",
+            py: 3,
+            backgroundColor: "#E2E9E2",
+            borderTop: "2px solid #C47A5A",
+            borderBottom: "2px solid #C47A5A",
+            mb: 2
+          }}
+        >
+          <Stack
+            direction={{ xs: "column", sm: "row" }}
+            justifyContent="space-between"
+            alignItems={{ xs: "flex-start", sm: "center" }}
+            spacing={1.5}
+            sx={{ px: { xs: 2, md: 4 }, mb: 2.5 }}
+          >
+            <Stack direction="row" spacing={1} alignItems="center">
+              <SearchIcon sx={{ color: "#C47A5A" }} />
+              <Typography
+                component="h2"
+                sx={{
+                  color: "#202C39",
+                  fontFamily: "Georgia, serif",
+                  fontSize: { xs: "20px", md: "25px" },
+                  fontWeight: "bold"
+                }}
+              >
+                Search Results for &ldquo;{searchQuery}&rdquo; ({searchResults.length})
+              </Typography>
+            </Stack>
+
+            <Button
+              size="small"
+              variant="outlined"
+              startIcon={<CloseIcon sx={{ fontSize: 16 }} />}
+              onClick={() => navigate("/product")}
+              sx={{
+                borderColor: "#202C39",
+                color: "#202C39",
+                fontWeight: "bold",
+                "&:hover": {
+                  backgroundColor: "#202C39",
+                  color: "#FFFFFF"
+                }
+              }}
+            >
+              Clear Search
+            </Button>
+          </Stack>
+
+          {searchResults.length > 0 ? (
+            <Box
+              sx={{
+                display: "grid",
+                gridTemplateColumns: {
+                  xs: "1fr",
+                  sm: "repeat(2, minmax(0, 1fr))",
+                  md: "repeat(3, minmax(0, 1fr))"
+                },
+                gap: 3,
+                px: { xs: 2, md: 4 }
+              }}
+            >
+              {searchResults.map((product) =>
+                renderProductCard(product, product.category, true)
+              )}
+            </Box>
+          ) : (
+            <Box sx={{ textAlign: "center", py: 4, px: 2 }}>
+              <Typography
+                sx={{
+                  color: "#202C39",
+                  fontFamily: "Georgia, serif",
+                  fontSize: 19,
+                  fontWeight: "bold",
+                  mb: 1
+                }}
+              >
+                No products matched &ldquo;{searchQuery}&rdquo;.
+              </Typography>
+              <Typography sx={{ color: "#46515A", fontSize: 14, mb: 2 }}>
+                Browse all {CATALOG_PRODUCTS.length} products below or design a
+                custom item in our Custom Studio.
+              </Typography>
+              <Button
+                component={Link}
+                to="/customize"
+                variant="contained"
+                sx={{
+                  backgroundColor: "#C47A5A",
+                  color: "#FFFFFF",
+                  fontWeight: "bold",
+                  "&:hover": { backgroundColor: "#202C39" }
+                }}
+              >
+                Open Custom Studio
+              </Button>
+            </Box>
+          )}
+        </Box>
+      )}
 
       {/* PRODUCT COLLECTIONS */}
 

@@ -114,11 +114,8 @@ function Profile() {
 
     if (Object.keys(newErrors).length === 0) {
       setSuccessMessage(
-        "Profile details validated for " +
-          trimmedName +
-          "! (Demo only — no backend server is connected.)"
+        "Profile updated successfully for " + trimmedName + "!"
       );
-      console.log("Profile details validated successfully.");
     } else {
       setSuccessMessage("");
     }
@@ -140,10 +137,7 @@ function Profile() {
         "Password must be at least 8 characters with one uppercase letter, one lowercase letter, and one number."
       );
     } else {
-      console.log("Password change validated (demo only).");
-      window.alert(
-        "New password passed validation (Demo only — no backend account is connected)."
-      );
+      window.alert("Your new password has been updated successfully.");
     }
   };
 

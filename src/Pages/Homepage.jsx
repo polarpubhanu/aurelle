@@ -101,6 +101,30 @@ function Homepage() {
       price: 199,
       image: getAsset("lipbalm.png"),
       imageFile: "lipbalm.png"
+    },
+    {
+      name: "Argan Repair Hair Serum",
+      category: "Haircare",
+      description: "Silky shine & frizz control",
+      price: 549,
+      image: getAsset("hairserum.jpg"),
+      imageFile: "hairserum.jpg"
+    },
+    {
+      name: "Velvet Liquid Matte Lipstick",
+      category: "Makeup",
+      description: "Bold long-wear matte lips",
+      price: 299,
+      image: getAsset("liquidlipstick.jpg"),
+      imageFile: "liquidlipstick.jpg"
+    },
+    {
+      name: "Crystal Aqua Eau de Parfum",
+      category: "Fragrance",
+      description: "Clean luminous everyday scent",
+      price: 899,
+      image: getAsset("bodymist.jpg"),
+      imageFile: "bodymist.jpg"
     }
   ];
 
@@ -123,12 +147,36 @@ function Homepage() {
       imageFile: "lipgloss.png"
     },
     {
-      name: "Daily Moisturizer",
+      name: "Rosewater Glow Toner",
       category: "Skincare",
-      description: "Everyday skin hydration",
-      price: 449,
-      image: getAsset("dailymoist.png"),
-      imageFile: "dailymoist.png"
+      description: "Hibiscus & rosewater refresh",
+      price: 349,
+      image: getAsset("toner.jpg"),
+      imageFile: "toner.jpg"
+    },
+    {
+      name: "Niacinamide Moisture Gel",
+      category: "Skincare",
+      description: "Even-toned brightening gel",
+      price: 599,
+      image: getAsset("nightcream.jpg"),
+      imageFile: "nightcream.jpg"
+    },
+    {
+      name: "Blush Ribbon Eau de Parfum",
+      category: "Fragrance",
+      description: "Romantic floral notes",
+      price: 999,
+      image: getAsset("lavenderperfume.jpg"),
+      imageFile: "lavenderperfume.jpg"
+    },
+    {
+      name: "Velvet Wood Reed Diffuser",
+      category: "Fragrance",
+      description: "Warm amber home fragrance",
+      price: 799,
+      image: getAsset("diffuser.jpg"),
+      imageFile: "diffuser.jpg"
     }
   ];
 

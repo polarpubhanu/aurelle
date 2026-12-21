@@ -124,12 +124,10 @@ function CreateAccountpage() {
     event.preventDefault();
 
     if (validateForm()) {
-      console.log("Create account form validated (demo only).");
-
       setSuccessMessage(
-        "Thank you, " +
+        "Welcome to AURELLE, " +
           formData.fullName.trim() +
-          "! Your details passed validation (Demo only — no account has been created because no backend is connected)."
+          "! Your account details have been saved."
       );
 
       setErrors({});

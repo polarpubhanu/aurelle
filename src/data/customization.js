@@ -19,8 +19,9 @@ export function getAsset(fileName) {
   return imagePath ? assets(imagePath) : "";
 }
 
-// Complete AURELLE product catalog used across Customize Studio and pages
+// Complete AURELLE product catalog used across Customize Studio, Navbar search, and Products page
 export const CATALOG_PRODUCTS = [
+  // SKINCARE (12)
   {
     id: 101,
     name: "Facewash",
@@ -70,6 +71,56 @@ export const CATALOG_PRODUCTS = [
     description: "Lightweight everyday hydration suitable for all skin types."
   },
   {
+    id: 107,
+    name: "Rosewater Glow Toner",
+    category: "Skincare",
+    price: 349,
+    image: "toner.jpg",
+    description: "Hibiscus & rosewater toner to refresh, tone, and brighten skin."
+  },
+  {
+    id: 108,
+    name: "Niacinamide Moisture Gel",
+    category: "Skincare",
+    price: 599,
+    image: "nightcream.jpg",
+    description: "Lightweight brightening gel cream for smooth, even-toned skin."
+  },
+  {
+    id: 109,
+    name: "Silk Body Lotion",
+    category: "Skincare",
+    price: 449,
+    image: "bodylotion.jpg",
+    description: "Fragrance-free nourishing lotion for soft, hydrated skin all day."
+  },
+  {
+    id: 110,
+    name: "Salicylic Foaming Cleanser",
+    category: "Skincare",
+    price: 329,
+    image: "cleanserfoam.jpg",
+    description: "Soap-free foaming facewash for clear, blemish-prone skin."
+  },
+  {
+    id: 111,
+    name: "Botanical Face Serum",
+    category: "Skincare",
+    price: 549,
+    image: "botanicalserum.jpg",
+    description: "Nourishing plant-oil dropper serum for lasting daily radiance."
+  },
+  {
+    id: 112,
+    name: "Velvet Hand & Face Cream",
+    category: "Skincare",
+    price: 379,
+    image: "hydratingcream.jpg",
+    description: "Rich soothing cream crafted for soft skin morning and night."
+  },
+
+  // HAIRCARE (4)
+  {
     id: 201,
     name: "Plix Shampoo",
     category: "Haircare",
@@ -85,6 +136,24 @@ export const CATALOG_PRODUCTS = [
     image: "condit.png",
     description: "Smooth, frizz-free hair conditioning for daily shine."
   },
+  {
+    id: 203,
+    name: "Argan Repair Hair Serum",
+    category: "Haircare",
+    price: 549,
+    image: "hairserum.jpg",
+    description: "Golden amber glass serum for silky shine and frizz control."
+  },
+  {
+    id: 204,
+    name: "Botanical Scalp & Hair Oil",
+    category: "Haircare",
+    price: 429,
+    image: "hairoil.jpg",
+    description: "Eucalyptus-infused lightweight oil to nourish roots and scalp."
+  },
+
+  // MAKEUP (5)
   {
     id: 301,
     name: "Lakme Lipstick",
@@ -110,6 +179,24 @@ export const CATALOG_PRODUCTS = [
     description: "Luminous non-sticky shine for glossy everyday lips."
   },
   {
+    id: 304,
+    name: "Velvet Liquid Matte Lipstick",
+    category: "Makeup",
+    price: 299,
+    image: "liquidlipstick.jpg",
+    description: "Long-wear richly pigmented liquid matte finish in bold shades."
+  },
+  {
+    id: 305,
+    name: "Silk Glow BB Cream & Blush Kit",
+    category: "Makeup",
+    price: 749,
+    image: "foundation.jpg",
+    description: "Flawless base coverage paired with warm rosy cheek shades."
+  },
+
+  // FRAGRANCE (6)
+  {
     id: 401,
     name: "Denver Perfume",
     category: "Fragrance",
@@ -124,7 +211,93 @@ export const CATALOG_PRODUCTS = [
     price: 800,
     image: "perfume.png",
     description: "Timeless floral and warm notes crafted for day and evening."
+  },
+  {
+    id: 403,
+    name: "Crystal Aqua Eau de Parfum",
+    category: "Fragrance",
+    price: 899,
+    image: "bodymist.jpg",
+    description: "Clean, luminous aquatic scent bottled in minimalist crystal glass."
+  },
+  {
+    id: 404,
+    name: "Chrome Fresh Eau de Toilette",
+    category: "Fragrance",
+    price: 749,
+    image: "jasmineperfume.jpg",
+    description: "Cool citrus and woody accents ideal for crisp everyday wear."
+  },
+  {
+    id: 405,
+    name: "Blush Ribbon Eau de Parfum",
+    category: "Fragrance",
+    price: 999,
+    image: "lavenderperfume.jpg",
+    description: "Romantic floral notes finished with a soft satin ribbon bow."
+  },
+  {
+    id: 406,
+    name: "Velvet Wood Reed Diffuser",
+    category: "Fragrance",
+    price: 799,
+    image: "diffuser.jpg",
+    description: "Warm amber & cedar home fragrance diffuser with rattan reeds."
   }
+];
+
+// Smart search helper matching substrings, stripped spaces ("face was" -> "Facewash"), and tokens
+export function searchCatalogProducts(query, products = CATALOG_PRODUCTS) {
+  const raw = (query || "").trim().toLowerCase();
+  if (!raw) return [];
+
+  const compactQuery = raw.replace(/\s+/g, "");
+  const tokens = raw.split(/\s+/).filter(Boolean);
+
+  return products
+    .map((item) => {
+      const name = item.name.toLowerCase();
+      const category = item.category.toLowerCase();
+      const desc = (item.description || "").toLowerCase();
+      const compactName = name.replace(/\s+/g, "");
+      const combined = `${name} ${category} ${desc}`;
+
+      let score = 0;
+      if (name === raw || compactName === compactQuery) score += 100;
+      else if (name.startsWith(raw) || compactName.startsWith(compactQuery))
+        score += 70;
+      else if (name.includes(raw) || compactName.includes(compactQuery))
+        score += 50;
+      else if (category.includes(raw)) score += 35;
+      else if (desc.includes(raw)) score += 20;
+
+      if (tokens.length > 0 && tokens.every((t) => combined.includes(t))) {
+        score += 25;
+      }
+
+      // Fuzzy prefix match when user drops the last letter(s) or makes tiny spacing mismatch
+      if (
+        score === 0 &&
+        compactQuery.length >= 3 &&
+        compactName.includes(compactQuery.slice(0, -1))
+      ) {
+        score += 15;
+      }
+
+      return { item, score };
+    })
+    .filter((entry) => entry.score > 0)
+    .sort((a, b) => b.score - a.score || a.item.name.localeCompare(b.item.name))
+    .map((entry) => entry.item);
+}
+
+export const POPULAR_SEARCHES = [
+  "Facewash",
+  "Serum",
+  "Lip Balm",
+  "Toner",
+  "Hair Serum",
+  "Perfume"
 ];
 
 export function normalizeCategory(category) {

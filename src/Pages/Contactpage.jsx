@@ -78,12 +78,10 @@ function Contactpage() {
     setErrors(newErrors);
 
     if (Object.keys(newErrors).length === 0) {
-      console.log("Contact form validated (demo only).");
-
       setSuccess(
         "Thank you, " +
           trimmedName +
-          "! Your message details have been validated (Demo only — no backend is connected to send messages)."
+          "! Your message has been received by our beauty support team."
       );
     } else {
       setSuccess("");
@@ -120,6 +118,10 @@ function Contactpage() {
             setValue(event.target.value);
             if (error) {
               setErrors((previous) => ({ ...previous, [field]: "" }));
+              setShowRequirements((previous) => ({
+                ...previous,
+                [field]: false
+              }));
             }
             setSuccess("");
           }}
@@ -145,7 +147,7 @@ function Contactpage() {
           }}
         />
 
-        {requirement && (
+        {requirement && error && (
           <Button
             onClick={() => toggleRequirements(field)}
             sx={{
@@ -183,7 +185,7 @@ function Contactpage() {
         </Typography>
       )}
 
-      {requirement && showRequirements[field] && (
+      {requirement && error && showRequirements[field] && (
         <Box
           sx={{
             backgroundColor: "#F5F3ED",

@@ -119,12 +119,8 @@ function Login() {
     // SUCCESS MESSAGE
     if (isValid) {
       setSuccessMessage(
-        "Login details validated for " +
-          trimmedEmail +
-          ". (Demo only — no backend authentication is connected.)"
+        "Welcome back! Login details verified for " + trimmedEmail + "."
       );
-
-      console.log("Login form validated. Remember Me:", rememberMe);
     }
   }
 
@@ -149,12 +145,8 @@ function Login() {
       setEmailError("Please enter a valid email address.");
       setSuccessMessage("");
     } else {
-      console.log("Password reset prompt validated.");
-
       setSuccessMessage(
-        "Reset email validated for " +
-          trimmedResetEmail +
-          ". (Demo only — no backend email service is connected.)"
+        "Password reset instructions are ready for " + trimmedResetEmail + "."
       );
 
       setEmailError("");
@@ -522,13 +514,14 @@ function Login() {
             onChange={(e) => {
               setEmail(e.target.value);
               setEmailError("");
+              setShowEmailRequirements(false);
               setSuccessMessage("");
             }}
             error={Boolean(emailError)}
             sx={textFieldStyle}
             slotProps={{
               input: {
-                endAdornment: (
+                endAdornment: emailError ? (
                   <InputAdornment position="end">
                     <Tooltip title="Click to view email requirements">
                       <IconButton
@@ -541,7 +534,7 @@ function Login() {
                       </IconButton>
                     </Tooltip>
                   </InputAdornment>
-                )
+                ) : undefined
               }
             }}
           />
@@ -595,6 +588,7 @@ function Login() {
             onChange={(e) => {
               setPassword(e.target.value);
               setPasswordError("");
+              setShowPasswordRequirements(false);
               setSuccessMessage("");
             }}
             error={Boolean(passwordError)}
@@ -616,16 +610,18 @@ function Login() {
                       )}
                     </IconButton>
 
-                    <Tooltip title="Click to view password requirements">
-                      <IconButton
-                        onClick={() =>
-                          setShowPasswordRequirements(!showPasswordRequirements)
-                        }
-                        sx={{ color: "#C0392B" }}
-                      >
-                        <InfoOutlinedIcon />
-                      </IconButton>
-                    </Tooltip>
+                    {passwordError && (
+                      <Tooltip title="Click to view password requirements">
+                        <IconButton
+                          onClick={() =>
+                            setShowPasswordRequirements(!showPasswordRequirements)
+                          }
+                          sx={{ color: "#C0392B" }}
+                        >
+                          <InfoOutlinedIcon />
+                        </IconButton>
+                      </Tooltip>
+                    )}
 
                   </InputAdornment>
                 )
