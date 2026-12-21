@@ -1,0 +1,798 @@
+
+import React from "react";
+import {
+  Box,
+  Typography,
+  Button,
+  Card,
+  CardMedia,
+  CardContent,
+  Stack,
+  Divider
+} from "@mui/material";
+import { Link } from "react-router-dom";
+
+// IMAGE ASSETS
+const assets = require.context("../Assets", true, /\.(png|jpg|jpeg|webp)$/i);
+
+function getAsset(fileName) {
+  const imagePath = assets.keys().find((path) =>
+    path.toLowerCase().endsWith("/" + fileName.toLowerCase())
+  );
+
+  return imagePath ? assets(imagePath) : "";
+}
+
+function Productpage() {
+  const addProductToCart = (productName, productPrice) => {
+    const message =
+      productName + " (₹" + productPrice + ") added to cart!";
+
+    console.log(
+      "Selected product: " + productName + " - ₹" + productPrice
+    );
+
+    alert(message);
+  };
+
+  const addProductToFavourite = (productName) => {
+    console.log("Favourite product selected: " + productName);
+
+    alert(productName + " has been added to your Favourites!");
+  };
+
+  // DOM OPERATION 1: getElementsByTagName()
+  function highlightProductHeadings() {
+    const headings = document.getElementsByTagName("h3");
+    const status = document.getElementById("product-dom-status");
+
+    if (headings.length > 0) {
+      headings[0].innerHTML = "Facewash (Best Seller)";
+      headings[0].style.color = "#C47A5A";
+    }
+
+    status.innerText =
+      "getElementsByTagName('h3') found " +
+      headings.length +
+      " headings and updated the first product heading.";
+
+    console.log(
+      "Total h3 headings on product page: " + headings.length
+    );
+  }
+
+  // DOM OPERATION 2: getElementsByTagName()
+  function updateProductIntro() {
+    const paragraphs = document.getElementsByTagName("p");
+    const status = document.getElementById("product-dom-status");
+
+    // The first paragraph is the tagline.
+    // The second paragraph is the banner description.
+    if (paragraphs.length > 1) {
+      paragraphs[1].innerText =
+        "Curated skincare, haircare, makeup and fragrance essentials crafted for daily glow.";
+    }
+
+    status.innerText =
+      "getElementsByTagName('p') found " +
+      paragraphs.length +
+      " paragraphs and updated the banner description.";
+
+    console.log("Total p tags on product page: " + paragraphs.length);
+  }
+
+  const skincareProducts = [
+    {
+      name: "Facewash",
+      image: "facewash.png",
+      description: "Daily gentle face cleansing for fresh, balanced skin.",
+      price: 199
+    },
+    {
+      name: "Reginald Sunscreen",
+      image: "sunscreen.png",
+      description: "Lightweight daily sun protection with a smooth finish.",
+      price: 499
+    },
+    {
+      name: "Vitamin C Face Serum",
+      image: "faceserum'.png",
+      description: "Brightening skincare serum for a natural, radiant glow.",
+      price: 599
+    },
+    {
+      name: "Hydrating Moisturizer",
+      image: "moisture.png",
+      description: "Deep daily skin hydration for soft and supple skin.",
+      price: 449
+    },
+    {
+      name: "Glow Face Mask",
+      image: "facemask.png",
+      description: "Refreshing facial mask for smooth and glowing skin.",
+      price: 399
+    },
+    {
+      name: "Daily Moisturizer",
+      image: "dailymoist.png",
+      description: "Lightweight everyday hydration suitable for all skin types.",
+      price: 449
+    }
+  ];
+
+  const haircareProducts = [
+    {
+      name: "Plix Shampoo",
+      image: "shampoo.png",
+      description: "Nourishing hair cleansing and everyday scalp care.",
+      price: 600
+    },
+    {
+      name: "Hair Conditioner",
+      image: "condit.png",
+      description: "Smooth, frizz-free hair conditioning for daily shine.",
+      price: 350
+    }
+  ];
+
+  const makeupProducts = [
+    {
+      name: "Lakme Lipstick",
+      image: "lipstick.png",
+      description: "Rich, smooth everyday lip colour with comfortable wear.",
+      price: 199
+    },
+    {
+      name: "Rose Lip Balm",
+      image: "lipbalm.png",
+      description: "Nourishing tint for soft, hydrated and healthy lips.",
+      price: 199
+    },
+    {
+      name: "Hydrating Lip Gloss",
+      image: "lipgloss.png",
+      description: "Luminous non-sticky shine for glossy everyday lips.",
+      price: 299
+    }
+  ];
+
+  const fragranceProducts = [
+    {
+      name: "Denver Perfume",
+      image: "fragrance.png",
+      description: "Crisp, refreshing everyday fragrance for lasting freshness.",
+      price: 400
+    },
+    {
+      name: "Signature Perfume",
+      image: "perfume.png",
+      description: "Timeless floral and warm notes crafted for day and evening.",
+      price: 800
+    }
+  ];
+
+  // PRODUCT CARD
+  const renderProductCard = (product, light = false) => (
+    <Card
+      key={product.name}
+      className="product-card"
+      sx={{
+        backgroundColor: light ? "#FFFFFF" : "#F5F3ED",
+        borderRadius: "12px",
+        p: 2,
+        display: "flex",
+        flexDirection: "column",
+        height: "100%",
+        boxSizing: "border-box",
+        transition: "0.4s",
+        "&:hover": {
+          transform: "translateY(-8px)",
+          boxShadow: "0 8px 18px rgba(0,0,0,0.25)"
+        }
+      }}
+    >
+      <CardMedia
+        component="img"
+        image={getAsset(product.image)}
+        alt={product.name}
+        sx={{
+          width: "100%",
+          height: { xs: 230, sm: 260 },
+          objectFit: "cover",
+          borderRadius: "10px",
+          transition: "0.4s",
+          "&:hover": {
+            transform: "scale(1.02)"
+          }
+        }}
+      />
+
+      <CardContent
+        sx={{
+          textAlign: "center",
+          px: 1,
+          pb: 1,
+          flexGrow: 1
+        }}
+      >
+        <Typography
+          component="h3"
+          sx={{
+            color: "#202C39",
+            fontFamily: "Georgia, serif",
+            fontSize: "19px",
+            fontWeight: "bold",
+            mt: 1,
+            mb: 1
+          }}
+        >
+          {product.name}
+        </Typography>
+
+        <Typography
+          sx={{
+            color: "#46515A",
+            fontSize: "14px",
+            lineHeight: 1.6,
+            mb: 1.5
+          }}
+        >
+          {product.description}
+        </Typography>
+
+        <Typography
+          sx={{
+            color: "#202C39",
+            fontSize: "20px",
+            fontWeight: "bold"
+          }}
+        >
+          ₹{product.price}
+        </Typography>
+      </CardContent>
+
+      <Stack
+        direction={{ xs: "column", sm: "row" }}
+        spacing={1}
+        justifyContent="center"
+        sx={{ mt: 1 }}
+      >
+        <Button
+          variant="contained"
+          onClick={() =>
+            addProductToCart(product.name, product.price)
+          }
+          sx={{
+            backgroundColor: "#71877B",
+            color: "#FFFFFF",
+            fontSize: "12px",
+            fontWeight: "bold",
+            "&:hover": {
+              backgroundColor: "#C47A5A"
+            }
+          }}
+        >
+          ADD TO CART
+        </Button>
+
+        <Button
+          variant="contained"
+          onClick={() => addProductToFavourite(product.name)}
+          sx={{
+            backgroundColor: "#202C39",
+            color: "#FFFFFF",
+            fontSize: "12px",
+            fontWeight: "bold",
+            "&:hover": {
+              backgroundColor: "#C47A5A"
+            }
+          }}
+        >
+          FAVOURITE
+        </Button>
+      </Stack>
+    </Card>
+  );
+
+  // PRODUCT COLLECTION SECTION
+  const renderCollection = (id, title, products, light = false) => (
+    <Box
+      id={id}
+      sx={{
+        width: "100%",
+        boxSizing: "border-box",
+        py: 3
+      }}
+    >
+      <Typography
+        component="h2"
+        sx={{
+          color: "#202C39",
+          textAlign: "center",
+          fontFamily: "Georgia, serif",
+          fontSize: { xs: "23px", md: "28px" },
+          fontWeight: "bold",
+          my: 3
+        }}
+      >
+        {title}
+      </Typography>
+
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns:
+            products.length === 2
+              ? {
+                  xs: "1fr",
+                  sm: "repeat(2, minmax(0, 1fr))"
+                }
+              : {
+                  xs: "1fr",
+                  sm: "repeat(2, minmax(0, 1fr))",
+                  md: "repeat(3, minmax(0, 1fr))"
+                },
+          gap: 3,
+          width: "100%",
+          boxSizing: "border-box",
+          px: { xs: 2, md: 4 },
+          py: 3,
+          backgroundColor: light ? "#E2E9E2" : "#202C39"
+        }}
+      >
+        {products.map((product) =>
+          renderProductCard(product, light)
+        )}
+      </Box>
+    </Box>
+  );
+
+  return (
+    <Box
+      sx={{
+        width: "100%",
+        minHeight: "100vh",
+        backgroundColor: "#F5F3ED",
+        color: "#46515A",
+        fontFamily: "Arial, sans-serif",
+        overflowX: "hidden"
+      }}
+    >
+      {/* MAIN HEADING */}
+
+      <Box
+        sx={{
+          position: "relative",
+          width: "100%",
+          height: { xs: 90, md: 120 },
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          backgroundColor: "#F5F3ED",
+          overflow: "hidden"
+        }}
+      >
+        <Box
+          component="img"
+          src={getAsset("logo.png")}
+          alt="AURELLE Logo"
+          sx={{
+            width: { xs: 55, md: 150 },
+            height: { xs: 55, md: 100 },
+            objectFit: "contain",
+            position: "absolute",
+            left: { xs: 5, md: 10 },
+            top: { xs: 17, md: 10 },
+            animation: "logoAppear 1.5s ease"
+          }}
+        />
+
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            textAlign: "center",
+            px: { xs: 7, md: 2 }
+          }}
+        >
+          <Typography
+            component="h2"
+            sx={{
+              color: "#202C39",
+              fontFamily: "Georgia, serif",
+              fontSize: { xs: 15, sm: 20, md: 25 },
+              fontWeight: "bold",
+              m: 0,
+              animation: "fadeIn 1.5s ease"
+            }}
+          >
+            Where Beauty Meets Elegance
+          </Typography>
+
+          <Typography
+            component="p"
+            sx={{
+              color: "#71877B",
+              mt: 0.5,
+              mb: 0,
+              fontSize: { xs: 11, md: 14 },
+              animation: "fadeIn 1.5s ease"
+            }}
+          >
+            Beauty That Feels Like You
+          </Typography>
+        </Box>
+      </Box>
+
+      {/* PAGE BANNER */}
+
+      <Box
+        sx={{
+          position: "relative",
+          width: "100%",
+          height: { xs: 250, sm: 280, md: 360 },
+          overflow: "hidden"
+        }}
+      >
+        <Box
+          component="img"
+          src={getAsset("sale.png")}
+          alt="AURELLE Beauty Products Collection"
+          sx={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            display: "block"
+          }}
+        />
+
+        <Box
+          sx={{
+            position: "absolute",
+            inset: 0,
+            backgroundColor: "rgba(32, 44, 57, 0.48)"
+          }}
+        />
+
+        <Box
+          sx={{
+            position: "absolute",
+            top: "50%",
+            left: "50%",
+            transform: "translate(-50%, -50%)",
+            textAlign: "center",
+            width: "90%",
+            color: "#FFFFFF",
+            textShadow: "2px 2px 6px #202C39"
+          }}
+        >
+          <Typography
+            component="h1"
+            sx={{
+              color: "#FFFFFF",
+              fontFamily: "Georgia, serif",
+              fontSize: { xs: 22, sm: 28, md: 38 },
+              fontWeight: "bold",
+              mb: 1.5
+            }}
+          >
+            EXPLORE OUR PRODUCTS
+          </Typography>
+
+          <Typography
+            component="p"
+            sx={{
+              color: "#FFFFFF",
+              fontSize: { xs: 13, sm: 16, md: 18 },
+              mb: 2.5
+            }}
+          >
+            Discover curated skincare, haircare, makeup and fragrance essentials for every routine.
+          </Typography>
+
+          <Stack
+            direction="row"
+            spacing={1.5}
+            justifyContent="center"
+            flexWrap="wrap"
+            useFlexGap
+          >
+            {["Skincare", "Haircare", "Makeup", "Fragrance"].map(
+              (category) => (
+                <Button
+                  key={category}
+                  component="a"
+                  href={"#" + category.toLowerCase()}
+                  sx={{
+                    backgroundColor: "#C47A5A",
+                    color: "#FFFFFF",
+                    px: 2,
+                    py: 1,
+                    fontSize: 13,
+                    fontWeight: "bold",
+                    textShadow: "none",
+                    "&:hover": {
+                      backgroundColor: "#71877B",
+                      transform: "translateY(-3px)"
+                    }
+                  }}
+                >
+                  {category}
+                </Button>
+              )
+            )}
+          </Stack>
+        </Box>
+      </Box>
+
+      {/* DOM PRACTICAL DEMONSTRATION */}
+
+      <Box
+        sx={{
+          backgroundColor: "#E2E9E2",
+          p: { xs: 2, md: 3 },
+          textAlign: "center"
+        }}
+      >
+        <Typography
+          id="product-dom-status"
+          component="p"
+          sx={{
+            color: "#202C39",
+            fontSize: 15,
+            fontWeight: "bold",
+            mb: 2
+          }}
+        >
+          Use the buttons below to test getElementsByTagName() on this page.
+        </Typography>
+
+        <Stack
+          direction={{ xs: "column", sm: "row" }}
+          spacing={1.5}
+          justifyContent="center"
+          alignItems="center"
+        >
+          <Button
+            variant="contained"
+            onClick={highlightProductHeadings}
+            sx={{
+              backgroundColor: "#71877B",
+              "&:hover": { backgroundColor: "#C47A5A" }
+            }}
+          >
+            Highlight Product Heading (Tag Name)
+          </Button>
+
+          <Button
+            variant="contained"
+            onClick={updateProductIntro}
+            sx={{
+              backgroundColor: "#202C39",
+              "&:hover": { backgroundColor: "#C47A5A" }
+            }}
+          >
+            Update Intro Paragraph (Tag Name)
+          </Button>
+        </Stack>
+      </Box>
+
+      <Divider sx={{ borderColor: "#D1DAD5", my: 2 }} />
+
+      {/* PRODUCT COLLECTIONS */}
+
+      {renderCollection(
+        "skincare",
+        "SKINCARE COLLECTION",
+        skincareProducts
+      )}
+
+      <Divider sx={{ borderColor: "#D1DAD5", my: 2 }} />
+
+      {renderCollection(
+        "haircare",
+        "HAIRCARE COLLECTION",
+        haircareProducts,
+        true
+      )}
+
+      <Divider sx={{ borderColor: "#D1DAD5", my: 2 }} />
+
+      {renderCollection(
+        "makeup",
+        "MAKEUP COLLECTION",
+        makeupProducts
+      )}
+
+      <Divider sx={{ borderColor: "#D1DAD5", my: 2 }} />
+
+      {renderCollection(
+        "fragrance",
+        "FRAGRANCE COLLECTION",
+        fragranceProducts,
+        true
+      )}
+
+      {/* FOOTER */}
+
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: {
+            xs: "1fr",
+            sm: "repeat(2, minmax(0, 1fr))",
+            md: "repeat(3, minmax(0, 1fr))"
+          },
+          gap: 4,
+          px: { xs: 3, md: "5%" },
+          py: 5,
+          backgroundColor: "#202C39"
+        }}
+      >
+        <Box>
+          <Typography
+            component="h3"
+            sx={{
+              color: "#E2E9E2",
+              fontSize: 16,
+              fontWeight: "bold",
+              mb: 2
+            }}
+          >
+            AURELLE
+          </Typography>
+
+          {[
+            ["About Us", "/about"],
+            ["Our Team", "/team"],
+            ["Careers", "/careers"],
+            ["Press", "/press"],
+            ["Sitemap", "/sitemap"],
+            ["Investor Relations", "/investor-relations"],
+            ["Magazine", "/magazine"]
+          ].map(([label, path]) => (
+            <Typography
+              key={label}
+              component={Link}
+              to={path}
+              sx={{
+                display: "block",
+                color: "#D1DAD5",
+                textDecoration: "none",
+                fontSize: 14,
+                mb: 1.5,
+                "&:hover": {
+                  color: "#C47A5A",
+                  pl: 0.5
+                }
+              }}
+            >
+              {label}
+            </Typography>
+          ))}
+        </Box>
+
+        <Box>
+          <Typography
+            component="h3"
+            sx={{
+              color: "#E2E9E2",
+              fontSize: 16,
+              fontWeight: "bold",
+              mb: 2
+            }}
+          >
+            PRIVACY INFO
+          </Typography>
+
+          {[
+            ["Privacy Policy", "/privacy-policy"],
+            ["Terms of Use", "/terms"],
+            ["Return & Cancellation Policy", "/return-policy"]
+          ].map(([label, path]) => (
+            <Typography
+              key={label}
+              component={Link}
+              to={path}
+              sx={{
+                display: "block",
+                color: "#D1DAD5",
+                textDecoration: "none",
+                fontSize: 14,
+                mb: 1.5,
+                "&:hover": { color: "#C47A5A" }
+              }}
+            >
+              {label}
+            </Typography>
+          ))}
+        </Box>
+
+        <Box>
+          <Typography
+            component="h3"
+            sx={{
+              color: "#E2E9E2",
+              fontSize: 16,
+              fontWeight: "bold",
+              mb: 2
+            }}
+          >
+            NEED HELP?
+          </Typography>
+
+          {[
+            ["FAQ's", "/faq"],
+            ["Contact Us", "/contact"]
+          ].map(([label, path]) => (
+            <Typography
+              key={label}
+              component={Link}
+              to={path}
+              sx={{
+                display: "block",
+                color: "#D1DAD5",
+                textDecoration: "none",
+                fontSize: 14,
+                mb: 1.5,
+                "&:hover": { color: "#C47A5A" }
+              }}
+            >
+              {label}
+            </Typography>
+          ))}
+        </Box>
+      </Box>
+
+      {/* COPYRIGHT */}
+
+      <Box
+        sx={{
+          backgroundColor: "#71877B",
+          color: "#FFFFFF",
+          textAlign: "center",
+          p: 2,
+          transition: "0.4s",
+          "&:hover": {
+            backgroundColor: "#C47A5A"
+          }
+        }}
+      >
+        <Typography sx={{ fontSize: 14 }}>
+          © 2026 AURELLE. All Rights Reserved.
+        </Typography>
+      </Box>
+
+      {/* ANIMATIONS */}
+
+      <style>
+        {`
+          @keyframes logoAppear {
+            from {
+              opacity: 0;
+              transform: translateY(25px);
+            }
+            to {
+              opacity: 1;
+              transform: translateY(0);
+            }
+          }
+
+          @keyframes fadeIn {
+            from {
+              opacity: 0;
+              transform: translateY(20px);
+            }
+            to {
+              opacity: 1;
+              transform: translateY(0);
+            }
+          }
+        `}
+      </style>
+    </Box>
+  );
+}
+
+export default Productpage;
