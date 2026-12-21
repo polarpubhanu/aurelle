@@ -8,7 +8,6 @@ import {
   Card,
   CardMedia,
   CardContent,
-  Grid,
   Divider
 } from "@mui/material";
 
@@ -26,38 +25,53 @@ function getAsset(fileName) {
 
 function Aboutpage() {
 
-  function changeAboutText() {
-    var aboutTexts = document.getElementsByClassName("about-text");
-    var status = document.getElementById("about-dom-status");
+  function changeAboutText(cardIndex) {
+    const cards = document.getElementsByClassName("story-card");
+    const aboutTexts = document.getElementsByClassName("about-text");
+    const allHeadings = document.getElementsByTagName("h5");
 
-    if (aboutTexts.length > 0) {
-      aboutTexts[0].innerHTML =
-        "Discover the story of AURELLE — crafted for everyday beauty and self-care.";
+    const updatedMessages = [
+      "Discover the story of AURELLE — crafted for everyday beauty and self-care.",
+      "Quality skincare, makeup, haircare and fragrance designed to support your daily routine.",
+      "A trusted beauty destination tailored to your personal style, routine and comfort."
+    ];
 
-      aboutTexts[0].style.color = "#C47A5A";
+    if (aboutTexts[cardIndex]) {
+      const current = aboutTexts[cardIndex].style.color;
+      const isHighlighted = current === "rgb(196, 122, 90)";
+      aboutTexts[cardIndex].style.color = isHighlighted ? "#46515A" : "#C47A5A";
+      if (!isHighlighted && updatedMessages[cardIndex]) {
+        aboutTexts[cardIndex].innerText = updatedMessages[cardIndex];
+      }
     }
 
-    status.innerText =
-      "getElementsByClassName('about-text') found " +
-      aboutTexts.length +
-      " elements and updated the first paragraph.";
+    const cardHeading = cards[cardIndex]
+      ? cards[cardIndex].getElementsByTagName("h5")[0]
+      : null;
 
-    console.log("Total about-text elements: " + aboutTexts.length);
+    if (cardHeading) {
+      cardHeading.style.color =
+        cardHeading.style.color === "rgb(113, 135, 123)"
+          ? "#202C39"
+          : "#71877B";
+    }
+
+    console.log(
+      "Total about-text elements: " +
+        aboutTexts.length +
+        ", h5 headings: " +
+        allHeadings.length
+    );
   }
 
-  function highlightAboutCards() {
-    var cards = document.getElementsByClassName("story-card");
-    var status = document.getElementById("about-dom-status");
+  function highlightAboutCards(cardIndex) {
+    const cards = document.getElementsByClassName("story-card");
 
-    if (cards.length > 0) {
-      cards[0].style.backgroundColor = "#F5F3ED";
-      cards[0].style.border = "2px solid #C47A5A";
+    for (let i = 0; i < cards.length; i++) {
+      const isSelected = i === cardIndex;
+      cards[i].style.backgroundColor = isSelected ? "#F5F3ED" : "#FFFFFF";
+      cards[i].style.border = isSelected ? "2px solid #C47A5A" : "none";
     }
-
-    status.innerText =
-      "getElementsByClassName('story-card') found " +
-      cards.length +
-      " cards and highlighted the first card.";
 
     console.log("Total story-card elements found: " + cards.length);
   }
@@ -179,37 +193,49 @@ function Aboutpage() {
           }}
         >
 
-          <Card className="story-card" sx={{ p: { xs: 2, md: 3 }, borderRadius: 3, textAlign: "center", transition: "0.4s", boxShadow: 2, display: "flex", flexDirection: "column", "&:hover": { transform: "translateY(-6px)", boxShadow: 5 } }}>
+          <Card
+            className="story-card"
+            onClick={() => highlightAboutCards(0)}
+            sx={{ p: { xs: 2, md: 3 }, borderRadius: 3, textAlign: "center", transition: "0.4s", boxShadow: 2, display: "flex", flexDirection: "column", "&:hover": { transform: "translateY(-6px)", boxShadow: 5 } }}
+          >
             <CardMedia component="img" image={getAsset("skin care.png")} alt="AURELLE Story" sx={{ width: "100%", height: { xs: 200, md: 240 }, objectFit: "cover", borderRadius: 2 }} />
             <CardContent sx={{ px: { xs: 1, md: 2 }, pt: 3 }}>
               <Typography variant="h5" sx={{ color: "#202C39", fontFamily: "Georgia, serif", fontWeight: "bold", mb: 2 }}>
                 OUR STORY
               </Typography>
-              <Typography className="about-text" sx={{ color: "#46515A", fontSize: 15, lineHeight: 1.9 }}>
+              <Typography className="about-text" onClick={(e) => { e.stopPropagation(); changeAboutText(0); }} sx={{ color: "#46515A", fontSize: 15, lineHeight: 1.9 }}>
                 AURELLE was created with the idea of bringing beauty and self-care products together in one place. Our goal is to make beauty shopping simple, thoughtful and enjoyable for everyone.
               </Typography>
             </CardContent>
           </Card>
 
-          <Card className="story-card" sx={{ p: { xs: 2, md: 3 }, borderRadius: 3, textAlign: "center", transition: "0.4s", boxShadow: 2, display: "flex", flexDirection: "column", "&:hover": { transform: "translateY(-6px)", boxShadow: 5 } }}>
+          <Card
+            className="story-card"
+            onClick={() => highlightAboutCards(1)}
+            sx={{ p: { xs: 2, md: 3 }, borderRadius: 3, textAlign: "center", transition: "0.4s", boxShadow: 2, display: "flex", flexDirection: "column", "&:hover": { transform: "translateY(-6px)", boxShadow: 5 } }}
+          >
             <CardMedia component="img" image={getAsset("faceserum'.png")} alt="AURELLE Mission" sx={{ width: "100%", height: { xs: 200, md: 240 }, objectFit: "cover", borderRadius: 2 }} />
             <CardContent sx={{ px: { xs: 1, md: 2 }, pt: 3 }}>
               <Typography variant="h5" sx={{ color: "#202C39", fontFamily: "Georgia, serif", fontWeight: "bold", mb: 2 }}>
                 OUR MISSION
               </Typography>
-              <Typography className="about-text" sx={{ color: "#46515A", fontSize: 15, lineHeight: 1.9 }}>
+              <Typography className="about-text" onClick={(e) => { e.stopPropagation(); changeAboutText(1); }} sx={{ color: "#46515A", fontSize: 15, lineHeight: 1.9 }}>
                 Our mission is to provide customers with quality beauty products that support their everyday skincare, makeup, haircare and fragrance needs with confidence.
               </Typography>
             </CardContent>
           </Card>
 
-          <Card className="story-card" sx={{ p: { xs: 2, md: 3 }, borderRadius: 3, textAlign: "center", transition: "0.4s", boxShadow: 2, display: "flex", flexDirection: "column", "&:hover": { transform: "translateY(-6px)", boxShadow: 5 } }}>
+          <Card
+            className="story-card"
+            onClick={() => highlightAboutCards(2)}
+            sx={{ p: { xs: 2, md: 3 }, borderRadius: 3, textAlign: "center", transition: "0.4s", boxShadow: 2, display: "flex", flexDirection: "column", "&:hover": { transform: "translateY(-6px)", boxShadow: 5 } }}
+          >
             <CardMedia component="img" image={getAsset("perfume.png")} alt="AURELLE Vision" sx={{ width: "100%", height: { xs: 200, md: 240 }, objectFit: "cover", borderRadius: 2 }} />
             <CardContent sx={{ px: { xs: 1, md: 2 }, pt: 3 }}>
               <Typography variant="h5" sx={{ color: "#202C39", fontFamily: "Georgia, serif", fontWeight: "bold", mb: 2 }}>
                 OUR VISION
               </Typography>
-              <Typography className="about-text" sx={{ color: "#46515A", fontSize: 15, lineHeight: 1.9 }}>
+              <Typography className="about-text" onClick={(e) => { e.stopPropagation(); changeAboutText(2); }} sx={{ color: "#46515A", fontSize: 15, lineHeight: 1.9 }}>
                 Our vision is to become a trusted beauty destination where every customer can discover products that match their personal style, routine and everyday comfort.
               </Typography>
             </CardContent>
@@ -264,7 +290,20 @@ function Aboutpage() {
           boxSizing: "border-box"
         }}
       >
-        <Grid container spacing={{ xs: 3, md: 4, lg: 5 }}>
+        <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: {
+              xs: "1fr",
+              sm: "repeat(2, minmax(0, 1fr))",
+              md: "repeat(4, minmax(0, 1fr))"
+            },
+            gap: { xs: 3, md: 3 },
+            alignItems: "stretch",
+            width: "100%",
+            boxSizing: "border-box"
+          }}
+        >
 
           {[
             {
@@ -284,61 +323,64 @@ function Aboutpage() {
               description: "Dedicated support team and easy returns focused on your peace of mind."
             }
           ].map((item) => (
-            <Grid item xs={12} sm={6} md={6} key={item.title}>
-              <Card
-                sx={{
-                  minHeight: { xs: 180, md: 200 },
-                  height: "100%",
-                  p: { xs: 3, md: 4 },
-                  borderRadius: 3,
-                  textAlign: "center",
-                  backgroundColor: "#E2E9E2",
-                  boxShadow: "0 3px 12px rgba(32,44,57,0.08)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  transition: "0.4s",
-                  "&:hover": {
-                    backgroundColor: "#71877B",
-                    transform: "translateY(-5px)",
-                    boxShadow: "0 8px 20px rgba(32,44,57,0.15)",
-                    "& .why-title, & .why-description": {
-                      color: "#FFFFFF"
-                    }
+            <Card
+              key={item.title}
+              sx={{
+                minHeight: { xs: 185, md: 230 },
+                height: "100%",
+                width: "100%",
+                minWidth: 0,
+                boxSizing: "border-box",
+                p: { xs: 3, md: 3.5 },
+                borderRadius: 3,
+                textAlign: "center",
+                backgroundColor: "#E2E9E2",
+                boxShadow: "0 3px 12px rgba(32,44,57,0.08)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                transition: "0.4s",
+                "&:hover": {
+                  backgroundColor: "#71877B",
+                  transform: "translateY(-5px)",
+                  boxShadow: "0 8px 20px rgba(32,44,57,0.15)",
+                  "& .why-title, & .why-description": {
+                    color: "#FFFFFF"
                   }
-                }}
-              >
-                <CardContent sx={{ maxWidth: 380, p: 1 }}>
-                  <Typography
-                    className="why-title"
-                    variant="h5"
-                    sx={{
-                      color: "#202C39",
-                      fontWeight: "bold",
-                      fontFamily: "Georgia, serif",
-                      mb: 2,
-                      lineHeight: 1.4
-                    }}
-                  >
-                    {item.title}
-                  </Typography>
+                }
+              }}
+            >
+              <CardContent sx={{ maxWidth: 340, p: 1, width: "100%" }}>
+                <Typography
+                  className="why-title"
+                  variant="h5"
+                  sx={{
+                    color: "#202C39",
+                    fontWeight: "bold",
+                    fontFamily: "Georgia, serif",
+                    fontSize: { xs: 20, md: 21 },
+                    mb: 2,
+                    lineHeight: 1.4
+                  }}
+                >
+                  {item.title}
+                </Typography>
 
-                  <Typography
-                    className="why-description"
-                    sx={{
-                      color: "#46515A",
-                      fontSize: 15,
-                      lineHeight: 1.9
-                    }}
-                  >
-                    {item.description}
-                  </Typography>
-                </CardContent>
-              </Card>
-            </Grid>
+                <Typography
+                  className="why-description"
+                  sx={{
+                    color: "#46515A",
+                    fontSize: 15,
+                    lineHeight: 1.8
+                  }}
+                >
+                  {item.description}
+                </Typography>
+              </CardContent>
+            </Card>
           ))}
 
-        </Grid>
+        </Box>
       </Box>
 
       {/* CLOSING BANNER */}

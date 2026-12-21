@@ -50,6 +50,10 @@ function Profile() {
       [name]: value
     }));
 
+    setErrors((previous) =>
+      previous[name] ? { ...previous, [name]: "" } : previous
+    );
+
     setSuccessMessage("");
   };
 
@@ -72,31 +76,34 @@ function Profile() {
     const addressPattern = /^.{5,}$/;
 
     const newErrors = {};
+    const trimmedName = profile.name.trim();
+    const trimmedEmail = profile.email.trim();
+    const trimmedPhone = profile.phone.trim();
+    const trimmedAddress = profile.address.trim();
 
-    console.log(
-      "Profile details: " +
-        profile.name +
-        ", " +
-        profile.email +
-        ", " +
-        profile.phone
-    );
-
-    if (!namePattern.test(profile.name.trim())) {
+    if (!trimmedName) {
+      newErrors.name = "Full Name is required.";
+    } else if (!namePattern.test(trimmedName)) {
       newErrors.name =
         "Please enter a valid full name using letters only (min 3 characters).";
     }
 
-    if (!emailPattern.test(profile.email)) {
+    if (!trimmedEmail) {
+      newErrors.email = "Email address is required.";
+    } else if (!emailPattern.test(trimmedEmail)) {
       newErrors.email = "Please enter a valid email address.";
     }
 
-    if (!phonePattern.test(profile.phone)) {
+    if (!trimmedPhone) {
+      newErrors.phone = "Phone number is required.";
+    } else if (!phonePattern.test(trimmedPhone)) {
       newErrors.phone =
         "Please enter a valid 10-digit mobile number.";
     }
 
-    if (!addressPattern.test(profile.address.trim())) {
+    if (!trimmedAddress) {
+      newErrors.address = "Address is required.";
+    } else if (!addressPattern.test(trimmedAddress)) {
       newErrors.address =
         "Please enter a valid address (at least 5 characters).";
     }
@@ -105,7 +112,9 @@ function Profile() {
 
     if (Object.keys(newErrors).length === 0) {
       setSuccessMessage(
-        "Profile details saved for " + profile.name + "!"
+        "Profile details validated for " +
+          trimmedName +
+          "! (Demo only — no backend server is connected.)"
       );
       console.log("Profile details validated successfully.");
     } else {
@@ -129,8 +138,10 @@ function Profile() {
         "Password must be at least 8 characters with one uppercase letter, one lowercase letter, and one number."
       );
     } else {
-      console.log("Password change requested.");
-      window.alert("Your password has been updated!");
+      console.log("Password change validated (demo only).");
+      window.alert(
+        "New password passed validation (Demo only — no backend account is connected)."
+      );
     }
   };
 
@@ -495,7 +506,7 @@ function Profile() {
               PERSONAL INFORMATION
             </Typography>
 
-            <Box component="form" onSubmit={saveProfile}>
+            <Box component="form" onSubmit={saveProfile} noValidate>
               {renderProfileField(
                 "Full Name:",
                 "name",

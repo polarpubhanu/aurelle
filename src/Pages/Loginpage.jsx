@@ -9,8 +9,6 @@ import {
   Card,
   CardMedia,
   CardContent,
-  Container,
-  Grid,
   Paper,
   Checkbox,
   FormControlLabel,
@@ -78,62 +76,56 @@ function Login() {
 
 
   // LOGIN FUNCTION
-  function loginUser() {
+  function loginUser(event) {
+    if (event) {
+      event.preventDefault();
+    }
 
     let isValid = true;
-
-    console.log("Login email entered: " + email);
+    const trimmedEmail = email.trim();
 
     setSuccessMessage("");
 
     // EMAIL VALIDATION
-    if (!emailPattern.test(email)) {
-
-      setEmailError("Please enter a valid email address.");
-
+    if (!trimmedEmail) {
+      setEmailError("Email address is required.");
       setShowEmailRequirements(true);
-
       isValid = false;
-
+    } else if (!emailPattern.test(trimmedEmail)) {
+      setEmailError("Please enter a valid email address.");
+      setShowEmailRequirements(true);
+      isValid = false;
     } else {
-
       setEmailError("");
-
       setShowEmailRequirements(false);
-
     }
 
     // PASSWORD VALIDATION
-    if (!passwordPattern.test(password)) {
-
+    if (!password.trim()) {
+      setPasswordError("Password is required.");
+      setShowPasswordRequirements(true);
+      isValid = false;
+    } else if (!passwordPattern.test(password)) {
       setPasswordError(
         "Password must be at least 8 characters with uppercase, lowercase and a number."
       );
-
       setShowPasswordRequirements(true);
-
       isValid = false;
-
     } else {
-
       setPasswordError("");
-
       setShowPasswordRequirements(false);
-
     }
 
     // SUCCESS MESSAGE
     if (isValid) {
-
       setSuccessMessage(
-        "Login successful! Welcome back to AURELLE, " + email + "."
+        "Login details validated for " +
+          trimmedEmail +
+          ". (Demo only — no backend authentication is connected.)"
       );
 
-      console.log("Login successful!");
-      console.log("Remember Me:", rememberMe);
-
+      console.log("Login form validated. Remember Me:", rememberMe);
     }
-
   }
 
 
@@ -148,24 +140,25 @@ function Login() {
       return;
     }
 
-    if (!emailPattern.test(resetEmail)) {
+    const trimmedResetEmail = resetEmail.trim();
 
-      setEmailError("Please enter a valid email address.");
-
+    if (!trimmedResetEmail) {
+      setEmailError("Email address is required for password help.");
       setSuccessMessage("");
-
+    } else if (!emailPattern.test(trimmedResetEmail)) {
+      setEmailError("Please enter a valid email address.");
+      setSuccessMessage("");
     } else {
-
-      console.log("Password reset requested for: " + resetEmail);
+      console.log("Password reset prompt validated.");
 
       setSuccessMessage(
-        "Reset instructions requested for " + resetEmail + "."
+        "Reset email validated for " +
+          trimmedResetEmail +
+          ". (Demo only — no backend email service is connected.)"
       );
 
       setEmailError("");
-
     }
-
   }
 
 
@@ -178,14 +171,6 @@ function Login() {
 
 
   // COMMON STYLES
-  const sectionHeading = {
-    color: "#202C39",
-    textAlign: "center",
-    fontFamily: "Georgia, serif",
-    fontWeight: "bold",
-    mb: 3
-  };
-
   const footerLinkStyle = {
     color: "#D1DAD5",
     textDecoration: "none",
@@ -355,13 +340,16 @@ function Login() {
       <Box
         sx={{
           width: "100%",
+          maxWidth: 1200,
+          mx: "auto",
+          boxSizing: "border-box",
           display: "grid",
           gridTemplateColumns: {
             xs: "1fr",
-            md: "1fr 1.1fr"
+            md: "minmax(0, 1fr) minmax(0, 1.1fr)"
           },
-          gap: 3,
-          px: { xs: 2, sm: "8%" },
+          gap: { xs: 3, md: 4 },
+          px: { xs: 2, sm: 4 },
           py: 3,
           alignItems: "stretch"
         }}
@@ -372,6 +360,8 @@ function Login() {
         <Card
           sx={{
             width: "100%",
+            minWidth: 0,
+            boxSizing: "border-box",
             backgroundColor: "#202C39",
             color: "#FFFFFF",
             borderRadius: 3,
@@ -379,7 +369,6 @@ function Login() {
             boxShadow: "0 6px 18px rgba(32,44,57,0.14)",
             display: "flex",
             flexDirection: "column",
-            justifyContent: "space-between",
             transition: "0.4s",
 
             "&:hover": {
@@ -389,21 +378,38 @@ function Login() {
         >
 
           {skincareImage && (
-            <CardMedia
-              component="img"
-              image={skincareImage}
-              alt="AURELLE Beauty Experience"
+            <Box
               sx={{
                 width: "100%",
-                height: { xs: 230, md: 280 },
-                objectFit: "cover"
+                backgroundColor: "#F5F3ED",
+                borderBottom: "3px solid #71877B",
+                overflow: "hidden",
+                flexShrink: 0
               }}
-            />
+            >
+              <CardMedia
+                component="img"
+                image={skincareImage}
+                alt="AURELLE Beauty Experience"
+                sx={{
+                  width: "100%",
+                  height: { xs: 220, sm: 260, md: 270 },
+                  objectFit: "cover",
+                  objectPosition: "center",
+                  display: "block"
+                }}
+              />
+            </Box>
           )}
 
           <CardContent sx={{
             p: { xs: 3, sm: 4 },
-            textAlign: "center"
+            textAlign: "center",
+            flexGrow: 1,
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            alignItems: "center"
           }}>
 
             <Typography variant="h5" sx={{
@@ -419,6 +425,7 @@ function Login() {
               color: "#D1DAD5",
               fontSize: 14,
               lineHeight: 1.8,
+              maxWidth: 420,
               mb: 3
             }}>
               Create your free AURELLE account to save your favourite products,
@@ -451,9 +458,14 @@ function Login() {
         {/* LOGIN FORM CARD */}
 
         <Paper
+          component="form"
+          onSubmit={loginUser}
+          noValidate
           elevation={3}
           sx={{
             width: "100%",
+            minWidth: 0,
+            boxSizing: "border-box",
             backgroundColor: "#FFFFFF",
             p: { xs: 2.5, sm: 4 },
             borderRadius: 3,
@@ -514,21 +526,23 @@ function Login() {
             }}
             error={Boolean(emailError)}
             sx={textFieldStyle}
-            InputProps={{
-              endAdornment: (
-                <InputAdornment position="end">
-                  <Tooltip title="Click to view email requirements">
-                    <IconButton
-                      onClick={() =>
-                        setShowEmailRequirements(!showEmailRequirements)
-                      }
-                      sx={{ color: "#C0392B" }}
-                    >
-                      <InfoOutlinedIcon />
-                    </IconButton>
-                  </Tooltip>
-                </InputAdornment>
-              )
+            slotProps={{
+              input: {
+                endAdornment: (
+                  <InputAdornment position="end">
+                    <Tooltip title="Click to view email requirements">
+                      <IconButton
+                        onClick={() =>
+                          setShowEmailRequirements(!showEmailRequirements)
+                        }
+                        sx={{ color: "#C0392B" }}
+                      >
+                        <InfoOutlinedIcon />
+                      </IconButton>
+                    </Tooltip>
+                  </InputAdornment>
+                )
+              }
             }}
           />
 
@@ -585,35 +599,37 @@ function Login() {
             }}
             error={Boolean(passwordError)}
             sx={textFieldStyle}
-            InputProps={{
-              endAdornment: (
-                <InputAdornment position="end">
+            slotProps={{
+              input: {
+                endAdornment: (
+                  <InputAdornment position="end">
 
-                  <IconButton
-                    onClick={handlePasswordVisibility}
-                    edge="end"
-                    sx={{ color: "#71877B" }}
-                  >
-                    {showPassword ? (
-                      <VisibilityOffIcon />
-                    ) : (
-                      <VisibilityIcon />
-                    )}
-                  </IconButton>
-
-                  <Tooltip title="Click to view password requirements">
                     <IconButton
-                      onClick={() =>
-                        setShowPasswordRequirements(!showPasswordRequirements)
-                      }
-                      sx={{ color: "#C0392B" }}
+                      onClick={handlePasswordVisibility}
+                      edge="end"
+                      sx={{ color: "#71877B" }}
                     >
-                      <InfoOutlinedIcon />
+                      {showPassword ? (
+                        <VisibilityOffIcon />
+                      ) : (
+                        <VisibilityIcon />
+                      )}
                     </IconButton>
-                  </Tooltip>
 
-                </InputAdornment>
-              )
+                    <Tooltip title="Click to view password requirements">
+                      <IconButton
+                        onClick={() =>
+                          setShowPasswordRequirements(!showPasswordRequirements)
+                        }
+                        sx={{ color: "#C0392B" }}
+                      >
+                        <InfoOutlinedIcon />
+                      </IconButton>
+                    </Tooltip>
+
+                  </InputAdornment>
+                )
+              }
             }}
           />
 
@@ -703,8 +719,8 @@ function Login() {
           {/* LOGIN BUTTON */}
 
           <Button
+            type="submit"
             fullWidth
-            onClick={loginUser}
             sx={{
               backgroundColor: "#C47A5A",
               color: "#FFFFFF",

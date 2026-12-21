@@ -55,6 +55,18 @@ function CreateAccountpage() {
       [name]: value
     }));
 
+    setErrors((previous) => {
+      if (!previous[name] && !(name === "password" && previous.confirmPassword)) {
+        return previous;
+      }
+
+      const updated = { ...previous, [name]: "" };
+      if (name === "password" && updated.confirmPassword) {
+        updated.confirmPassword = "";
+      }
+      return updated;
+    });
+
     setSuccessMessage("");
   };
 
@@ -67,26 +79,39 @@ function CreateAccountpage() {
 
   const validateForm = () => {
     const newErrors = {};
+    const trimmedName = formData.fullName.trim();
+    const trimmedEmail = formData.email.trim();
+    const trimmedPhone = formData.phone.trim();
 
-    if (!namePattern.test(formData.fullName.trim())) {
+    if (!trimmedName) {
+      newErrors.fullName = "Full Name is required.";
+    } else if (!namePattern.test(trimmedName)) {
       newErrors.fullName =
         "Enter a name with at least 3 letters. Only letters and spaces are allowed.";
     }
 
-    if (!emailPattern.test(formData.email)) {
+    if (!trimmedEmail) {
+      newErrors.email = "Email address is required.";
+    } else if (!emailPattern.test(trimmedEmail)) {
       newErrors.email = "Please enter a valid email address.";
     }
 
-    if (!phonePattern.test(formData.phone)) {
+    if (!trimmedPhone) {
+      newErrors.phone = "Phone number is required.";
+    } else if (!phonePattern.test(trimmedPhone)) {
       newErrors.phone = "Phone number must contain exactly 10 digits.";
     }
 
-    if (!passwordPattern.test(formData.password)) {
+    if (!formData.password) {
+      newErrors.password = "Password is required.";
+    } else if (!passwordPattern.test(formData.password)) {
       newErrors.password =
         "Password must have at least 8 characters, one uppercase letter, one lowercase letter and one number.";
     }
 
-    if (formData.confirmPassword !== formData.password) {
+    if (!formData.confirmPassword) {
+      newErrors.confirmPassword = "Please confirm your password.";
+    } else if (formData.confirmPassword !== formData.password) {
       newErrors.confirmPassword = "Passwords do not match.";
     }
 
@@ -99,19 +124,12 @@ function CreateAccountpage() {
     event.preventDefault();
 
     if (validateForm()) {
-      console.log(
-        "Account input - Name: " +
-          formData.fullName +
-          ", Email: " +
-          formData.email +
-          ", Phone: " +
-          formData.phone
-      );
+      console.log("Create account form validated (demo only).");
 
       setSuccessMessage(
         "Thank you, " +
-          formData.fullName +
-          "! Your AURELLE account is validated."
+          formData.fullName.trim() +
+          "! Your details passed validation (Demo only — no account has been created because no backend is connected)."
       );
 
       setErrors({});
@@ -323,15 +341,16 @@ function CreateAccountpage() {
           width: "100%",
           maxWidth: 1200,
           mx: "auto",
+          boxSizing: "border-box",
           px: { xs: 2, md: 4 },
           py: { xs: 4, md: 7 },
           display: "grid",
           gridTemplateColumns: {
             xs: "1fr",
-            md: "1.3fr 0.7fr"
+            md: "minmax(0, 1.3fr) minmax(0, 0.7fr)"
           },
           gap: { xs: 3, md: 4 },
-          alignItems: "stretch"
+          alignItems: "start"
         }}
       >
         {/* CREATE ACCOUNT FORM */}
@@ -339,6 +358,9 @@ function CreateAccountpage() {
         <Card
           elevation={3}
           sx={{
+            width: "100%",
+            minWidth: 0,
+            boxSizing: "border-box",
             borderRadius: 3,
             p: { xs: 2, md: 4 },
             backgroundColor: "#FFFFFF"
@@ -362,7 +384,7 @@ function CreateAccountpage() {
 
           <Divider sx={{ mb: 3 }} />
 
-          <Box component="form" onSubmit={createAccount}>
+          <Box component="form" onSubmit={createAccount} noValidate>
             {renderInput(
               "Full Name",
               "fullName",
@@ -457,6 +479,9 @@ function CreateAccountpage() {
         <Card
           elevation={3}
           sx={{
+            width: "100%",
+            minWidth: 0,
+            boxSizing: "border-box",
             borderRadius: 3,
             overflow: "hidden",
             backgroundColor: "#E2E9E2",
@@ -464,21 +489,32 @@ function CreateAccountpage() {
             flexDirection: "column"
           }}
         >
-          <CardMedia
-            component="img"
-            image={getAsset("fragrance.png")}
-            alt="AURELLE Fragrance"
+          <Box
             sx={{
-              height: { xs: 230, md: 300 },
-              objectFit: "cover"
+              width: "100%",
+              backgroundColor: "#F5F3ED",
+              borderBottom: "3px solid #71877B",
+              overflow: "hidden"
             }}
-          />
+          >
+            <CardMedia
+              component="img"
+              image={getAsset("fragrance.png")}
+              alt="AURELLE Fragrance"
+              sx={{
+                width: "100%",
+                height: { xs: 230, sm: 260, md: 280 },
+                objectFit: "cover",
+                objectPosition: "center",
+                display: "block"
+              }}
+            />
+          </Box>
 
           <CardContent
             sx={{
-              p: 3,
+              p: { xs: 3, md: 3.5 },
               textAlign: "center",
-              flexGrow: 1,
               display: "flex",
               flexDirection: "column",
               alignItems: "center",

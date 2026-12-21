@@ -33,8 +33,6 @@ function Contactpage() {
   const [showRequirements, setShowRequirements] = useState({});
   const [success, setSuccess] = useState("");
 
-  const [submitted, setSubmitted] = useState(false);
-
   const toggleRequirements = (field) => {
     setShowRequirements((previous) => ({
       ...previous,
@@ -42,32 +40,37 @@ function Contactpage() {
     }));
   };
 
-  const submitContactForm = () => {
+  const submitContactForm = (event) => {
+    if (event) {
+      event.preventDefault();
+    }
+
     const namePattern = /^[A-Za-z ]{3,}$/;
     const emailPattern =
       /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     const messagePattern = /^.{10,}$/;
 
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedMessage = message.trim();
     let newErrors = {};
 
-    console.log(
-      "Contact form input - Name: " +
-        name +
-        ", Email: " +
-        email
-    );
-
-    if (!namePattern.test(name.trim())) {
+    if (!trimmedName) {
+      newErrors.name = "Full Name is required.";
+    } else if (!namePattern.test(trimmedName)) {
       newErrors.name =
         "Please enter a valid name using letters only (min 3 characters).";
     }
 
-    if (!emailPattern.test(email.trim())) {
-      newErrors.email =
-        "Please enter a valid email address.";
+    if (!trimmedEmail) {
+      newErrors.email = "Email address is required.";
+    } else if (!emailPattern.test(trimmedEmail)) {
+      newErrors.email = "Please enter a valid email address.";
     }
 
-    if (!messagePattern.test(message.trim())) {
+    if (!trimmedMessage) {
+      newErrors.message = "Message is required.";
+    } else if (!messagePattern.test(trimmedMessage)) {
       newErrors.message =
         "Please enter a message of at least 10 characters.";
     }
@@ -75,20 +78,15 @@ function Contactpage() {
     setErrors(newErrors);
 
     if (Object.keys(newErrors).length === 0) {
-      console.log(
-        "Subject: " + subject + ", Message: " + message
-      );
+      console.log("Contact form validated (demo only).");
 
       setSuccess(
         "Thank you, " +
-          name +
-          "! Your message has been sent."
+          trimmedName +
+          "! Your message details have been validated (Demo only — no backend is connected to send messages)."
       );
-
-      setSubmitted(true);
     } else {
       setSuccess("");
-      setSubmitted(false);
     }
   };
 
@@ -120,8 +118,10 @@ function Contactpage() {
           value={value}
           onChange={(event) => {
             setValue(event.target.value);
+            if (error) {
+              setErrors((previous) => ({ ...previous, [field]: "" }));
+            }
             setSuccess("");
-            setSubmitted(false);
           }}
           placeholder={placeholder}
           multiline={multiline}
@@ -540,6 +540,9 @@ function Contactpage() {
         {/* RIGHT CONTACT FORM */}
 
         <Card
+          component="form"
+          onSubmit={submitContactForm}
+          noValidate
           sx={{
             backgroundColor: "#FFFFFF",
             p: { xs: 2, sm: 3.5 },
@@ -637,8 +640,8 @@ function Contactpage() {
           )}
 
           <Button
+            type="submit"
             variant="contained"
-            onClick={submitContactForm}
             sx={{
               backgroundColor: "#C47A5A",
               color: "#FFFFFF",

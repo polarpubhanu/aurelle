@@ -24,7 +24,41 @@ function getAsset(fileName) {
 }
 
 function Productpage() {
+  const highlightProductCard = (productName, accentColor) => {
+    const cards = document.getElementsByClassName("product-card");
+    const headings = document.getElementsByTagName("h3");
+
+    for (let i = 0; i < cards.length; i++) {
+      const cardHeading = cards[i].getElementsByTagName("h3")[0];
+      const isMatch =
+        cardHeading && cardHeading.textContent.trim() === productName;
+
+      cards[i].style.border = isMatch ? "2px solid " + accentColor : "";
+      cards[i].style.boxShadow = isMatch
+        ? "0 8px 20px rgba(196, 122, 90, 0.3)"
+        : "";
+    }
+
+    for (let j = 0; j < headings.length; j++) {
+      if (headings[j].closest(".product-card")) {
+        headings[j].style.color =
+          headings[j].textContent.trim() === productName
+            ? accentColor
+            : "#202C39";
+      }
+    }
+  };
+
   const addProductToCart = (productName, productPrice) => {
+    // DOM operations on existing elements when adding a product to cart
+    highlightProductCard(productName, "#C47A5A");
+
+    const bannerIntro = document.getElementById("product-banner-intro");
+    if (bannerIntro) {
+      bannerIntro.innerText =
+        "Selected for cart: " + productName + " (₹" + productPrice + ").";
+    }
+
     const message =
       productName + " (₹" + productPrice + ") added to cart!";
 
@@ -36,49 +70,87 @@ function Productpage() {
   };
 
   const addProductToFavourite = (productName) => {
+    // DOM operations on existing elements when favouriting a product
+    highlightProductCard(productName, "#71877B");
+
+    const bannerIntro = document.getElementById("product-banner-intro");
+    if (bannerIntro) {
+      bannerIntro.innerText =
+        "Saved to favourites: " +
+        productName +
+        ". Explore more essentials below.";
+    }
+
     console.log("Favourite product selected: " + productName);
 
     alert(productName + " has been added to your Favourites!");
   };
 
-  // DOM OPERATION 1: getElementsByTagName()
-  function highlightProductHeadings() {
-    const headings = document.getElementsByTagName("h3");
-    const status = document.getElementById("product-dom-status");
+  // DOM OPERATIONS triggered by existing category banner buttons
+  function handleCategorySelect(category) {
+    const sectionId = category.toLowerCase();
+    const targetSection = document.getElementById(sectionId);
+    const bannerIntro = document.getElementById("product-banner-intro");
+    const collectionHeadings = document.getElementsByTagName("h2");
+    const productCards = document.getElementsByClassName("product-card");
 
-    if (headings.length > 0) {
-      headings[0].innerHTML = "Facewash (Best Seller)";
-      headings[0].style.color = "#C47A5A";
+    if (bannerIntro) {
+      bannerIntro.innerText =
+        "Viewing curated " +
+        category.toLowerCase() +
+        " essentials crafted for your everyday routine.";
     }
 
-    status.innerText =
-      "getElementsByTagName('h3') found " +
-      headings.length +
-      " headings and updated the first product heading.";
+    for (let i = 0; i < collectionHeadings.length; i++) {
+      const text = collectionHeadings[i].textContent.trim().toUpperCase();
+      if (text.includes("COLLECTION")) {
+        collectionHeadings[i].style.color = text.startsWith(
+          category.toUpperCase()
+        )
+          ? "#C47A5A"
+          : "#202C39";
+      }
+    }
+
+    for (let j = 0; j < productCards.length; j++) {
+      const insideSelected =
+        targetSection && targetSection.contains(productCards[j]);
+      productCards[j].style.border = insideSelected
+        ? "2px solid #C47A5A"
+        : "";
+    }
 
     console.log(
-      "Total h3 headings on product page: " + headings.length
+      "DOM updated for category '" +
+        category +
+        "'. h2 headings: " +
+        collectionHeadings.length +
+        ", product cards: " +
+        productCards.length
     );
   }
 
-  // DOM OPERATION 2: getElementsByTagName()
-  function updateProductIntro() {
-    const paragraphs = document.getElementsByTagName("p");
-    const status = document.getElementById("product-dom-status");
+  // DOM OPERATION triggered by clicking an existing collection heading
+  function handleCollectionHeadingClick(id, title) {
+    const section = document.getElementById(id);
+    const collectionHeadings = document.getElementsByTagName("h2");
+    const bannerIntro = document.getElementById("product-banner-intro");
 
-    // The first paragraph is the tagline.
-    // The second paragraph is the banner description.
-    if (paragraphs.length > 1) {
-      paragraphs[1].innerText =
-        "Curated skincare, haircare, makeup and fragrance essentials crafted for daily glow.";
+    for (let i = 0; i < collectionHeadings.length; i++) {
+      const text = collectionHeadings[i].textContent.trim();
+      if (text.includes("COLLECTION")) {
+        collectionHeadings[i].style.color =
+          text === title ? "#C47A5A" : "#202C39";
+      }
     }
 
-    status.innerText =
-      "getElementsByTagName('p') found " +
-      paragraphs.length +
-      " paragraphs and updated the banner description.";
-
-    console.log("Total p tags on product page: " + paragraphs.length);
+    if (section) {
+      const sectionCards = section.getElementsByClassName("product-card");
+      if (bannerIntro) {
+        bannerIntro.innerText =
+          title + " — Showing " + sectionCards.length + " curated products.";
+      }
+    }
   }
 
   const skincareProducts = [
@@ -306,6 +378,7 @@ function Productpage() {
     >
       <Typography
         component="h2"
+        onClick={() => handleCollectionHeadingClick(id, title)}
         sx={{
           color: "#202C39",
           textAlign: "center",
@@ -481,6 +554,7 @@ function Productpage() {
           </Typography>
 
           <Typography
+            id="product-banner-intro"
             component="p"
             sx={{
               color: "#FFFFFF",
@@ -494,9 +568,12 @@ function Productpage() {
           <Stack
             direction="row"
             spacing={1.5}
-            justifyContent="center"
             flexWrap="wrap"
             useFlexGap
+            sx={{
+              width: "100%",
+              justifyContent: "center"
+            }}
           >
             {["Skincare", "Haircare", "Makeup", "Fragrance"].map(
               (category) => (
@@ -504,6 +581,7 @@ function Productpage() {
                   key={category}
                   component="a"
                   href={"#" + category.toLowerCase()}
+                  onClick={() => handleCategorySelect(category)}
                   sx={{
                     backgroundColor: "#C47A5A",
                     color: "#FFFFFF",
@@ -524,58 +602,6 @@ function Productpage() {
             )}
           </Stack>
         </Box>
-      </Box>
-
-      {/* DOM PRACTICAL DEMONSTRATION */}
-
-      <Box
-        sx={{
-          backgroundColor: "#E2E9E2",
-          p: { xs: 2, md: 3 },
-          textAlign: "center"
-        }}
-      >
-        <Typography
-          id="product-dom-status"
-          component="p"
-          sx={{
-            color: "#202C39",
-            fontSize: 15,
-            fontWeight: "bold",
-            mb: 2
-          }}
-        >
-          Use the buttons below to test getElementsByTagName() on this page.
-        </Typography>
-
-        <Stack
-          direction={{ xs: "column", sm: "row" }}
-          spacing={1.5}
-          justifyContent="center"
-          alignItems="center"
-        >
-          <Button
-            variant="contained"
-            onClick={highlightProductHeadings}
-            sx={{
-              backgroundColor: "#71877B",
-              "&:hover": { backgroundColor: "#C47A5A" }
-            }}
-          >
-            Highlight Product Heading (Tag Name)
-          </Button>
-
-          <Button
-            variant="contained"
-            onClick={updateProductIntro}
-            sx={{
-              backgroundColor: "#202C39",
-              "&:hover": { backgroundColor: "#C47A5A" }
-            }}
-          >
-            Update Intro Paragraph (Tag Name)
-          </Button>
-        </Stack>
       </Box>
 
       <Divider sx={{ borderColor: "#D1DAD5", my: 2 }} />
