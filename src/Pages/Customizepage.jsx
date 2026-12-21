@@ -50,7 +50,7 @@ export default function Customizepage() {
     return CATALOG_PRODUCTS[2]; // Vitamin C Face Serum default
   });
 
-  // Bespoke Custom Request Form State
+  // Custom request form state
   const [reqName, setReqName] = useState("");
   const [reqEmail, setReqEmail] = useState("");
   const [reqColor, setReqColor] = useState("");
@@ -80,7 +80,7 @@ export default function Customizepage() {
     }
   }
 
-  function handleBespokeSubmit(event) {
+  function handleCustomRequestSubmit(event) {
     event.preventDefault();
     setReqError("");
     setReqSuccess("");
@@ -103,7 +103,7 @@ export default function Customizepage() {
     });
 
     setReqSuccess(
-      `Your bespoke request (${saved.id}) has been saved! Our team will prepare a custom preview for you.`
+      `Request ${saved.id} saved. We'll review your custom details soon.`
     );
     setReqColor("");
     setReqParts("");
@@ -133,7 +133,7 @@ export default function Customizepage() {
       >
         <Chip
           icon={<AutoAwesomeIcon sx={{ color: "#FFFFFF !important" }} />}
-          label="AURELLE CUSTOM STUDIO"
+          label="CUSTOMIZE"
           sx={{
             backgroundColor: "#C47A5A",
             color: "#FFFFFF",
@@ -152,12 +152,12 @@ export default function Customizepage() {
             mb: 1.5
           }}
         >
-          Customize Every Detail to Match You
+          Customize Your Product
         </Typography>
 
         <Typography
           sx={{
-            maxWidth: 740,
+            maxWidth: 700,
             mx: "auto",
             color: "#D1DAD5",
             fontSize: { xs: 14, md: 17 },
@@ -165,9 +165,8 @@ export default function Customizepage() {
             mb: 3.5
           }}
         >
-          Pick any colour — even shades not in our standard palette — upload
-          personal photos onto individual product parts, and bundle thoughtful
-          extras like engraving, gift boxes, and photo cards.
+          Change colours for each part, add a photo on the label, cap, or box,
+          and pick extra items like a gift box, name engraving, or card.
         </Typography>
 
         <Box
@@ -182,18 +181,18 @@ export default function Customizepage() {
           {[
             {
               icon: <PaletteIcon sx={{ color: "#C47A5A", fontSize: 28 }} />,
-              title: "Any Custom Colour",
-              text: "Use preset shades or pick any exact colour & shade name for each part."
+              title: "Pick Your Colours",
+              text: "Choose from our colours or pick your own shade for each part."
             },
             {
               icon: <PhotoCameraIcon sx={{ color: "#C47A5A", fontSize: 28 }} />,
-              title: "Photo on Parts",
-              text: "Upload images directly to labels, caps, cases, or gift boxes."
+              title: "Add Photos",
+              text: "Upload a photo to put on the label, lid, bottle, or box."
             },
             {
               icon: <CardGiftcardIcon sx={{ color: "#C47A5A", fontSize: 28 }} />,
-              title: "Add Extra Things",
-              text: "Attach engraving, ribbon, travel pouches, photo cards & gift boxes."
+              title: "Extra Items",
+              text: "Add engraving, ribbon, pouch, gift box, or a greeting card."
             }
           ].map((feature) => (
             <Box
@@ -387,7 +386,7 @@ export default function Customizepage() {
         </Box>
       </Box>
 
-      {/* STEP 2: FULL INTERACTIVE CUSTOMIZER STUDIO */}
+      {/* STEP 2: CUSTOMIZE FORM */}
       <Box
         sx={{
           maxWidth: 1320,
@@ -415,7 +414,7 @@ export default function Customizepage() {
               color: "#202C39"
             }}
           >
-            Personalize {selectedProduct.name}
+            Customize {selectedProduct.name}
           </Typography>
         </Box>
 
@@ -444,7 +443,7 @@ export default function Customizepage() {
 
       <Divider sx={{ my: 4, borderColor: "#D1DAD5" }} />
 
-      {/* BESPOKE CUSTOM REQUEST SECTION */}
+      {/* SPECIAL REQUEST SECTION */}
       <Box
         sx={{
           backgroundColor: "#E2E9E2",
@@ -463,26 +462,25 @@ export default function Customizepage() {
               mb: 1
             }}
           >
-            Need a Completely Special Custom Request?
+            Need Something Else?
           </Typography>
           <Typography
             sx={{
               textAlign: "center",
               color: "#46515A",
               fontSize: 15,
-              maxWidth: 680,
+              maxWidth: 660,
               mx: "auto",
               mb: 3.5
             }}
           >
-            Looking for a unique colour match, multi-photo collage across parts,
-            or special bundle extras for weddings, birthdays, or gifting? Send
-            us your idea directly!
+            If you want a different colour, a custom photo layout, or extra
+            gift items for a birthday or event, tell us here.
           </Typography>
 
           <Card
             component="form"
-            onSubmit={handleBespokeSubmit}
+            onSubmit={handleCustomRequestSubmit}
             sx={{
               p: { xs: 2.5, md: 4 },
               borderRadius: 3,

@@ -558,7 +558,7 @@ function Contactpage() {
                 mb: 0.8
               }}
             >
-              Custom Colours, Photos &amp; Gift Add-Ons
+              Custom Orders
             </Typography>
             <Typography
               sx={{
@@ -568,8 +568,8 @@ function Contactpage() {
                 mb: 1.5
               }}
             >
-              Want an unlisted shade, photo printed on product parts, or extra
-              add-ons? Design it live in our Custom Studio.
+              Want a different colour, a photo on the product, or extra gift
+              items? You can set it up on our Customize page.
             </Typography>
             <Typography
               component={Link}
@@ -585,7 +585,7 @@ function Contactpage() {
                 }
               }}
             >
-              Open Custom Studio →
+              Go to Customize →
             </Typography>
           </Card>
         </Box>

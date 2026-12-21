@@ -455,7 +455,7 @@ export default function ProductCustomizerStudio({
     setCustomNameDraft("");
   }
 
-  // Apply an unlisted custom color (picker / hex / custom shade name)
+  // Apply custom colour picked by user
   function applyCustomColor(hexValue, nameValue) {
     const normalizedHex = (hexValue || "").trim();
     if (!isHexColor(normalizedHex)) return;
@@ -589,7 +589,7 @@ export default function ProductCustomizerStudio({
                 textTransform: "uppercase"
               }}
             >
-              {category} • Live Studio
+              {category} • Preview
             </Typography>
             <Typography
               sx={{
@@ -764,7 +764,7 @@ export default function ProductCustomizerStudio({
           {breakdown.customColorFee > 0 && (
             <Stack direction="row" justifyContent="space-between">
               <Typography sx={{ fontSize: 12.5, color: "#46515A" }}>
-                Custom Unlisted Shade
+                Custom Colour
               </Typography>
               <Typography sx={{ fontSize: 12.5, color: "#C47A5A" }}>
                 +₹{breakdown.customColorFee}
@@ -785,7 +785,7 @@ export default function ProductCustomizerStudio({
           {breakdown.finishFee > 0 && (
             <Stack direction="row" justifyContent="space-between">
               <Typography sx={{ fontSize: 12.5, color: "#46515A" }}>
-                Special Finish Upgrade
+                Finish
               </Typography>
               <Typography sx={{ fontSize: 12.5, color: "#C47A5A" }}>
                 +₹{breakdown.finishFee}
@@ -1028,7 +1028,7 @@ export default function ProductCustomizerStudio({
               })}
             </Box>
 
-            {/* Unlisted / Custom Color Picker */}
+            {/* Custom colour picker */}
             <Box
               sx={{
                 p: 2,
@@ -1055,11 +1055,11 @@ export default function ProductCustomizerStudio({
                     color: "#202C39"
                   }}
                 >
-                  Want a Different Colour That&apos;s Not Listed?
+                  Want a different colour?
                 </Typography>
                 <Chip
                   size="small"
-                  label={`+₹${CUSTOM_COLOR_FEE} flat`}
+                  label={`+₹${CUSTOM_COLOR_FEE}`}
                   sx={{
                     height: 20,
                     fontSize: 10.5,
@@ -1071,8 +1071,7 @@ export default function ProductCustomizerStudio({
               </Stack>
 
               <Typography sx={{ fontSize: 12.5, color: "#46515A", mb: 1.5 }}>
-                Pick <strong>any custom shade</strong> using the colour wheel,
-                paste a hex code, or type the exact shade name you want for{" "}
+                Pick any colour you like or type a colour name for{" "}
                 <strong>{currentPart.label}</strong>.
               </Typography>
 
@@ -1268,10 +1267,9 @@ export default function ProductCustomizerStudio({
                 border: "1px solid #71877B"
               }}
             >
-              Add a personal photo, logo, or floral artwork directly onto{" "}
-              <strong>{currentPart.label}</strong> (+₹{PHOTO_PRINT_FEE_PER_PART}{" "}
-              per customized part). You can add different photos to multiple
-              parts!
+              Add a photo to <strong>{currentPart.label}</strong> (+₹
+              {PHOTO_PRINT_FEE_PER_PART} per part). You can put different photos
+              on different parts.
             </Alert>
 
             <input
@@ -1425,8 +1423,8 @@ export default function ProductCustomizerStudio({
                   <Typography
                     sx={{ fontSize: 12.5, color: "#46515A", mb: 2 }}
                   >
-                    Supports PNG, JPG, or WEBP. Great for custom gifts, names,
-                    event logos, or aesthetic prints.
+                    PNG, JPG, or WEBP files work best. Great for gifts, names,
+                    or your own design.
                   </Typography>
                   <Button
                     variant="contained"
@@ -1547,11 +1545,11 @@ export default function ProductCustomizerStudio({
                 mb: 0.6
               }}
             >
-              Add Extra Things With Your Customized Product
+              Add Extra Items
             </Typography>
             <Typography sx={{ fontSize: 12.5, color: "#71877B", mb: 1.5 }}>
-              Bundle gift packaging, engraved monograms, photo cards, or travel
-              accessories with this item.
+              You can add a gift box, engraving, photo card, or pouch along with
+              this product.
             </Typography>
 
             <Box
@@ -1685,7 +1683,7 @@ export default function ProductCustomizerStudio({
           <Stack direction="row" spacing={1} alignItems="center">
             <AutoAwesomeIcon sx={{ color: "#C47A5A", fontSize: 18 }} />
             <Typography sx={{ fontSize: 12.5, color: "#46515A" }}>
-              Every part colour, photo &amp; extra saves with your order.
+              Your choices will be saved with this order.
             </Typography>
           </Stack>
 

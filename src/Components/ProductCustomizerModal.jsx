@@ -82,8 +82,7 @@ export default function ProductCustomizerModal({
                   : "Customize Your Product"}
               </Typography>
               <Typography sx={{ fontSize: 12, color: "#D1DAD5" }}>
-                Pick custom colours for each part, upload photos on parts, and
-                add extras
+                Change colours, add photos to parts, and include extra items
               </Typography>
             </Box>
           </Stack>

@@ -339,7 +339,7 @@ export default function Navbar() {
                   "&:hover": { backgroundColor: "#202C39" }
                 }}
               >
-                Custom Studio
+                Customize
               </Button>
             </Stack>
           </Box>

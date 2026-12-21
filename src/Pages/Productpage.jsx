@@ -362,7 +362,7 @@ function Productpage() {
             }
           }}
         >
-          CUSTOMIZE COLOURS, PHOTO &amp; EXTRAS
+          CUSTOMIZE
         </Button>
       </Stack>
     </Card>
@@ -635,7 +635,7 @@ function Productpage() {
                 fontSize: { xs: 18, md: 22 }
               }}
             >
-              Want a Custom Colour, Photo on Parts, or Extra Add-Ons?
+              Want to Customize a Product?
             </Typography>
           </Stack>
           <Stack
@@ -647,15 +647,15 @@ function Productpage() {
           >
             <Stack direction="row" spacing={0.6} alignItems="center">
               <PaletteIcon sx={{ fontSize: 16, color: "#C47A5A" }} />
-              <span>Pick any unlisted shade</span>
+              <span>Pick any colour</span>
             </Stack>
             <Stack direction="row" spacing={0.6} alignItems="center">
               <PhotoCameraIcon sx={{ fontSize: 16, color: "#C47A5A" }} />
-              <span>Upload photos on bottle, cap, label or box</span>
+              <span>Add photos on bottle, cap, label, or box</span>
             </Stack>
             <Stack direction="row" spacing={0.6} alignItems="center">
               <CardGiftcardIcon sx={{ fontSize: 16, color: "#C47A5A" }} />
-              <span>Add gift box, engraving &amp; photo cards</span>
+              <span>Include gift box, engraving &amp; card</span>
             </Stack>
           </Stack>
         </Box>
@@ -674,7 +674,7 @@ function Productpage() {
             "&:hover": { backgroundColor: "#71877B" }
           }}
         >
-          OPEN CUSTOM STUDIO →
+          CUSTOMIZE NOW →
         </Button>
       </Box>
 
@@ -765,8 +765,8 @@ function Productpage() {
                 No products matched &ldquo;{searchQuery}&rdquo;.
               </Typography>
               <Typography sx={{ color: "#46515A", fontSize: 14, mb: 2 }}>
-                Browse all {CATALOG_PRODUCTS.length} products below or design a
-                custom item in our Custom Studio.
+                Browse all {CATALOG_PRODUCTS.length} products below or go to the
+                Customize page to make your own.
               </Typography>
               <Button
                 component={Link}
@@ -779,7 +779,7 @@ function Productpage() {
                   "&:hover": { backgroundColor: "#202C39" }
                 }}
               >
-                Open Custom Studio
+                Customize a Product
               </Button>
             </Box>
           )}

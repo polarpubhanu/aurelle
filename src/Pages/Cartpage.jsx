@@ -356,8 +356,8 @@ function Cartpage() {
                     }}
                   >
                     {item.customization
-                      ? "Edit Customize / Add Extras"
-                      : "Customize Colours, Photo & Extras"}
+                      ? "Edit Custom Options"
+                      : "Customize Item"}
                   </Button>
                 </Box>
 
@@ -473,7 +473,7 @@ function Cartpage() {
                 "&:hover": { backgroundColor: "#71877B" }
               }}
             >
-              Open Custom Studio
+              Customize a Product
             </Button>
           </Stack>
         </Card>

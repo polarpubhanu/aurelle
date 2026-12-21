@@ -452,8 +452,8 @@ function Profile() {
                   {
                     text:
                       customRequests.length > 0
-                        ? `Custom Studio (${customRequests.length})`
-                        : "Custom Studio",
+                        ? `Customize (${customRequests.length})`
+                        : "Customize",
                     path: "/customize"
                   }
                 ].map((item) => (

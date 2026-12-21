@@ -478,11 +478,11 @@ export const PRESET_COLORS = [
 ];
 
 export const FINISH_OPTIONS = [
-  { id: "matte", label: "Matte", price: 0, note: "Velvet soft touch" },
-  { id: "glossy", label: "Glossy", price: 0, note: "Smooth reflective shine" },
-  { id: "frosted", label: "Frosted", price: 29, note: "Translucent satin blur" },
-  { id: "metallic", label: "Metallic Satin", price: 49, note: "Luxe subtle sheen" },
-  { id: "shimmer", label: "Pearl Shimmer", price: 59, note: "Soft luminous glow" }
+  { id: "matte", label: "Matte", price: 0, note: "Soft smooth look" },
+  { id: "glossy", label: "Glossy", price: 0, note: "Shiny smooth finish" },
+  { id: "frosted", label: "Frosted", price: 29, note: "Soft light frosted look" },
+  { id: "metallic", label: "Metallic", price: 49, note: "Subtle metal shine" },
+  { id: "shimmer", label: "Shimmer", price: 59, note: "Light pearl glow" }
 ];
 
 export const PHOTO_PLACEMENTS = [
@@ -492,43 +492,43 @@ export const PHOTO_PLACEMENTS = [
   { id: "mini-sticker", label: "Mini Sticker" }
 ];
 
-// Extra items/add-ons a customer can attach to their customized product
+// Extra items a customer can add with a customized product
 export const CUSTOM_ADDONS = [
   {
     id: "engraving",
-    label: "Engraved Name / Monogram",
+    label: "Name / Initials Engraving",
     price: 79,
-    description: "Laser-etched name or initials on the cap or body."
+    description: "Add your name or initials on the cap or bottle."
   },
   {
     id: "photo-card",
-    label: "Custom Photo Greeting Card",
+    label: "Photo Greeting Card",
     price: 49,
-    description: "Printed keepsake card with your personal message."
+    description: "Printed card with your short message."
   },
   {
     id: "gift-box",
-    label: "Luxury Eco Gift Box",
+    label: "Gift Box",
     price: 129,
-    description: "Rigid textured box lined with soft tissue & seal."
+    description: "Sturdy box with tissue wrap inside."
   },
   {
     id: "travel-pouch",
-    label: "Velvet Travel Mini Pouch",
+    label: "Mini Travel Pouch",
     price: 99,
-    description: "Matching drawstring pouch for easy carrying."
+    description: "Soft pouch to carry the product safely."
   },
   {
     id: "satin-ribbon",
-    label: "Satin Ribbon & Charm",
+    label: "Ribbon Bow",
     price: 39,
-    description: "Colour-matched satin bow wrapped around the product."
+    description: "Matching satin ribbon tied on the product."
   },
   {
     id: "refill-spatula",
     label: "Extra Applicator / Dropper",
     price: 29,
-    description: "Spare precision applicator or hygienic cream spatula."
+    description: "Spare dropper or small cream spatula."
   }
 ];
 

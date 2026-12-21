@@ -1028,7 +1028,7 @@ function Homepage() {
               mb: 1
             }}
           >
-            PERSONALIZE YOUR BEAUTY
+            MAKE IT YOURS
           </Typography>
           <Typography
             variant="h4"
@@ -1039,11 +1039,11 @@ function Homepage() {
               mb: 1.5
             }}
           >
-            Design Your Own Custom AURELLE Product
+            Customize Your Own Product
           </Typography>
           <Typography
             sx={{
-              maxWidth: 680,
+              maxWidth: 660,
               mx: "auto",
               color: "#D1DAD5",
               fontSize: { xs: 14, md: 16 },
@@ -1051,9 +1051,8 @@ function Homepage() {
               mb: 3
             }}
           >
-            Need a shade that isn&apos;t listed? Want a personal photo printed on
-            specific product parts or to add a gift box, engraving &amp; card?
-            Build it live in our Custom Studio.
+            Want a colour that isn&apos;t listed, a photo on the bottle or box,
+            or extra gift items? You can choose it right here.
           </Typography>
 
           <Box
@@ -1067,18 +1066,18 @@ function Homepage() {
             {[
               {
                 icon: <PaletteIcon sx={{ color: "#C47A5A", fontSize: 28 }} />,
-                title: "Custom Part Colours",
-                desc: "Colour picker & shade names for bottle, cap, shade & box."
+                title: "Custom Colours",
+                desc: "Pick any colour for the bottle, cap, shade, or box."
               },
               {
                 icon: <PhotoCameraIcon sx={{ color: "#C47A5A", fontSize: 28 }} />,
-                title: "Upload Photos on Parts",
-                desc: "Add photos to front labels, lids, sleeves, or gift boxes."
+                title: "Photos on Parts",
+                desc: "Add your photo to the label, lid, or gift box."
               },
               {
                 icon: <CardGiftcardIcon sx={{ color: "#C47A5A", fontSize: 28 }} />,
-                title: "Bundle Extra Add-Ons",
-                desc: "Pair with engraving, velvet pouches, ribbons & photo cards."
+                title: "Extra Items",
+                desc: "Add name engraving, ribbon, pouch, or a card."
               }
             ].map((item) => (
               <Box
